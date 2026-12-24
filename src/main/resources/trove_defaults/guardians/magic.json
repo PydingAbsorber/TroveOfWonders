@@ -1,0 +1,100 @@
+{
+  "_comment": "weight: how often the mob is picked, max: how many of it one fight may contain. Mobs of missing mods are skipped. Apply with /trove reload.",
+  "mobs": [
+    {
+      "entity": "minecraft:witch",
+      "weight": 9,
+      "max": 2
+    },
+    {
+      "entity": "minecraft:vex",
+      "weight": 5,
+      "max": 2
+    },
+    {
+      "entity": "minecraft:evoker",
+      "weight": 4,
+      "max": 1
+    },
+    {
+      "entity": "minecraft:illusioner",
+      "weight": 3,
+      "max": 1
+    },
+    {
+      "entity": "irons_spellbooks:archevoker",
+      "weight": 12,
+      "max": 1
+    },
+    {
+      "entity": "irons_spellbooks:necromancer",
+      "weight": 13,
+      "max": 2
+    },
+    {
+      "entity": "irons_spellbooks:cryomancer",
+      "weight": 13,
+      "max": 2
+    },
+    {
+      "entity": "irons_spellbooks:pyromancer",
+      "weight": 10,
+      "max": 1
+    },
+    {
+      "entity": "irons_spellbooks:apothecarist",
+      "weight": 11,
+      "max": 1
+    },
+    {
+      "entity": "irons_spellbooks:cultist",
+      "weight": 9,
+      "max": 2
+    },
+    {
+      "entity": "irons_spellbooks:magehunter_vindicator",
+      "weight": 8,
+      "max": 1
+    },
+    {
+      "entity": "ars_nouveau:wilden_hunter",
+      "weight": 9,
+      "max": 2
+    },
+    {
+      "entity": "ars_nouveau:wilden_stalker",
+      "weight": 8,
+      "max": 2
+    },
+    {
+      "entity": "ars_nouveau:wilden_guardian",
+      "weight": 6,
+      "max": 1
+    },
+    {
+      "entity": "thaumaturge:cultist_cleric",
+      "weight": 8,
+      "max": 2
+    },
+    {
+      "entity": "thaumaturge:cultist_knight",
+      "weight": 7,
+      "max": 2
+    },
+    {
+      "entity": "twilightforest:skeleton_druid",
+      "weight": 7,
+      "max": 2
+    },
+    {
+      "entity": "twilightforest:death_tome",
+      "weight": 6,
+      "max": 2
+    },
+    {
+      "entity": "occultism:afrit_wild",
+      "weight": 3,
+      "max": 1
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "_comment": "weight: how often the mob is picked, max: how many of it one fight may contain. Mobs of missing mods are skipped. Apply with /trove reload.",
+  "mobs": [
+    {
+      "entity": "minecraft:zombie",
+      "weight": 10
+    },
+    {
+      "entity": "minecraft:husk",
+      "weight": 5,
+      "max": 3
+    },
+    {
+      "entity": "minecraft:skeleton",
+      "weight": 6,
+      "max": 2
+    },
+    {
+      "entity": "minecraft:vindicator",
+      "weight": 8,
+      "max": 2
+    },
+    {
+      "entity": "minecraft:wither_skeleton",
+      "weight": 5,
+      "max": 2
+    },
+    {
+      "entity": "minecraft:pillager",
+      "weight": 4,
+      "max": 2
+    },
+    {
+      "entity": "cataclysm:draugr",
+      "weight": 12,
+      "max": 4
+    },
+    {
+      "entity": "cataclysm:elite_draugr",
+      "weight": 5,
+      "max": 1
+    },
+    {
+      "entity": "cataclysm:ignited_berserker",
+      "weight": 3,
+      "max": 1
+    },
+    {
+      "entity": "irons_spellbooks:magehunter_vindicator",
+      "weight": 5,
+      "max": 1
+    },
+    {
+      "entity": "irons_spellbooks:keeper",
+      "weight": 2,
+      "max": 1
+    },
+    {
+      "entity": "twilightforest:minotaur",
+      "weight": 6,
+      "max": 2
+    }
+  ]
+}

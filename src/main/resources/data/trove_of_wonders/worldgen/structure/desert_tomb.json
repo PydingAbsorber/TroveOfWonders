@@ -1,0 +1,8 @@
+{
+  "type": "trove_of_wonders:dungeon",
+  "dungeon": "desert_tomb",
+  "biomes": "#trove_of_wonders:has_structure/desert_tomb",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_thin"
+}

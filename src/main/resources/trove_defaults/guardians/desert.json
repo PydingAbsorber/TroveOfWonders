@@ -1,0 +1,48 @@
+{
+  "_comment": "weight: how often the mob is picked, max: how many of it one fight may contain. Mobs of missing mods are skipped. Apply with /trove reload.",
+  "mobs": [
+    {
+      "entity": "minecraft:husk",
+      "weight": 12
+    },
+    {
+      "entity": "minecraft:skeleton",
+      "weight": 4,
+      "max": 2
+    },
+    {
+      "entity": "minecraft:cave_spider",
+      "weight": 5,
+      "max": 3
+    },
+    {
+      "entity": "cataclysm:koboleton",
+      "weight": 26
+    },
+    {
+      "entity": "cataclysm:kobolediator",
+      "weight": 6,
+      "max": 1
+    },
+    {
+      "entity": "cataclysm:wadjet",
+      "weight": 6,
+      "max": 1
+    },
+    {
+      "entity": "irons_spellbooks:cultist",
+      "weight": 4,
+      "max": 2
+    },
+    {
+      "entity": "thaumaturge:brainy_husk",
+      "weight": 6,
+      "max": 2
+    },
+    {
+      "entity": "tropicraft:ashen",
+      "weight": 5,
+      "max": 3
+    }
+  ]
+}

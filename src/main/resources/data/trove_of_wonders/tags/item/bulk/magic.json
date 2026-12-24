@@ -1,0 +1,640 @@
+{
+  "values": [
+    {
+      "id": "#c:dusts/glowstone",
+      "required": false
+    },
+    {
+      "id": "#c:gems/amethyst",
+      "required": false
+    },
+    {
+      "id": "#c:gems/lapis",
+      "required": false
+    },
+    {
+      "id": "#c:ender_pearls",
+      "required": false
+    },
+    {
+      "id": "#c:rods/blaze",
+      "required": false
+    },
+    {
+      "id": "#irons_spellbooks:inscribed_rune",
+      "required": false
+    },
+    "minecraft:book",
+    "minecraft:enchanted_book",
+    "minecraft:lapis_lazuli",
+    "minecraft:lapis_block",
+    "minecraft:amethyst_shard",
+    "minecraft:amethyst_block",
+    "minecraft:experience_bottle",
+    "minecraft:ender_eye",
+    "minecraft:ender_pearl",
+    "minecraft:blaze_powder",
+    "minecraft:dragon_breath",
+    "minecraft:echo_shard",
+    "minecraft:nether_wart",
+    "minecraft:fermented_spider_eye",
+    "minecraft:ghast_tear",
+    "minecraft:phantom_membrane",
+    "minecraft:glowstone_dust",
+    "minecraft:end_crystal",
+    "minecraft:chorus_fruit",
+    "minecraft:popped_chorus_fruit",
+    "minecraft:shulker_shell",
+    "minecraft:bookshelf",
+    "minecraft:glass_bottle",
+    "minecraft:potion",
+    "minecraft:purpur_block",
+    "minecraft:end_stone",
+    "minecraft:sculk",
+    "minecraft:arrow",
+    {
+      "id": "irons_spellbooks:arcane_essence",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:arcane_ingot",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:magic_cloth",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:common_ink",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:uncommon_ink",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:rare_ink",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:epic_ink",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:legendary_ink",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:scroll",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:upgrade_orb",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:blank_rune",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:cinder_essence",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:hogskin",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:mithril_ingot",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:divine_pearl",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:ruined_book",
+      "required": false
+    },
+    {
+      "id": "#botania:petals",
+      "required": false
+    },
+    {
+      "id": "#botania:runes",
+      "required": false
+    },
+    {
+      "id": "#botania:mystical_flowers",
+      "required": false
+    },
+    {
+      "id": "#botania:manasteel_ingots",
+      "required": false
+    },
+    {
+      "id": "botania:manasteel_ingot",
+      "required": false
+    },
+    {
+      "id": "botania:manasteel_nugget",
+      "required": false
+    },
+    {
+      "id": "botania:manasteel_block",
+      "required": false
+    },
+    {
+      "id": "botania:terrasteel_ingot",
+      "required": false
+    },
+    {
+      "id": "botania:terrasteel_nugget",
+      "required": false
+    },
+    {
+      "id": "botania:elementium_ingot",
+      "required": false
+    },
+    {
+      "id": "botania:elementium_nugget",
+      "required": false
+    },
+    {
+      "id": "botania:mana_pearl",
+      "required": false
+    },
+    {
+      "id": "botania:mana_diamond",
+      "required": false
+    },
+    {
+      "id": "botania:mana_powder",
+      "required": false
+    },
+    {
+      "id": "botania:mana_string",
+      "required": false
+    },
+    {
+      "id": "botania:pixie_dust",
+      "required": false
+    },
+    {
+      "id": "botania:dragonstone",
+      "required": false
+    },
+    {
+      "id": "botania:life_essence",
+      "required": false
+    },
+    {
+      "id": "botania:gaia_ingot",
+      "required": false
+    },
+    {
+      "id": "botania:livingrock",
+      "required": false
+    },
+    {
+      "id": "botania:livingwood",
+      "required": false
+    },
+    {
+      "id": "botania:dreamwood",
+      "required": false
+    },
+    {
+      "id": "botania:quartz_mana",
+      "required": false
+    },
+    {
+      "id": "botania:quartz_elven",
+      "required": false
+    },
+    {
+      "id": "botania:manaweave_cloth",
+      "required": false
+    },
+    {
+      "id": "botania:spell_cloth",
+      "required": false
+    },
+    {
+      "id": "botania:rune_water",
+      "required": false
+    },
+    {
+      "id": "botania:rune_fire",
+      "required": false
+    },
+    {
+      "id": "botania:rune_earth",
+      "required": false
+    },
+    {
+      "id": "botania:rune_air",
+      "required": false
+    },
+    {
+      "id": "botania:rune_spring",
+      "required": false
+    },
+    {
+      "id": "botania:rune_summer",
+      "required": false
+    },
+    {
+      "id": "botania:rune_autumn",
+      "required": false
+    },
+    {
+      "id": "botania:rune_winter",
+      "required": false
+    },
+    {
+      "id": "botania:rune_mana",
+      "required": false
+    },
+    {
+      "id": "botania:rune_lust",
+      "required": false
+    },
+    {
+      "id": "botania:rune_gluttony",
+      "required": false
+    },
+    {
+      "id": "botania:rune_greed",
+      "required": false
+    },
+    {
+      "id": "botania:rune_sloth",
+      "required": false
+    },
+    {
+      "id": "botania:rune_wrath",
+      "required": false
+    },
+    {
+      "id": "botania:rune_envy",
+      "required": false
+    },
+    {
+      "id": "botania:rune_pride",
+      "required": false
+    },
+    {
+      "id": "astralsorcery:stardust",
+      "required": false
+    },
+    {
+      "id": "astralsorcery:starmetal_ingot",
+      "required": false
+    },
+    {
+      "id": "astralsorcery:aquamarine",
+      "required": false
+    },
+    {
+      "id": "astralsorcery:resonating_gem",
+      "required": false
+    },
+    {
+      "id": "astralsorcery:illumination_powder",
+      "required": false
+    },
+    {
+      "id": "astralsorcery:nocturnal_powder",
+      "required": false
+    },
+    {
+      "id": "astralsorcery:marble_raw",
+      "required": false
+    },
+    {
+      "id": "astralsorcery:marble_bricks",
+      "required": false
+    },
+    {
+      "id": "astralsorcery:sooty_marble_raw",
+      "required": false
+    },
+    {
+      "id": "astralsorcery:infused_wood",
+      "required": false
+    },
+    {
+      "id": "astralsorcery:infused_wood_planks",
+      "required": false
+    },
+    {
+      "id": "astralsorcery:parchment",
+      "required": false
+    },
+    {
+      "id": "astralsorcery:glass_lens",
+      "required": false
+    },
+    {
+      "id": "astralsorcery:rock_crystal",
+      "required": false
+    },
+    {
+      "id": "astralsorcery:celestial_crystal",
+      "required": false
+    },
+    {
+      "id": "astralsorcery:shifting_star",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:source_gem",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:source_gem_block",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:magebloom",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:magebloom_fiber",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:sourceberry_bush",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:manipulation_essence",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:air_essence",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:earth_essence",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:fire_essence",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:water_essence",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:abjuration_essence",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:conjuration_essence",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:blank_parchment",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:wilden_horn",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:wilden_spike",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:wilden_wing",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:spell_parchment",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:sourcestone",
+      "required": false
+    },
+    {
+      "id": "malum:sacred_spirit",
+      "required": false
+    },
+    {
+      "id": "malum:wicked_spirit",
+      "required": false
+    },
+    {
+      "id": "malum:arcane_spirit",
+      "required": false
+    },
+    {
+      "id": "malum:eldritch_spirit",
+      "required": false
+    },
+    {
+      "id": "malum:aerial_spirit",
+      "required": false
+    },
+    {
+      "id": "malum:aqueous_spirit",
+      "required": false
+    },
+    {
+      "id": "malum:earthen_spirit",
+      "required": false
+    },
+    {
+      "id": "malum:infernal_spirit",
+      "required": false
+    },
+    {
+      "id": "malum:umbral_spirit",
+      "required": false
+    },
+    {
+      "id": "malum:hex_ash",
+      "required": false
+    },
+    {
+      "id": "malum:soul_stained_steel_ingot",
+      "required": false
+    },
+    {
+      "id": "malum:soul_stained_steel_nugget",
+      "required": false
+    },
+    {
+      "id": "malum:hallowed_gold_ingot",
+      "required": false
+    },
+    {
+      "id": "malum:runewood_planks",
+      "required": false
+    },
+    {
+      "id": "malum:soulwood_planks",
+      "required": false
+    },
+    {
+      "id": "malum:refined_soulstone",
+      "required": false
+    },
+    {
+      "id": "malum:ether",
+      "required": false
+    },
+    {
+      "id": "spectrum:topaz_shard",
+      "required": false
+    },
+    {
+      "id": "spectrum:citrine_shard",
+      "required": false
+    },
+    {
+      "id": "spectrum:onyx_shard",
+      "required": false
+    },
+    {
+      "id": "spectrum:moonstone_shard",
+      "required": false
+    },
+    {
+      "id": "spectrum:shimmerstone_gem",
+      "required": false
+    },
+    {
+      "id": "spectrum:vegetal",
+      "required": false
+    },
+    {
+      "id": "spectrum:quitoxic_powder",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:salis_mundus",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:ingot_thaumium",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:quicksilver",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:amber",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:ingot_void",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:fabric",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:prosperity_shard",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:inferium_essence",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:prudentium_essence",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:tertium_essence",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:imperium_essence",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:supremium_essence",
+      "required": false
+    },
+    {
+      "id": "twilightforest:transformation_powder",
+      "required": false
+    },
+    {
+      "id": "twilightforest:carminite",
+      "required": false
+    },
+    {
+      "id": "twilightforest:ironwood_ingot",
+      "required": false
+    },
+    {
+      "id": "twilightforest:steeleaf_ingot",
+      "required": false
+    },
+    {
+      "id": "twilightforest:fiery_ingot",
+      "required": false
+    },
+    {
+      "id": "twilightforest:liveroot",
+      "required": false
+    },
+    {
+      "id": "aether:ambrosium_shard",
+      "required": false
+    },
+    {
+      "id": "aether:zanite_gemstone",
+      "required": false
+    },
+    {
+      "id": "enchanted:ritual_chalk",
+      "required": false
+    },
+    {
+      "id": "enchanted:attuned_stone",
+      "required": false
+    },
+    {
+      "id": "vp:shard",
+      "required": false
+    },
+    {
+      "id": "vp:nightmareshard",
+      "required": false
+    },
+    {
+      "id": "vp:corrupted_fragment",
+      "required": false
+    },
+    {
+      "id": "vp:corrupted_item",
+      "required": false
+    },
+    {
+      "id": "vp:chaos_orb",
+      "required": false
+    },
+    {
+      "id": "vp:stellar",
+      "required": false
+    },
+    {
+      "id": "vp:refresher",
+      "required": false
+    },
+    {
+      "id": "vp:mystery_chest",
+      "required": false
+    }
+  ]
+}

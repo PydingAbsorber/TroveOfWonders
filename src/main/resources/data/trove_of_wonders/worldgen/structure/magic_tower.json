@@ -1,0 +1,8 @@
+{
+  "type": "trove_of_wonders:dungeon",
+  "dungeon": "magic_tower",
+  "biomes": "#trove_of_wonders:has_structure/magic_tower",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_thin"
+}

@@ -1,0 +1,8 @@
+{
+  "type": "trove_of_wonders:dungeon",
+  "dungeon": "gladiator_arena",
+  "biomes": "#trove_of_wonders:has_structure/gladiator_arena",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_thin"
+}

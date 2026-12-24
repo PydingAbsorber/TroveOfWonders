@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "trove_of_wonders:magic_tower",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 20,
+    "separation": 9,
+    "salt": 719253857
+  }
+}

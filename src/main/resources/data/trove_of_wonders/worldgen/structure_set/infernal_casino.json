@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "trove_of_wonders:infernal_casino",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 16,
+    "separation": 7,
+    "salt": 719245938
+  }
+}

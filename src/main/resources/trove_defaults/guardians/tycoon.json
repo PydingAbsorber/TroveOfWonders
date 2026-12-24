@@ -1,0 +1,60 @@
+{
+  "_comment": "weight: how often the mob is picked, max: how many of it one fight may contain. Mobs of missing mods are skipped. Apply with /trove reload.",
+  "mobs": [
+    {
+      "entity": "minecraft:pillager",
+      "weight": 11,
+      "max": 4
+    },
+    {
+      "entity": "minecraft:vindicator",
+      "weight": 10,
+      "max": 3
+    },
+    {
+      "entity": "minecraft:witch",
+      "weight": 3,
+      "max": 1
+    },
+    {
+      "entity": "minecraft:zombie_villager",
+      "weight": 5,
+      "max": 3
+    },
+    {
+      "entity": "minecraft:ravager",
+      "weight": 2,
+      "max": 1
+    },
+    {
+      "entity": "irons_spellbooks:magehunter_vindicator",
+      "weight": 6,
+      "max": 1
+    },
+    {
+      "entity": "twilightforest:redcap",
+      "weight": 9,
+      "max": 3
+    },
+    {
+      "entity": "twilightforest:redcap_sapper",
+      "weight": 5,
+      "max": 1
+    },
+    {
+      "entity": "thaumaturge:pech",
+      "weight": 6,
+      "max": 2
+    },
+    {
+      "entity": "cataclysm:the_prowler",
+      "weight": 3,
+      "max": 1
+    },
+    {
+      "entity": "mekanismadditions:baby_creeper",
+      "weight": 4,
+      "max": 2
+    }
+  ]
+}

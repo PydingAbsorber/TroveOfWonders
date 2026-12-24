@@ -1,0 +1,63 @@
+{
+  "_comment": "weight: how often the mob is picked, max: how many of it one fight may contain. Mobs of missing mods are skipped. Apply with /trove reload.",
+  "mobs": [
+    {
+      "entity": "minecraft:drowned",
+      "weight": 12
+    },
+    {
+      "entity": "minecraft:guardian",
+      "weight": 8,
+      "max": 3
+    },
+    {
+      "entity": "cataclysm:deepling",
+      "weight": 16
+    },
+    {
+      "entity": "cataclysm:deepling_angler",
+      "weight": 9,
+      "max": 2
+    },
+    {
+      "entity": "cataclysm:deepling_brute",
+      "weight": 7,
+      "max": 2
+    },
+    {
+      "entity": "cataclysm:deepling_priest",
+      "weight": 5,
+      "max": 1
+    },
+    {
+      "entity": "cataclysm:deepling_warlock",
+      "weight": 5,
+      "max": 1
+    },
+    {
+      "entity": "cataclysm:urchinkin",
+      "weight": 8,
+      "max": 3
+    },
+    {
+      "entity": "cataclysm:drowned_host",
+      "weight": 8,
+      "max": 2
+    },
+    {
+      "entity": "cataclysm:hippocamtus",
+      "weight": 5,
+      "max": 1
+    },
+    {
+      "entity": "thaumaturge:brainy_drowned",
+      "weight": 5,
+      "max": 2
+    },
+    {
+      "entity": "tropicraft:hammerhead",
+      "weight": 5,
+      "max": 2
+    }
+  ]
+}

@@ -1,0 +1,177 @@
+{
+  "values": [
+    {
+      "id": "#c:ingots/gold",
+      "required": false
+    },
+    {
+      "id": "#c:nuggets/gold",
+      "required": false
+    },
+    {
+      "id": "#c:storage_blocks/gold",
+      "required": false
+    },
+    {
+      "id": "#c:raw_materials/gold",
+      "required": false
+    },
+    {
+      "id": "#c:storage_blocks/raw_gold",
+      "required": false
+    },
+    {
+      "id": "#c:ores/gold",
+      "required": false
+    },
+    {
+      "id": "#c:gems",
+      "required": false
+    },
+    {
+      "id": "#c:gems/diamond",
+      "required": false
+    },
+    {
+      "id": "#c:gems/emerald",
+      "required": false
+    },
+    {
+      "id": "#c:gems/amethyst",
+      "required": false
+    },
+    {
+      "id": "#c:gems/quartz",
+      "required": false
+    },
+    {
+      "id": "#c:storage_blocks/diamond",
+      "required": false
+    },
+    {
+      "id": "#c:storage_blocks/emerald",
+      "required": false
+    },
+    {
+      "id": "#minecraft:piglin_loved",
+      "required": false
+    },
+    {
+      "id": "#c:ingots/netherite",
+      "required": false
+    },
+    {
+      "id": "#c:storage_blocks/netherite",
+      "required": false
+    },
+    {
+      "id": "#c:plates/gold",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/gold",
+      "required": false
+    },
+    "minecraft:golden_apple",
+    "minecraft:enchanted_golden_apple",
+    "minecraft:golden_carrot",
+    "minecraft:glistering_melon_slice",
+    "minecraft:quartz_block",
+    "minecraft:netherite_scrap",
+    "minecraft:ancient_debris",
+    "minecraft:gilded_blackstone",
+    "minecraft:glowstone_dust",
+    "minecraft:glowstone",
+    "minecraft:nether_star",
+    "minecraft:totem_of_undying",
+    "minecraft:ender_pearl",
+    {
+      "id": "create:golden_sheet",
+      "required": false
+    },
+    {
+      "id": "create:rose_quartz",
+      "required": false
+    },
+    {
+      "id": "create:polished_rose_quartz",
+      "required": false
+    },
+    {
+      "id": "create:crushed_raw_gold",
+      "required": false
+    },
+    {
+      "id": "create:brass_ingot",
+      "required": false
+    },
+    {
+      "id": "create:brass_nugget",
+      "required": false
+    },
+    {
+      "id": "create:brass_block",
+      "required": false
+    },
+    {
+      "id": "botania:gaia_ingot",
+      "required": false
+    },
+    {
+      "id": "botania:rune_greed",
+      "required": false
+    },
+    {
+      "id": "botania:dragonstone",
+      "required": false
+    },
+    {
+      "id": "botania:mana_diamond",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:cinder_essence",
+      "required": false
+    },
+    {
+      "id": "astralsorcery:aquamarine",
+      "required": false
+    },
+    {
+      "id": "astralsorcery:resonating_gem",
+      "required": false
+    },
+    {
+      "id": "cataclysm:ignitium_ingot",
+      "required": false
+    },
+    {
+      "id": "malum:hallowed_gold_ingot",
+      "required": false
+    },
+    {
+      "id": "malum:hallowed_gold_nugget",
+      "required": false
+    },
+    {
+      "id": "malum:block_of_hallowed_gold",
+      "required": false
+    },
+    {
+      "id": "vp:mystery_chest",
+      "required": false
+    },
+    {
+      "id": "vp:stellar",
+      "required": false
+    },
+    {
+      "id": "vp:refresher",
+      "required": false
+    },
+    {
+      "id": "vp:shard",
+      "required": false
+    }
+  ]
+}

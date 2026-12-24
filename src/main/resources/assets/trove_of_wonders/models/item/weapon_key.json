@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "trove_of_wonders:item/weapon_key"
+  }
+}

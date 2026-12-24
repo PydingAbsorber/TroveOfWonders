@@ -1,0 +1,8 @@
+{
+  "type": "trove_of_wonders:dungeon",
+  "dungeon": "tycoon_villa",
+  "biomes": "#trove_of_wonders:has_structure/tycoon",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_thin"
+}

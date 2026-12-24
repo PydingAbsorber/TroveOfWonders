@@ -1,0 +1,55 @@
+{
+  "_comment": "weight: how often the mob is picked, max: how many of it one fight may contain. Mobs of missing mods are skipped. Apply with /trove reload.",
+  "mobs": [
+    {
+      "entity": "minecraft:piglin_brute",
+      "weight": 5,
+      "max": 2
+    },
+    {
+      "entity": "minecraft:wither_skeleton",
+      "weight": 10,
+      "max": 4
+    },
+    {
+      "entity": "minecraft:blaze",
+      "weight": 8,
+      "max": 3
+    },
+    {
+      "entity": "minecraft:zombified_piglin",
+      "weight": 6,
+      "max": 3
+    },
+    {
+      "entity": "minecraft:magma_cube",
+      "weight": 6,
+      "max": 2
+    },
+    {
+      "entity": "cataclysm:ignited_revenant",
+      "weight": 7,
+      "max": 2
+    },
+    {
+      "entity": "cataclysm:ignited_berserker",
+      "weight": 7,
+      "max": 2
+    },
+    {
+      "entity": "irons_spellbooks:pyromancer",
+      "weight": 9,
+      "max": 2
+    },
+    {
+      "entity": "thaumaturge:firebat",
+      "weight": 8,
+      "max": 4
+    },
+    {
+      "entity": "thaumaturge:pech",
+      "weight": 4,
+      "max": 1
+    }
+  ]
+}

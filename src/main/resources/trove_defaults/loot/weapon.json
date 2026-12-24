@@ -1,0 +1,36 @@
+{
+  "_comment": "auto: every weapon, armor piece and accessory of the installed mods joins the list by itself, its category comes from its power and item rarity. exclude: item ids that must not drop, * is any text. rarity: sets the category by hand for ids, * works here too. All automatic items of one category weigh 1000 together: 400 weapons, 350 armor, 250 accessories. Entries listed by hand in common, rare, epic and legendary work as in the other chests and replace the automatic entry of the same item. rarity_chances are percents of the rare, epic and legendary categories. Apply with /trove reload.",
+  "rarity_chances": {
+    "rare": 23,
+    "epic": 6,
+    "legendary": 1
+  },
+  "auto": {
+    "weapons": true,
+    "armor": true,
+    "accessories": true,
+    "rarity": {
+      "vp:*": "legendary"
+    },
+    "exclude": [
+      "minecraft:wooden_*",
+      "minecraft:stone_*",
+      "minecraft:leather_*",
+      "*creative*",
+      "*debug*",
+      "*:test_*",
+      "*:dev_*",
+      "create:cardboard_*",
+      "twilightforest:stale_bread"
+    ]
+  },
+  "common": [],
+  "rare": [],
+  "epic": [
+    {
+      "item": "minecraft:totem_of_undying",
+      "weight": 40
+    }
+  ],
+  "legendary": []
+}

@@ -1,0 +1,57 @@
+{
+  "values": [
+    "minecraft:desert",
+    {
+      "id": "#c:is_desert",
+      "required": false
+    },
+    {
+      "id": "#minecraft:has_structure/desert_pyramid",
+      "required": false
+    },
+    {
+      "id": "atmospheric:dunes",
+      "required": false
+    },
+    {
+      "id": "atmospheric:rocky_dunes",
+      "required": false
+    },
+    {
+      "id": "atmospheric:petrified_dunes",
+      "required": false
+    },
+    {
+      "id": "atmospheric:flourishing_dunes",
+      "required": false
+    },
+    {
+      "id": "biomeswevegone:mojave_desert",
+      "required": false
+    },
+    {
+      "id": "biomeswevegone:windswept_desert",
+      "required": false
+    },
+    {
+      "id": "biomeswevegone:atacama_outback",
+      "required": false
+    },
+    {
+      "id": "biomesoplenty:lush_desert",
+      "required": false
+    },
+    {
+      "id": "terralith:desert_canyon",
+      "required": false
+    },
+    {
+      "id": "terralith:desert_oasis",
+      "required": false
+    },
+    {
+      "id": "terralith:ancient_sands",
+      "required": false
+    }
+  ]
+}

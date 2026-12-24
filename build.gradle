@@ -1,0 +1,110 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.110'
+    id 'idea'
+}
+
+version = mod_version
+group = mod_group_id
+
+base {
+    archivesName = "TroveOfWonders-${minecraft_version}"
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+sourceSets {
+    devtest {
+        compileClasspath += sourceSets.main.output
+        runtimeClasspath += sourceSets.main.output
+    }
+}
+
+neoForge {
+    version = project.neo_version
+
+    parchment {
+        mappingsVersion = project.parchment_mappings_version
+        minecraftVersion = project.parchment_minecraft_version
+    }
+
+    addModdingDependenciesTo sourceSets.devtest
+
+    mods {
+        "${mod_id}" {
+            sourceSet(sourceSets.main)
+        }
+        trove_dev {
+            sourceSet(sourceSets.devtest)
+        }
+    }
+
+    runs {
+        client {
+            client()
+            loadedMods = [mods.named(mod_id).get()]
+        }
+        server {
+            server()
+            programArgument '--nogui'
+            loadedMods = [mods.named(mod_id).get()]
+        }
+        devMods {
+            client()
+            gameDirectory = project.file('run/dev-mods')
+            systemProperty 'trove.dev', project.findProperty('dev') ?: 'mods,tooltips,flow'
+            systemProperty 'trove.chests', project.findProperty('chests') ?: ''
+            sourceSet = sourceSets.devtest
+            jvmArgument '-Xmx5G'
+        }
+        devClient {
+            client()
+            gameDirectory = project.file(project.findProperty('dir') ?: 'run/dev-client')
+            systemProperty 'trove.dev', project.findProperty('dev') ?: 'all'
+            systemProperty 'trove.chests', project.findProperty('chests') ?: ''
+            sourceSet = sourceSets.devtest
+        }
+        devServer {
+            server()
+            programArgument '--nogui'
+            gameDirectory = project.file('run/dev-server')
+            systemProperty 'trove.dev', 'server'
+            sourceSet = sourceSets.devtest
+        }
+        configureEach {
+            logLevel = org.slf4j.event.Level.INFO
+        }
+    }
+}
+
+var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
+    var replaceProperties = [
+            minecraft_version      : minecraft_version,
+            minecraft_version_range: minecraft_version_range,
+            neo_version_range      : neo_version_range,
+            loader_version_range   : loader_version_range,
+            mod_id                 : mod_id,
+            mod_name               : mod_name,
+            mod_license            : mod_license,
+            mod_version            : mod_version,
+            mod_authors            : mod_authors,
+            mod_description        : mod_description
+    ]
+    inputs.properties replaceProperties
+    expand replaceProperties
+    from "src/main/templates"
+    into "build/generated/sources/modMetadata"
+}
+sourceSets.main.resources.srcDir generateModMetadata
+neoForge.ideSyncTask generateModMetadata
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+idea {
+    module {
+        downloadSources = true
+        downloadJavadoc = true
+    }
+}

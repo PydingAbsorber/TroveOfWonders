@@ -1,0 +1,189 @@
+{
+  "values": [
+    {
+      "id": "#c:sands",
+      "required": false
+    },
+    {
+      "id": "#c:sandstone/blocks",
+      "required": false
+    },
+    {
+      "id": "#c:ores",
+      "required": false
+    },
+    {
+      "id": "#c:raw_materials",
+      "required": false
+    },
+    {
+      "id": "#c:storage_blocks/raw_iron",
+      "required": false
+    },
+    {
+      "id": "#c:storage_blocks/raw_gold",
+      "required": false
+    },
+    {
+      "id": "#c:storage_blocks/raw_copper",
+      "required": false
+    },
+    {
+      "id": "#minecraft:terracotta",
+      "required": false
+    },
+    "minecraft:cactus",
+    "minecraft:dead_bush",
+    "minecraft:bone",
+    "minecraft:bone_block",
+    "minecraft:bone_meal",
+    "minecraft:rotten_flesh",
+    "minecraft:lapis_lazuli",
+    "minecraft:suspicious_sand",
+    "minecraft:suspicious_gravel",
+    "minecraft:gravel",
+    "minecraft:glass",
+    "minecraft:string",
+    "minecraft:flint",
+    "minecraft:rabbit_hide",
+    "minecraft:rabbit_foot",
+    "minecraft:gunpowder",
+    "minecraft:decorated_pot",
+    {
+      "id": "#minecraft:decorated_pot_sherds",
+      "required": false
+    },
+    {
+      "id": "cataclysm:ancient_metal_ingot",
+      "required": false
+    },
+    {
+      "id": "cataclysm:ancient_metal_nugget",
+      "required": false
+    },
+    {
+      "id": "cataclysm:ancient_metal_block",
+      "required": false
+    },
+    {
+      "id": "cataclysm:koboleton_bone",
+      "required": false
+    },
+    {
+      "id": "create:crushed_raw_iron",
+      "required": false
+    },
+    {
+      "id": "create:crushed_raw_gold",
+      "required": false
+    },
+    {
+      "id": "create:crushed_raw_copper",
+      "required": false
+    },
+    {
+      "id": "create:crushed_raw_zinc",
+      "required": false
+    },
+    {
+      "id": "create:limestone",
+      "required": false
+    },
+    {
+      "id": "create:raw_zinc",
+      "required": false
+    },
+    {
+      "id": "create:raw_zinc_block",
+      "required": false
+    },
+    {
+      "id": "astralsorcery:aquamarine_shale",
+      "required": false
+    },
+    {
+      "id": "astralsorcery:aquamarine",
+      "required": false
+    },
+    {
+      "id": "astralsorcery:raw_starmetal",
+      "required": false
+    },
+    {
+      "id": "astralsorcery:starmetal_ore",
+      "required": false
+    },
+    {
+      "id": "botania:quartz_sunny",
+      "required": false
+    },
+    {
+      "id": "botania:rune_earth",
+      "required": false
+    },
+    {
+      "id": "botania:rune_summer",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:source_gem",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:arcane_debris",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:mithril_ore",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:raw_mithril",
+      "required": false
+    },
+    {
+      "id": "malum:refined_soulstone",
+      "required": false
+    },
+    {
+      "id": "malum:raw_soulstone",
+      "required": false
+    },
+    {
+      "id": "malum:blazing_quartz",
+      "required": false
+    },
+    {
+      "id": "malum:cthonic_gold",
+      "required": false
+    },
+    {
+      "id": "mekanism:raw_osmium",
+      "required": false
+    },
+    {
+      "id": "mekanism:raw_tin",
+      "required": false
+    },
+    {
+      "id": "mekanism:raw_lead",
+      "required": false
+    },
+    {
+      "id": "mekanism:raw_uranium",
+      "required": false
+    },
+    {
+      "id": "mekanism:fluorite_gem",
+      "required": false
+    },
+    {
+      "id": "vp:mineral_cluster",
+      "required": false
+    },
+    {
+      "id": "vp:shard",
+      "required": false
+    }
+  ]
+}

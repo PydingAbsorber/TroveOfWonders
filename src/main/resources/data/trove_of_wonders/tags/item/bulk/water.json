@@ -1,0 +1,161 @@
+{
+  "values": [
+    {
+      "id": "#minecraft:fishes",
+      "required": false
+    },
+    {
+      "id": "#c:gems/prismarine",
+      "required": false
+    },
+    {
+      "id": "#c:foods/raw_fish",
+      "required": false
+    },
+    {
+      "id": "#c:foods/cooked_fish",
+      "required": false
+    },
+    {
+      "id": "#minecraft:coral_blocks",
+      "required": false
+    },
+    {
+      "id": "#minecraft:corals",
+      "required": false
+    },
+    {
+      "id": "#minecraft:wall_corals",
+      "required": false
+    },
+    "minecraft:tube_coral",
+    "minecraft:brain_coral",
+    "minecraft:bubble_coral",
+    "minecraft:fire_coral",
+    "minecraft:horn_coral",
+    "minecraft:tube_coral_fan",
+    "minecraft:brain_coral_fan",
+    "minecraft:bubble_coral_fan",
+    "minecraft:fire_coral_fan",
+    "minecraft:horn_coral_fan",
+    "minecraft:tube_coral_block",
+    "minecraft:brain_coral_block",
+    "minecraft:bubble_coral_block",
+    "minecraft:fire_coral_block",
+    "minecraft:horn_coral_block",
+    "minecraft:prismarine",
+    "minecraft:prismarine_bricks",
+    "minecraft:dark_prismarine",
+    "minecraft:sea_lantern",
+    "minecraft:kelp",
+    "minecraft:dried_kelp",
+    "minecraft:dried_kelp_block",
+    "minecraft:seagrass",
+    "minecraft:sea_pickle",
+    "minecraft:lily_pad",
+    "minecraft:ink_sac",
+    "minecraft:glow_ink_sac",
+    "minecraft:nautilus_shell",
+    "minecraft:heart_of_the_sea",
+    "minecraft:turtle_scute",
+    "minecraft:turtle_egg",
+    "minecraft:sponge",
+    "minecraft:wet_sponge",
+    "minecraft:clay",
+    "minecraft:clay_ball",
+    "minecraft:slime_ball",
+    "minecraft:ice",
+    "minecraft:packed_ice",
+    "minecraft:blue_ice",
+    "minecraft:snowball",
+    "minecraft:snow_block",
+    {
+      "id": "aquaculture:neptunium_ingot",
+      "required": false
+    },
+    {
+      "id": "aquaculture:neptunium_nugget",
+      "required": false
+    },
+    {
+      "id": "aquaculture:neptunium_block",
+      "required": false
+    },
+    {
+      "id": "aquaculture:fish_bones",
+      "required": false
+    },
+    {
+      "id": "aquaculture:algae",
+      "required": false
+    },
+    {
+      "id": "cataclysm:lacrima",
+      "required": false
+    },
+    {
+      "id": "cataclysm:coral_chunk",
+      "required": false
+    },
+    {
+      "id": "cataclysm:amethyst_crab_meat",
+      "required": false
+    },
+    {
+      "id": "cataclysm:lionfish",
+      "required": false
+    },
+    {
+      "id": "cataclysm:abyssal_sacrifice",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:ice_rune",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:frozen_bone",
+      "required": false
+    },
+    {
+      "id": "astralsorcery:aquamarine",
+      "required": false
+    },
+    {
+      "id": "botania:rune_water",
+      "required": false
+    },
+    {
+      "id": "botania:prismarine",
+      "required": false
+    },
+    {
+      "id": "create:limestone",
+      "required": false
+    },
+    {
+      "id": "tropicraft:scale",
+      "required": false
+    },
+    {
+      "id": "tropicraft:azurite_gem",
+      "required": false
+    },
+    {
+      "id": "vp:seashell",
+      "required": false
+    },
+    {
+      "id": "vp:pearl",
+      "required": false
+    },
+    {
+      "id": "vp:hearty_pearl",
+      "required": false
+    },
+    {
+      "id": "vp:pinky_pearl",
+      "required": false
+    }
+  ]
+}

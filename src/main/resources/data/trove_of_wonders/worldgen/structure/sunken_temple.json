@@ -1,0 +1,8 @@
+{
+  "type": "trove_of_wonders:dungeon",
+  "dungeon": "sunken_temple",
+  "biomes": "#trove_of_wonders:has_structure/sunken_temple",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}
