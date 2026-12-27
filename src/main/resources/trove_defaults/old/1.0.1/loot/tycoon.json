@@ -1,0 +1,376 @@
+{
+  "_comment": "A prize is chosen in two steps: first the category, then an item inside it. rarity_chances are percents of the rare, epic and legendary categories, common takes everything that is left. Entry: item id (components allowed) or #tag (first item of it), min/max count, weight among the items of the same category. Entries of missing mods are skipped. Apply with /trove reload.",
+  "rarity_chances": {
+    "rare": 38,
+    "epic": 14,
+    "legendary": 3
+  },
+  "common": [
+    {
+      "item": "minecraft:coal",
+      "min": 19,
+      "max": 51,
+      "weight": 12
+    },
+    {
+      "item": "minecraft:iron_ingot",
+      "min": 10,
+      "max": 22,
+      "weight": 12
+    },
+    {
+      "item": "minecraft:copper_ingot",
+      "min": 16,
+      "max": 38,
+      "weight": 12
+    },
+    {
+      "item": "minecraft:redstone",
+      "min": 16,
+      "max": 38,
+      "weight": 9
+    },
+    {
+      "item": "create:andesite_alloy",
+      "min": 13,
+      "max": 32,
+      "weight": 10
+    },
+    {
+      "item": "create:zinc_ingot",
+      "min": 10,
+      "max": 22,
+      "weight": 9
+    },
+    {
+      "item": "create:cogwheel",
+      "min": 6,
+      "max": 16,
+      "weight": 7
+    },
+    {
+      "item": "mekanism:ingot_tin",
+      "min": 10,
+      "max": 19,
+      "weight": 6
+    },
+    {
+      "item": "mekanism:ingot_osmium",
+      "min": 6,
+      "max": 16,
+      "weight": 6
+    },
+    {
+      "item": "#c:ingots/aluminum",
+      "min": 10,
+      "max": 19,
+      "weight": 6
+    },
+    {
+      "item": "#c:ingots/lead",
+      "min": 10,
+      "max": 19,
+      "weight": 5
+    },
+    {
+      "item": "#c:gems/coal_coke",
+      "min": 10,
+      "max": 19,
+      "weight": 4
+    },
+    {
+      "item": "minecraft:lapis_lazuli",
+      "min": 24,
+      "max": 48,
+      "weight": 10
+    },
+    {
+      "item": "minecraft:experience_bottle",
+      "min": 12,
+      "max": 24,
+      "weight": 10
+    },
+    {
+      "item": "minecraft:quartz",
+      "min": 24,
+      "max": 48,
+      "weight": 10
+    }
+  ],
+  "rare": [
+    {
+      "item": "minecraft:emerald",
+      "min": 6,
+      "max": 16,
+      "weight": 14
+    },
+    {
+      "item": "minecraft:gold_ingot",
+      "min": 6,
+      "max": 14,
+      "weight": 12
+    },
+    {
+      "item": "minecraft:iron_block",
+      "min": 2,
+      "max": 4,
+      "weight": 9
+    },
+    {
+      "item": "minecraft:lodestone",
+      "min": 1,
+      "max": 1,
+      "weight": 4
+    },
+    {
+      "item": "create:brass_ingot",
+      "min": 6,
+      "max": 16,
+      "weight": 11
+    },
+    {
+      "item": "create:precision_mechanism",
+      "min": 1,
+      "max": 3,
+      "weight": 9
+    },
+    {
+      "item": "create:electron_tube",
+      "min": 2,
+      "max": 6,
+      "weight": 7
+    },
+    {
+      "item": "create:goggles",
+      "min": 1,
+      "max": 1,
+      "weight": 3
+    },
+    {
+      "item": "mekanism:ingot_steel",
+      "min": 4,
+      "max": 10,
+      "weight": 7
+    },
+    {
+      "item": "mekanism:basic_control_circuit",
+      "min": 2,
+      "max": 5,
+      "weight": 6
+    },
+    {
+      "item": "#c:ingots/bronze",
+      "min": 6,
+      "max": 14,
+      "weight": 8
+    },
+    {
+      "item": "#c:ingots/steel",
+      "min": 4,
+      "max": 10,
+      "weight": 6
+    },
+    {
+      "item": "#c:ingots/electrum",
+      "min": 4,
+      "max": 10,
+      "weight": 5
+    },
+    {
+      "item": "#c:ingots/invar",
+      "min": 4,
+      "max": 10,
+      "weight": 5
+    },
+    {
+      "item": "#c:ingots/constantan",
+      "min": 4,
+      "max": 10,
+      "weight": 4
+    },
+    {
+      "item": "vp:mystery_chest",
+      "min": 1,
+      "max": 3,
+      "weight": 7
+    },
+    {
+      "item": "minecraft:diamond",
+      "min": 3,
+      "max": 6,
+      "weight": 10
+    }
+  ],
+  "epic": [
+    {
+      "item": "minecraft:diamond",
+      "min": 5,
+      "max": 10,
+      "weight": 14
+    },
+    {
+      "item": "minecraft:emerald_block",
+      "min": 2,
+      "max": 5,
+      "weight": 12
+    },
+    {
+      "item": "minecraft:gold_block",
+      "min": 2,
+      "max": 4,
+      "weight": 10
+    },
+    {
+      "item": "minecraft:netherite_scrap",
+      "min": 1,
+      "max": 3,
+      "weight": 9
+    },
+    {
+      "item": "minecraft:silence_armor_trim_smithing_template",
+      "min": 1,
+      "max": 1,
+      "weight": 3
+    },
+    {
+      "item": "minecraft:enchanted_book[stored_enchantments={levels:{\"minecraft:efficiency\":5}}]",
+      "min": 1,
+      "max": 1,
+      "weight": 7
+    },
+    {
+      "item": "minecraft:enchanted_book[stored_enchantments={levels:{\"minecraft:fortune\":3}}]",
+      "min": 1,
+      "max": 1,
+      "weight": 6
+    },
+    {
+      "item": "create:brass_block",
+      "min": 2,
+      "max": 4,
+      "weight": 7
+    },
+    {
+      "item": "create:railway_casing",
+      "min": 2,
+      "max": 5,
+      "weight": 5
+    },
+    {
+      "item": "create:sturdy_sheet",
+      "min": 4,
+      "max": 10,
+      "weight": 6
+    },
+    {
+      "item": "create:mechanical_arm",
+      "min": 1,
+      "max": 1,
+      "weight": 5
+    },
+    {
+      "item": "mekanism:alloy_reinforced",
+      "min": 2,
+      "max": 5,
+      "weight": 5
+    },
+    {
+      "item": "mekanism:elite_control_circuit",
+      "min": 1,
+      "max": 2,
+      "weight": 5
+    },
+    {
+      "item": "vp:refresher",
+      "min": 1,
+      "max": 2,
+      "weight": 5
+    },
+    {
+      "item": "sophisticatedbackpacks:iron_backpack",
+      "min": 1,
+      "max": 1,
+      "weight": 4
+    }
+  ],
+  "legendary": [
+    {
+      "item": "minecraft:diamond_block",
+      "min": 1,
+      "max": 3,
+      "weight": 10
+    },
+    {
+      "item": "minecraft:netherite_ingot",
+      "min": 1,
+      "max": 3,
+      "weight": 10
+    },
+    {
+      "item": "minecraft:beacon",
+      "min": 1,
+      "max": 1,
+      "weight": 7
+    },
+    {
+      "item": "minecraft:netherite_upgrade_smithing_template",
+      "min": 1,
+      "max": 2,
+      "weight": 6
+    },
+    {
+      "item": "create:crushing_wheel",
+      "min": 2,
+      "max": 2,
+      "weight": 4
+    },
+    {
+      "item": "create:rotation_speed_controller",
+      "min": 1,
+      "max": 1,
+      "weight": 5
+    },
+    {
+      "item": "mekanism:ultimate_control_circuit",
+      "min": 1,
+      "max": 2,
+      "weight": 4
+    },
+    {
+      "item": "mekanism:alloy_atomic",
+      "min": 2,
+      "max": 4,
+      "weight": 3
+    },
+    {
+      "item": "sophisticatedbackpacks:diamond_backpack",
+      "min": 1,
+      "max": 1,
+      "weight": 4
+    },
+    {
+      "item": "vp:treasure",
+      "min": 1,
+      "max": 1,
+      "weight": 4
+    },
+    {
+      "item": "vp:midas",
+      "min": 1,
+      "max": 1,
+      "weight": 3
+    },
+    {
+      "item": "vp:stellar",
+      "min": 1,
+      "max": 2,
+      "weight": 5
+    },
+    {
+      "item": "vp:atlas",
+      "min": 1,
+      "max": 1,
+      "weight": 3
+    }
+  ]
+}

@@ -1,0 +1,328 @@
+{
+  "_comment": "A prize is chosen in two steps: first the category, then an item inside it. rarity_chances are percents of the rare, epic and legendary categories, common takes everything that is left. Entry: item id (components allowed) or #tag (first item of it), min/max count, weight among the items of the same category. Entries of missing mods are skipped. Apply with /trove reload.",
+  "rarity_chances": {
+    "rare": 38,
+    "epic": 14,
+    "legendary": 3
+  },
+  "common": [
+    {
+      "item": "minecraft:quartz",
+      "min": 13,
+      "max": 38,
+      "weight": 12
+    },
+    {
+      "item": "minecraft:glowstone_dust",
+      "min": 13,
+      "max": 32,
+      "weight": 10
+    },
+    {
+      "item": "minecraft:nether_wart",
+      "min": 10,
+      "max": 22,
+      "weight": 8
+    },
+    {
+      "item": "minecraft:blaze_powder",
+      "min": 5,
+      "max": 13,
+      "weight": 10
+    },
+    {
+      "item": "minecraft:gilded_blackstone",
+      "min": 3,
+      "max": 10,
+      "weight": 7
+    },
+    {
+      "item": "minecraft:obsidian",
+      "min": 5,
+      "max": 13,
+      "weight": 8
+    },
+    {
+      "item": "create:rose_quartz",
+      "min": 6,
+      "max": 16,
+      "weight": 7
+    },
+    {
+      "item": "create:golden_sheet",
+      "min": 5,
+      "max": 13,
+      "weight": 6
+    },
+    {
+      "item": "create:cinder_flour",
+      "min": 13,
+      "max": 32,
+      "weight": 5
+    },
+    {
+      "item": "irons_spellbooks:cinder_essence",
+      "min": 3,
+      "max": 10,
+      "weight": 5
+    },
+    {
+      "item": "minecraft:raw_gold",
+      "min": 16,
+      "max": 32,
+      "weight": 10
+    },
+    {
+      "item": "minecraft:experience_bottle",
+      "min": 12,
+      "max": 24,
+      "weight": 10
+    },
+    {
+      "item": "minecraft:ender_pearl",
+      "min": 4,
+      "max": 8,
+      "weight": 10
+    }
+  ],
+  "rare": [
+    {
+      "item": "minecraft:gold_ingot",
+      "min": 6,
+      "max": 16,
+      "weight": 14
+    },
+    {
+      "item": "minecraft:golden_carrot",
+      "min": 6,
+      "max": 14,
+      "weight": 10
+    },
+    {
+      "item": "minecraft:ender_pearl",
+      "min": 3,
+      "max": 8,
+      "weight": 10
+    },
+    {
+      "item": "minecraft:emerald",
+      "min": 4,
+      "max": 12,
+      "weight": 10
+    },
+    {
+      "item": "minecraft:golden_apple",
+      "min": 1,
+      "max": 3,
+      "weight": 8
+    },
+    {
+      "item": "minecraft:blaze_rod",
+      "min": 3,
+      "max": 8,
+      "weight": 8
+    },
+    {
+      "item": "minecraft:amethyst_shard",
+      "min": 8,
+      "max": 20,
+      "weight": 5
+    },
+    {
+      "item": "create:precision_mechanism",
+      "min": 1,
+      "max": 3,
+      "weight": 7
+    },
+    {
+      "item": "create:brass_ingot",
+      "min": 6,
+      "max": 14,
+      "weight": 7
+    },
+    {
+      "item": "irons_spellbooks:cooldown_ring",
+      "min": 1,
+      "max": 1,
+      "weight": 3
+    },
+    {
+      "item": "botania:rune_greed",
+      "min": 1,
+      "max": 1,
+      "weight": 5
+    },
+    {
+      "item": "vp:mystery_chest",
+      "min": 1,
+      "max": 3,
+      "weight": 8
+    },
+    {
+      "item": "vp:shard",
+      "min": 2,
+      "max": 4,
+      "weight": 5
+    },
+    {
+      "item": "relics:relic_experience_bottle",
+      "min": 1,
+      "max": 2,
+      "weight": 3
+    },
+    {
+      "item": "minecraft:diamond",
+      "min": 3,
+      "max": 6,
+      "weight": 10
+    }
+  ],
+  "epic": [
+    {
+      "item": "minecraft:gold_block",
+      "min": 2,
+      "max": 5,
+      "weight": 12
+    },
+    {
+      "item": "minecraft:diamond",
+      "min": 5,
+      "max": 10,
+      "weight": 12
+    },
+    {
+      "item": "minecraft:ancient_debris",
+      "min": 1,
+      "max": 3,
+      "weight": 9
+    },
+    {
+      "item": "minecraft:enchanted_golden_apple",
+      "min": 1,
+      "max": 1,
+      "weight": 4
+    },
+    {
+      "item": "minecraft:snout_armor_trim_smithing_template",
+      "min": 1,
+      "max": 1,
+      "weight": 5
+    },
+    {
+      "item": "minecraft:totem_of_undying",
+      "min": 1,
+      "max": 1,
+      "weight": 6
+    },
+    {
+      "item": "minecraft:music_disc_pigstep",
+      "min": 1,
+      "max": 1,
+      "weight": 6
+    },
+    {
+      "item": "create:experience_block",
+      "min": 2,
+      "max": 4,
+      "weight": 5
+    },
+    {
+      "item": "cataclysm:ignitium_ingot",
+      "min": 1,
+      "max": 1,
+      "weight": 4
+    },
+    {
+      "item": "irons_spellbooks:upgrade_orb",
+      "min": 1,
+      "max": 1,
+      "weight": 4
+    },
+    {
+      "item": "botania:dice",
+      "min": 1,
+      "max": 1,
+      "weight": 2
+    },
+    {
+      "item": "vp:refresher",
+      "min": 1,
+      "max": 2,
+      "weight": 5
+    },
+    {
+      "item": "vp:corrupted_fragment",
+      "min": 4,
+      "max": 12,
+      "weight": 4
+    }
+  ],
+  "legendary": [
+    {
+      "item": "minecraft:netherite_ingot",
+      "min": 1,
+      "max": 3,
+      "weight": 10
+    },
+    {
+      "item": "minecraft:netherite_upgrade_smithing_template",
+      "min": 1,
+      "max": 2,
+      "weight": 8
+    },
+    {
+      "item": "minecraft:diamond_block",
+      "min": 1,
+      "max": 3,
+      "weight": 7
+    },
+    {
+      "item": "minecraft:nether_star",
+      "min": 1,
+      "max": 1,
+      "weight": 4
+    },
+    {
+      "item": "cataclysm:ignitium_block",
+      "min": 1,
+      "max": 1,
+      "weight": 2
+    },
+    {
+      "item": "botania:gaia_ingot",
+      "min": 1,
+      "max": 2,
+      "weight": 3
+    },
+    {
+      "item": "draconicevolution:draconium_ingot",
+      "min": 2,
+      "max": 5,
+      "weight": 3
+    },
+    {
+      "item": "vp:midas",
+      "min": 1,
+      "max": 1,
+      "weight": 4
+    },
+    {
+      "item": "vp:stellar",
+      "min": 1,
+      "max": 2,
+      "weight": 5
+    },
+    {
+      "item": "vp:ball",
+      "min": 1,
+      "max": 1,
+      "weight": 3
+    },
+    {
+      "item": "vp:donut",
+      "min": 1,
+      "max": 1,
+      "weight": 3
+    }
+  ]
+}

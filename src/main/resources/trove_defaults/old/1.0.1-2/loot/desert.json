@@ -1,0 +1,298 @@
+{
+  "_comment": "A prize is chosen in two steps: first the category, then an item inside it. rarity_chances are percents of the rare, epic and legendary categories, common takes everything that is left. Entry: item id (components allowed) or #tag (first item of it), min/max count, weight among the items of the same category. Entries of missing mods are skipped. Apply with /trove reload.",
+  "rarity_chances": {
+    "rare": 38,
+    "epic": 14,
+    "legendary": 3
+  },
+  "common": [
+    {
+      "item": "minecraft:diamond",
+      "min": 3,
+      "max": 6,
+      "weight": 14
+    },
+    {
+      "item": "minecraft:gold_block",
+      "min": 3,
+      "max": 6,
+      "weight": 10
+    },
+    {
+      "item": "minecraft:emerald",
+      "min": 16,
+      "max": 32,
+      "weight": 10
+    },
+    {
+      "item": "minecraft:golden_apple",
+      "min": 4,
+      "max": 8,
+      "weight": 10
+    },
+    {
+      "item": "minecraft:experience_bottle",
+      "min": 32,
+      "max": 64,
+      "weight": 10
+    },
+    {
+      "item": "minecraft:iron_block",
+      "min": 8,
+      "max": 14,
+      "weight": 7
+    },
+    {
+      "item": "minecraft:ender_pearl",
+      "min": 8,
+      "max": 16,
+      "weight": 6
+    },
+    {
+      "item": "minecraft:netherite_scrap",
+      "weight": 7
+    },
+    {
+      "item": "minecraft:enchanted_book[stored_enchantments={levels:{\"unbreaking\":3}}]",
+      "weight": 5
+    },
+    {
+      "item": "cataclysm:ancient_metal_ingot",
+      "min": 4,
+      "max": 8,
+      "weight": 6
+    },
+    {
+      "item": "irons_spellbooks:arcane_ingot",
+      "min": 2,
+      "max": 4,
+      "weight": 5
+    },
+    {
+      "item": "astralsorcery:starmetal_ingot",
+      "min": 4,
+      "max": 8,
+      "weight": 5
+    },
+    {
+      "item": "create:brass_ingot",
+      "min": 24,
+      "max": 48,
+      "weight": 5
+    },
+    {
+      "item": "ars_nouveau:source_gem",
+      "min": 32,
+      "max": 64,
+      "weight": 4
+    },
+    {
+      "item": "vp:mystery_chest",
+      "min": 1,
+      "max": 3,
+      "weight": 5
+    },
+    {
+      "item": "vp:shard",
+      "min": 2,
+      "max": 5,
+      "weight": 5
+    }
+  ],
+  "rare": [
+    {
+      "item": "minecraft:diamond",
+      "min": 8,
+      "max": 14,
+      "weight": 14
+    },
+    {
+      "item": "minecraft:netherite_scrap",
+      "min": 2,
+      "max": 4,
+      "weight": 11
+    },
+    {
+      "item": "minecraft:totem_of_undying",
+      "weight": 8
+    },
+    {
+      "item": "minecraft:enchanted_book[stored_enchantments={levels:{\"mending\":1}}]",
+      "weight": 8
+    },
+    {
+      "item": "minecraft:enchanted_book[stored_enchantments={levels:{\"fortune\":3}}]",
+      "weight": 6
+    },
+    {
+      "item": "minecraft:enchanted_book[stored_enchantments={levels:{\"looting\":3}}]",
+      "weight": 6
+    },
+    {
+      "item": "minecraft:enchanted_book[stored_enchantments={levels:{\"sharpness\":5}}]",
+      "weight": 5
+    },
+    {
+      "item": "minecraft:netherite_upgrade_smithing_template",
+      "weight": 7
+    },
+    {
+      "item": "cataclysm:ancient_metal_block",
+      "min": 2,
+      "max": 4,
+      "weight": 5
+    },
+    {
+      "item": "irons_spellbooks:upgrade_orb",
+      "weight": 5
+    },
+    {
+      "item": "astralsorcery:resonating_gem",
+      "min": 2,
+      "max": 4,
+      "weight": 5
+    },
+    {
+      "item": "create:precision_mechanism",
+      "min": 6,
+      "max": 12,
+      "weight": 5
+    },
+    {
+      "item": "relics:relic_experience_bottle",
+      "min": 2,
+      "max": 4,
+      "weight": 3
+    },
+    {
+      "item": "vp:refresher",
+      "min": 1,
+      "max": 2,
+      "weight": 5
+    }
+  ],
+  "epic": [
+    {
+      "item": "minecraft:netherite_ingot",
+      "min": 1,
+      "max": 2,
+      "weight": 12
+    },
+    {
+      "item": "minecraft:diamond_block",
+      "min": 2,
+      "max": 4,
+      "weight": 10
+    },
+    {
+      "item": "minecraft:enchanted_golden_apple",
+      "min": 1,
+      "max": 2,
+      "weight": 9
+    },
+    {
+      "item": "minecraft:netherite_upgrade_smithing_template",
+      "min": 2,
+      "max": 3,
+      "weight": 5
+    },
+    {
+      "item": "minecraft:shulker_box",
+      "min": 1,
+      "max": 2,
+      "weight": 6
+    },
+    {
+      "item": "minecraft:netherite_pickaxe[enchantments={levels:{\"efficiency\":5,\"fortune\":3,\"unbreaking\":3}}]",
+      "weight": 7
+    },
+    {
+      "item": "cataclysm:sandstorm_in_a_bottle",
+      "weight": 6
+    },
+    {
+      "item": "irons_spellbooks:upgrade_orb",
+      "min": 2,
+      "max": 3,
+      "weight": 5
+    },
+    {
+      "item": "astralsorcery:celestial_crystal",
+      "min": 1,
+      "max": 2,
+      "weight": 4
+    },
+    {
+      "item": "vp:chaos_orb",
+      "min": 1,
+      "max": 2,
+      "weight": 5
+    },
+    {
+      "item": "vp:refresher",
+      "min": 2,
+      "max": 3,
+      "weight": 4
+    }
+  ],
+  "legendary": [
+    {
+      "item": "minecraft:netherite_ingot",
+      "min": 4,
+      "max": 6,
+      "weight": 10
+    },
+    {
+      "item": "minecraft:diamond_block",
+      "min": 8,
+      "max": 12,
+      "weight": 8
+    },
+    {
+      "item": "minecraft:nether_star",
+      "min": 1,
+      "max": 2,
+      "weight": 7
+    },
+    {
+      "item": "minecraft:beacon",
+      "weight": 5
+    },
+    {
+      "item": "minecraft:heavy_core",
+      "weight": 6
+    },
+    {
+      "item": "minecraft:enchanted_golden_apple",
+      "min": 4,
+      "max": 6,
+      "weight": 6
+    },
+    {
+      "item": "cataclysm:wrath_of_the_desert",
+      "weight": 5
+    },
+    {
+      "item": "cataclysm:soul_render",
+      "weight": 5
+    },
+    {
+      "item": "vp:midas",
+      "weight": 4
+    },
+    {
+      "item": "vp:treasure",
+      "weight": 4
+    },
+    {
+      "item": "vp:stellar",
+      "min": 1,
+      "max": 2,
+      "weight": 4
+    },
+    {
+      "item": "vp:mask",
+      "weight": 3
+    }
+  ]
+}

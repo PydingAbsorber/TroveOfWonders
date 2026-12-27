@@ -31,6 +31,7 @@ public class TroveStructure extends Structure {
     private static final int MAX_SLOPE = 9;
     private static final int VILLAGE_MIN_CHUNKS = 4;
     private static final int SUBMERGED_DEPTH = 14;
+    private static final int[] NETHER_ROOM = {24, 15, 8};
 
     private final DungeonKind kind;
 
@@ -117,13 +118,15 @@ public class TroveStructure extends Structure {
 
     private static int netherFloor(GenerationContext context, int x, int z, WorldgenRandom random) {
         NoiseColumn column = context.chunkGenerator().getBaseColumn(x, z, context.heightAccessor(), context.randomState());
-        int free = 0;
-        for (int y = 100; y > 33; y--) {
-            if (column.getBlock(y).isAir()) {
-                free++;
-            } else {
-                if (free >= 8 && column.getBlock(y).getFluidState().isEmpty()) return y + 1;
-                free = 0;
+        for (int needed : NETHER_ROOM) {
+            int free = 0;
+            for (int y = 110; y > 33; y--) {
+                if (column.getBlock(y).isAir()) {
+                    free++;
+                } else {
+                    if (free >= needed && column.getBlock(y).getFluidState().isEmpty()) return y + 1;
+                    free = 0;
+                }
             }
         }
         return 45 + random.nextInt(35);

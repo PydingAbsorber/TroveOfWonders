@@ -6,7 +6,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.RandomizableContainer;
@@ -19,6 +18,7 @@ import net.minecraft.world.level.block.CrossCollisionBlock;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.WallBlock;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
@@ -32,6 +32,7 @@ public class TrovePiece extends StructurePiece {
     private final Rotation rotation;
     private final long seed;
     private final boolean end;
+    private volatile DungeonBlueprint blueprint;
 
     public TrovePiece(DungeonKind kind, BlockPos origin, Rotation rotation, long seed, boolean end) {
         super(ModRegistry.PIECE.get(), 0, new BoundingBox(origin.getX() - kind.halfSize, origin.getY() + (kind.onSurface() ? 0 : kind.minY), origin.getZ() - kind.halfSize,
@@ -66,7 +67,7 @@ public class TrovePiece extends StructurePiece {
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
         Rotation inverse = rotation == Rotation.CLOCKWISE_90 ? Rotation.COUNTERCLOCKWISE_90 : rotation == Rotation.COUNTERCLOCKWISE_90 ? Rotation.CLOCKWISE_90 : rotation;
         RandomSource blockRandom = RandomSource.create(seed);
-        DungeonBlueprint blueprint = new DungeonBlueprint(kind, end);
+        DungeonBlueprint blueprint = blueprint();
         for (int x = Math.max(box.minX(), boundingBox.minX()); x <= Math.min(box.maxX(), boundingBox.maxX()); x++) {
             for (int z = Math.max(box.minZ(), boundingBox.minZ()); z <= Math.min(box.maxZ(), boundingBox.maxZ()); z++) {
                 BlockPos local = new BlockPos(x - origin.getX(), 0, z - origin.getZ()).rotate(inverse);
@@ -76,14 +77,20 @@ public class TrovePiece extends StructurePiece {
                     blockRandom.setSeed(hash * 0x9E3779B97F4A7C15L);
                     BlockState state = blueprint.at(local.getX(), dy, local.getZ(), blockRandom);
                     if (state == null) continue;
-                    place(level, pos, state.rotate(rotation), hash);
+                    place(level, pos, state.rotate(rotation), hash, local);
                     if (dy == kind.minY && kind.onSurface()) foundation(level, pos, state);
                 }
             }
         }
     }
 
-    private void place(WorldGenLevel level, BlockPos pos, BlockState state, long hash) {
+    private DungeonBlueprint blueprint() {
+        DungeonBlueprint ready = blueprint;
+        if (ready == null) blueprint = ready = new DungeonBlueprint(kind, seed, end);
+        return ready;
+    }
+
+    private void place(WorldGenLevel level, BlockPos pos, BlockState state, long hash, BlockPos local) {
         level.setBlock(pos, state, Block.UPDATE_CLIENTS);
         if (state.getBlock() instanceof CrossCollisionBlock || state.getBlock() instanceof WallBlock || state.getBlock() instanceof StairBlock) {
             level.getChunk(pos).markPosForPostprocessing(pos.immutable());
@@ -92,8 +99,11 @@ public class TrovePiece extends StructurePiece {
         if (state.is(ModRegistry.CHESTS.get(kind.chest).get())) {
             if (level.getBlockEntity(pos) instanceof TroveChestBlockEntity chest) chest.guardians().arm(kind.roomRadius);
         } else if (state.getBlock() instanceof BarrelBlock) {
-            RandomizableContainer.setBlockEntityLootTable(level, RandomSource.create(hash), pos,
-                    ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.withDefaultNamespace(kind.lootTable)));
+            int corner = (local.getX() > 0 ? 1 : 0) + (local.getZ() > 0 ? 2 : 0);
+            BarrelLoot barrel = BarrelLoot.of(kind, seed, corner);
+            RandomizableContainer.setBlockEntityLootTable(level, RandomSource.create(hash), pos, ResourceKey.create(Registries.LOOT_TABLE, barrel.table()));
+            BlockEntity entity = level.getBlockEntity(pos);
+            if (entity != null) barrel.hideKeys(entity);
         }
     }
 

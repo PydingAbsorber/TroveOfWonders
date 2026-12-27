@@ -1,0 +1,334 @@
+{
+  "_comment": "A prize is chosen in two steps: first the category, then an item inside it. rarity_chances are percents of the rare, epic and legendary categories, common takes everything that is left. Entry: item id (components allowed) or #tag (first item of it), min/max count, weight among the items of the same category. Entries of missing mods are skipped. Apply with /trove reload.",
+  "rarity_chances": {
+    "rare": 38,
+    "epic": 14,
+    "legendary": 3
+  },
+  "common": [
+    {
+      "item": "minecraft:raw_copper",
+      "min": 13,
+      "max": 32,
+      "weight": 10
+    },
+    {
+      "item": "minecraft:raw_iron",
+      "min": 10,
+      "max": 19,
+      "weight": 10
+    },
+    {
+      "item": "minecraft:lapis_lazuli",
+      "min": 13,
+      "max": 32,
+      "weight": 10
+    },
+    {
+      "item": "minecraft:redstone",
+      "min": 13,
+      "max": 32,
+      "weight": 10
+    },
+    {
+      "item": "minecraft:experience_bottle",
+      "min": 3,
+      "max": 10,
+      "weight": 10
+    },
+    {
+      "item": "create:zinc_ingot",
+      "min": 6,
+      "max": 16,
+      "weight": 8
+    },
+    {
+      "item": "mekanism:raw_osmium",
+      "min": 10,
+      "max": 19,
+      "weight": 6
+    },
+    {
+      "item": "#c:raw_materials/tin",
+      "min": 10,
+      "max": 19,
+      "weight": 5
+    },
+    {
+      "item": "ars_nouveau:source_gem",
+      "min": 6,
+      "max": 16,
+      "weight": 6
+    },
+    {
+      "item": "malum:refined_soulstone",
+      "min": 5,
+      "max": 13,
+      "weight": 5
+    },
+    {
+      "item": "minecraft:raw_gold",
+      "min": 12,
+      "max": 24,
+      "weight": 10
+    },
+    {
+      "item": "minecraft:iron_ingot",
+      "min": 16,
+      "max": 32,
+      "weight": 10
+    },
+    {
+      "item": "minecraft:tnt",
+      "min": 6,
+      "max": 12,
+      "weight": 10
+    },
+    {
+      "item": "minecraft:golden_carrot",
+      "min": 8,
+      "max": 16,
+      "weight": 10
+    }
+  ],
+  "rare": [
+    {
+      "item": "minecraft:gold_ingot",
+      "min": 6,
+      "max": 14,
+      "weight": 12
+    },
+    {
+      "item": "minecraft:emerald",
+      "min": 4,
+      "max": 10,
+      "weight": 10
+    },
+    {
+      "item": "minecraft:golden_apple",
+      "min": 1,
+      "max": 2,
+      "weight": 8
+    },
+    {
+      "item": "minecraft:sniffer_egg",
+      "min": 1,
+      "max": 1,
+      "weight": 2
+    },
+    {
+      "item": "cataclysm:ancient_metal_ingot",
+      "min": 1,
+      "max": 3,
+      "weight": 8
+    },
+    {
+      "item": "cataclysm:koboleton_bone",
+      "min": 2,
+      "max": 6,
+      "weight": 6
+    },
+    {
+      "item": "create:brass_ingot",
+      "min": 6,
+      "max": 12,
+      "weight": 7
+    },
+    {
+      "item": "irons_spellbooks:arcane_essence",
+      "min": 4,
+      "max": 10,
+      "weight": 6
+    },
+    {
+      "item": "botania:rune_earth",
+      "min": 1,
+      "max": 2,
+      "weight": 4
+    },
+    {
+      "item": "astralsorcery:aquamarine",
+      "min": 4,
+      "max": 10,
+      "weight": 6
+    },
+    {
+      "item": "vp:mystery_chest",
+      "min": 1,
+      "max": 2,
+      "weight": 6
+    },
+    {
+      "item": "vp:shard",
+      "min": 1,
+      "max": 3,
+      "weight": 5
+    },
+    {
+      "item": "minecraft:diamond",
+      "min": 3,
+      "max": 6,
+      "weight": 10
+    }
+  ],
+  "epic": [
+    {
+      "item": "minecraft:diamond",
+      "min": 4,
+      "max": 8,
+      "weight": 12
+    },
+    {
+      "item": "minecraft:enchanted_golden_apple",
+      "min": 1,
+      "max": 1,
+      "weight": 3
+    },
+    {
+      "item": "minecraft:dune_armor_trim_smithing_template",
+      "min": 1,
+      "max": 1,
+      "weight": 6
+    },
+    {
+      "item": "minecraft:totem_of_undying",
+      "min": 1,
+      "max": 1,
+      "weight": 5
+    },
+    {
+      "item": "minecraft:netherite_scrap",
+      "min": 1,
+      "max": 3,
+      "weight": 8
+    },
+    {
+      "item": "minecraft:enchanted_book[stored_enchantments={levels:{\"minecraft:fortune\":3}}]",
+      "min": 1,
+      "max": 1,
+      "weight": 5
+    },
+    {
+      "item": "minecraft:enchanted_book[stored_enchantments={levels:{\"minecraft:looting\":3}}]",
+      "min": 1,
+      "max": 1,
+      "weight": 5
+    },
+    {
+      "item": "cataclysm:ancient_metal_block",
+      "min": 1,
+      "max": 1,
+      "weight": 6
+    },
+    {
+      "item": "cataclysm:sandstorm_in_a_bottle",
+      "min": 1,
+      "max": 1,
+      "weight": 3
+    },
+    {
+      "item": "cataclysm:khopesh",
+      "min": 1,
+      "max": 1,
+      "weight": 5
+    },
+    {
+      "item": "irons_spellbooks:arcane_ingot",
+      "min": 2,
+      "max": 4,
+      "weight": 5
+    },
+    {
+      "item": "astralsorcery:starmetal_ingot",
+      "min": 2,
+      "max": 5,
+      "weight": 5
+    },
+    {
+      "item": "vp:refresher",
+      "min": 1,
+      "max": 1,
+      "weight": 4
+    },
+    {
+      "item": "vp:chaos_orb",
+      "min": 1,
+      "max": 1,
+      "weight": 3
+    },
+    {
+      "item": "relics:relic_experience_bottle",
+      "min": 1,
+      "max": 3,
+      "weight": 3
+    }
+  ],
+  "legendary": [
+    {
+      "item": "minecraft:netherite_ingot",
+      "min": 1,
+      "max": 2,
+      "weight": 10
+    },
+    {
+      "item": "minecraft:netherite_upgrade_smithing_template",
+      "min": 1,
+      "max": 1,
+      "weight": 8
+    },
+    {
+      "item": "minecraft:beacon",
+      "min": 1,
+      "max": 1,
+      "weight": 3
+    },
+    {
+      "item": "minecraft:heavy_core",
+      "min": 1,
+      "max": 1,
+      "weight": 3
+    },
+    {
+      "item": "cataclysm:wrath_of_the_desert",
+      "min": 1,
+      "max": 1,
+      "weight": 4
+    },
+    {
+      "item": "cataclysm:remnant_skull",
+      "min": 1,
+      "max": 1,
+      "weight": 3
+    },
+    {
+      "item": "cataclysm:soul_render",
+      "min": 1,
+      "max": 1,
+      "weight": 3
+    },
+    {
+      "item": "vp:midas",
+      "min": 1,
+      "max": 1,
+      "weight": 4
+    },
+    {
+      "item": "vp:treasure",
+      "min": 1,
+      "max": 1,
+      "weight": 4
+    },
+    {
+      "item": "vp:stellar",
+      "min": 1,
+      "max": 1,
+      "weight": 4
+    },
+    {
+      "item": "vp:mask",
+      "min": 1,
+      "max": 1,
+      "weight": 3
+    }
+  ]
+}

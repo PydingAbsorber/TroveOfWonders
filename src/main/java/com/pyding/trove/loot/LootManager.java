@@ -7,6 +7,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.mojang.brigadier.StringReader;
 import com.pyding.trove.ChestType;
+import com.pyding.trove.TroveConfig;
 import com.pyding.trove.TroveOfWonders;
 import net.minecraft.commands.arguments.item.ItemParser;
 import net.minecraft.core.HolderLookup;
@@ -30,14 +31,16 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.EnumMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
-import java.util.stream.Collectors;
+import java.util.Set;
 
 public final class LootManager {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
     private static final String DEFAULTS = "/trove_defaults/";
+    private static final List<String> OLD_DEFAULTS = List.of("old/", "old/1.0.1/", "old/1.0.1-2/");
     private static final int OLD_LEGENDARY_WEIGHT = 3;
     private static Map<ChestType, ChestLoot> server = new EnumMap<>(ChestType.class);
     private static Map<ChestType, ChestLoot> client = new EnumMap<>(ChestType.class);
@@ -61,20 +64,55 @@ public final class LootManager {
     public static void load(HolderLookup.Provider registries) {
         Map<ChestType, ChestLoot> loaded = new EnumMap<>(ChestType.class);
         ItemParser parser = new ItemParser(registries);
+        boolean renewed = false;
         for (ChestType type : ChestType.values()) {
-            JsonObject json = upgrade(type, readConfig("loot/" + type.getSerializedName() + ".json"));
+            String name = "loot/" + type.getSerializedName() + ".json";
+            JsonObject json = upgrade(type, readConfig(name));
+            if (isOldDefault(name, json)) {
+                json = renew(name, json);
+                renewed = true;
+            }
             ChestLoot loot;
             try {
-                loot = parse(type, json, parser);
+                loot = parse(type, json, parser, registries);
             } catch (RuntimeException e) {
                 TroveOfWonders.LOGGER.error("Loot config of the {} chest is broken, using the built-in default", type.getSerializedName(), e);
-                loot = parse(type, readDefault("loot/" + type.getSerializedName() + ".json"), parser);
+                loot = parse(type, readDefault(name), parser, registries);
             }
             if (loot.entries().isEmpty()) TroveOfWonders.LOGGER.error("Loot config of the {} chest has no usable entries", type.getSerializedName());
             TroveOfWonders.LOGGER.info("Loaded {} loot entries for the {} chest", loot.entries().size(), type.getSerializedName());
             loaded.put(type, loot);
         }
         server = loaded;
+        if (renewed && TroveConfig.PITY_OPENINGS.get() == TroveConfig.OLD_PITY) {
+            TroveConfig.PITY_OPENINGS.set(TroveConfig.DEFAULT_PITY);
+            TroveConfig.SPEC.save();
+        }
+    }
+
+    private static boolean isOldDefault(String name, JsonObject json) {
+        JsonObject current = json.deepCopy();
+        current.remove("_comment");
+        JsonObject bundled = readDefault(name);
+        bundled.remove("_comment");
+        if (bundled.equals(current)) return false;
+        return OLD_DEFAULTS.stream().anyMatch(version -> {
+            JsonObject old = readDefault(version + name);
+            old.remove("_comment");
+            return old.equals(current);
+        });
+    }
+
+    private static JsonObject renew(String name, JsonObject old) {
+        JsonObject bundled = readDefault(name);
+        try {
+            Files.writeString(FMLPaths.CONFIGDIR.get().resolve(TroveOfWonders.MODID).resolve(name), GSON.toJson(bundled));
+            TroveOfWonders.LOGGER.info("{} was never edited, replaced it with the new default", name);
+            return bundled;
+        } catch (IOException e) {
+            TroveOfWonders.LOGGER.error("Could not update {}", name, e);
+            return old;
+        }
     }
 
     public static JsonObject readConfig(String name) {
@@ -131,7 +169,7 @@ public final class LootManager {
 
     private record Raw(ItemStack stack, int min, int max, float weight) {}
 
-    private static ChestLoot parse(ChestType type, JsonObject json, ItemParser parser) {
+    private static ChestLoot parse(ChestType type, JsonObject json, ItemParser parser, HolderLookup.Provider registries) {
         LootRarity[] rarities = LootRarity.values();
         List<List<Raw>> raw = new ArrayList<>(rarities.length);
         for (LootRarity rarity : rarities) {
@@ -145,8 +183,21 @@ public final class LootManager {
             }
             raw.add(list);
         }
+        if (GsonHelper.getAsBoolean(json, "check_power", false)) {
+            List<Raw> demoted = new ArrayList<>();
+            for (LootRarity rarity : rarities) {
+                raw.get(rarity.ordinal()).removeIf(r -> {
+                    if (GearLoot.isWorthy(r.stack, rarity)) return false;
+                    if (rarity.ordinal() > LootRarity.RARE.ordinal() && GearLoot.isWorthy(r.stack, LootRarity.RARE)) demoted.add(r);
+                    return true;
+                });
+            }
+            raw.get(LootRarity.RARE.ordinal()).addAll(demoted);
+        }
         if (json.get("auto") instanceof JsonObject auto) {
-            for (GearLoot.Found found : GearLoot.collect(auto, raw.stream().flatMap(List::stream).map(r -> r.stack.getItem()).collect(Collectors.toSet()))) {
+            float[] listed = new float[rarities.length];
+            for (LootRarity rarity : rarities) for (Raw r : raw.get(rarity.ordinal())) listed[rarity.ordinal()] += r.weight;
+            for (GearLoot.Found found : GearLoot.collect(auto, listedMods(json), listed)) {
                 raw.get(found.rarity().ordinal()).add(new Raw(new ItemStack(found.item()), 1, 1, found.weight()));
             }
         }
@@ -159,7 +210,18 @@ public final class LootManager {
             for (Raw r : list) entries.add(new ChestLoot.Entry(r.stack, r.min, r.max, rarity, chances[rarity.ordinal()] * r.weight / weights));
         }
         entries.sort(Comparator.comparing(ChestLoot.Entry::rarity).thenComparing(e -> -e.chance()));
-        return new ChestLoot(entries);
+        return new ChestLoot(entries, json.get("enchanting") instanceof JsonObject enchanting ? GearEnchanting.parse(enchanting, registries) : null);
+    }
+
+    private static Set<String> listedMods(JsonObject json) {
+        Set<String> mods = new HashSet<>();
+        mods.add("minecraft");
+        for (LootRarity rarity : LootRarity.values()) {
+            for (JsonElement element : GsonHelper.getAsJsonArray(json, rarity.key, new JsonArray())) {
+                if (element instanceof JsonObject entry && entry.has("item")) mods.add(entry.get("item").getAsString().split("[:\\[]")[0]);
+            }
+        }
+        return mods;
     }
 
     private static float[] categoryChances(JsonObject json, List<List<Raw>> raw) {
@@ -203,7 +265,7 @@ public final class LootManager {
         if (stack.isEmpty()) return Optional.empty();
         int min = Mth.clamp(GsonHelper.getAsInt(json, "min", 1), 1, 99);
         int max = Mth.clamp(GsonHelper.getAsInt(json, "max", min), min, 99);
-        int weight = GsonHelper.getAsInt(json, "weight", 10);
+        float weight = GsonHelper.getAsFloat(json, "weight", 10);
         return weight <= 0 ? Optional.empty() : Optional.of(new Raw(stack, min, max, weight));
     }
 

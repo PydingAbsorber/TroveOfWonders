@@ -35,6 +35,7 @@ import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.AbstractSkeleton;
 import net.minecraft.world.entity.monster.Zombie;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -54,6 +55,7 @@ import java.util.UUID;
 public class GuardianEncounter {
     public static final String GUARD_TAG = "trove_of_wonders:guards_chest";
     private static final int MISSING_LIMIT = 15;
+    private static final int RECALL_SECONDS = 60;
 
     private static final double KEY_RANGE = 24;
     private static final Item[] HELMETS = {Items.IRON_HELMET, Items.CHAINMAIL_HELMET, Items.GOLDEN_HELMET};
@@ -65,6 +67,8 @@ public class GuardianEncounter {
     private State state = State.NONE;
     private int radius = 8;
     private int total;
+    private boolean bonus;
+    private int seconds;
     private final Map<UUID, Integer> alive = new HashMap<>();
     @Nullable
     private ServerBossEvent bossBar;
@@ -76,7 +80,14 @@ public class GuardianEncounter {
     public void arm(int radius) {
         this.radius = radius;
         this.state = State.DORMANT;
+        this.bonus = true;
         chest.setChanged();
+    }
+
+    public boolean takeBonus() {
+        boolean first = bonus;
+        bonus = false;
+        return first;
     }
 
     public boolean isCleared() {
@@ -95,6 +106,12 @@ public class GuardianEncounter {
                 }
             }
         } else if (level.getGameTime() % 20 == 0) {
+            boolean recall = ++seconds % RECALL_SECONDS == 0;
+            for (UUID id : alive.keySet()) {
+                if (!(level.getEntity(id) instanceof Mob mob) || !mob.isAlive()) continue;
+                if (!mob.hasGlowingTag()) mob.setGlowingTag(true);
+                if (recall && isLost(level, mob)) recall(level, mob);
+            }
             if (level.players().stream().noneMatch(p -> p.isAlive() && !p.isSpectator() && inRoom(p))) {
                 updateBar(level);
                 return;
@@ -114,11 +131,33 @@ public class GuardianEncounter {
         return d.horizontalDistanceSqr() <= radius * radius && d.y > -4 && d.y < 8;
     }
 
+    private boolean isLost(ServerLevel level, Mob mob) {
+        if (!inRoom(mob)) return true;
+        Vec3 eye = chest.getBlockPos().getCenter().add(0, 1.2, 0);
+        boolean hidden = level.clip(new ClipContext(eye, mob.getEyePosition(), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, mob)).getType() != HitResult.Type.MISS;
+        return hidden && level.players().stream().noneMatch(p -> p.isAlive() && !p.isSpectator() && inRoom(p) && mob.hasLineOfSight(p));
+    }
+
+    private void recall(ServerLevel level, Mob mob) {
+        Vec3 pos = findSpot(level, mob, level.random);
+        level.sendParticles(ParticleTypes.POOF, mob.getX(), mob.getY(0.5), mob.getZ(), 15, 0.3, 0.5, 0.3, 0.05);
+        mob.stopRiding();
+        mob.getNavigation().stop();
+        mob.setDeltaMovement(Vec3.ZERO);
+        mob.resetFallDistance();
+        mob.teleportTo(pos.x, pos.y, pos.z);
+        level.sendParticles(ParticleTypes.PORTAL, pos.x, pos.y + mob.getBbHeight() / 2, pos.z, 30, 0.3, 0.5, 0.3, 0.3);
+        level.playSound(null, pos.x, pos.y, pos.z, SoundEvents.ENDERMAN_TELEPORT, SoundSource.HOSTILE, 0.8F, 1);
+        Player target = level.getNearestPlayer(mob, radius * 2);
+        if (target != null && mob.canAttack(target)) mob.setTarget(target);
+    }
+
     private void begin(ServerLevel level, ServerPlayer player) {
         RandomSource random = level.random;
         int min = TroveConfig.MOBS_MIN.get();
         int count = min + random.nextInt(Math.max(0, TroveConfig.MOBS_MAX.get() - min) + 1);
         state = State.FIGHTING;
+        seconds = 0;
         alive.clear();
         if (level.getDifficulty() != Difficulty.PEACEFUL) {
             for (EntityType<?> type : GuardianList.roll(chest.chestType(), count, random)) spawn(level, type, player, random);
@@ -143,6 +182,7 @@ public class GuardianEncounter {
             mob.setPersistenceRequired();
             mob.getPersistentData().put(GUARD_TAG, NbtUtils.writeBlockPos(chest.getBlockPos()));
             mob.setTarget(target);
+            mob.setGlowingTag(true);
             if (chest.chestType() == ChestType.CASINO) mob.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, MobEffectInstance.INFINITE_DURATION, 0, false, false));
             if (chest.chestType() == ChestType.WEAPON) equipGladiator(mob, random);
             if (!level.addFreshEntity(mob)) return;
@@ -245,6 +285,8 @@ public class GuardianEncounter {
         tag.putString("State", state.name());
         tag.putInt("Radius", radius);
         tag.putInt("Total", total);
+        tag.putInt("Seconds", seconds);
+        tag.putBoolean("Bonus", bonus);
         ListTag ids = new ListTag();
         alive.keySet().forEach(id -> ids.add(NbtUtils.createUUID(id)));
         tag.put("Alive", ids);
@@ -259,6 +301,8 @@ public class GuardianEncounter {
         }
         radius = Math.max(3, tag.getInt("Radius"));
         total = tag.getInt("Total");
+        seconds = tag.getInt("Seconds");
+        bonus = tag.contains("Bonus") ? tag.getBoolean("Bonus") : !isCleared();
         alive.clear();
         for (Tag id : tag.getList("Alive", Tag.TAG_INT_ARRAY)) {
             if (id instanceof IntArrayTag array && array.size() == 4) alive.put(NbtUtils.loadUUID(array), 0);

@@ -116,13 +116,13 @@ public class TroveChestBlock extends BaseEntityBlock implements SimpleWaterlogge
     @Nullable
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> beType) {
-        if (level.isClientSide || !state.getValue(SEALED)) return null;
+        if (level.isClientSide) return null;
         return createTickerHelper(beType, ModRegistry.CHEST_BE.get(), (l, p, s, be) -> be.serverTick());
     }
 
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-        if (!state.getValue(SEALED) || !(stack.getItem() instanceof TroveKeyItem key)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        if (!(stack.getItem() instanceof TroveKeyItem key)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (!(player instanceof ServerPlayer serverPlayer)) return ItemInteractionResult.SUCCESS;
         if (key.type != type) {
             deny(level, pos, player, Component.translatable("message.trove_of_wonders.wrong_key", ModRegistry.key(type).getHoverName()));
@@ -141,8 +141,10 @@ public class TroveChestBlock extends BaseEntityBlock implements SimpleWaterlogge
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (level.isClientSide) return InteractionResult.SUCCESS;
         if (level.getBlockEntity(pos) instanceof TroveChestBlockEntity be) {
-            if (!state.getValue(SEALED)) be.openStorage(player, player.isSecondaryUseActive());
-            else if (be.isProtected()) deny(level, pos, player, Component.translatable("message.trove_of_wonders.guarded"));
+            if (!state.getValue(SEALED)) {
+                if (be.isPlaying()) deny(level, pos, player, Component.translatable("message.trove_of_wonders.busy"));
+                else be.openStorage(player, player.isSecondaryUseActive());
+            } else if (be.isProtected()) deny(level, pos, player, Component.translatable("message.trove_of_wonders.guarded"));
             else if (!be.isBusy()) deny(level, pos, player, Component.translatable("message.trove_of_wonders.need_key", ModRegistry.key(type).getHoverName()));
         }
         return InteractionResult.CONSUME;

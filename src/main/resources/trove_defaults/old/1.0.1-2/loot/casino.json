@@ -1,0 +1,334 @@
+{
+  "_comment": "A prize is chosen in two steps: first the category, then an item inside it. rarity_chances are percents of the rare, epic and legendary categories, common takes everything that is left. Entry: item id (components allowed) or #tag (first item of it), min/max count, weight among the items of the same category. Entries of missing mods are skipped. Apply with /trove reload.",
+  "rarity_chances": {
+    "rare": 38,
+    "epic": 14,
+    "legendary": 3
+  },
+  "common": [
+    {
+      "item": "minecraft:gold_ingot",
+      "min": 20,
+      "max": 40,
+      "weight": 12
+    },
+    {
+      "item": "minecraft:diamond",
+      "min": 2,
+      "max": 4,
+      "weight": 10
+    },
+    {
+      "item": "minecraft:ender_pearl",
+      "min": 8,
+      "max": 16,
+      "weight": 10
+    },
+    {
+      "item": "minecraft:blaze_rod",
+      "min": 4,
+      "max": 8,
+      "weight": 9
+    },
+    {
+      "item": "minecraft:golden_carrot",
+      "min": 24,
+      "max": 48,
+      "weight": 9
+    },
+    {
+      "item": "minecraft:experience_bottle",
+      "min": 24,
+      "max": 48,
+      "weight": 9
+    },
+    {
+      "item": "minecraft:iron_ingot",
+      "min": 24,
+      "max": 48,
+      "weight": 7
+    },
+    {
+      "item": "minecraft:quartz",
+      "min": 48,
+      "max": 64,
+      "weight": 6
+    },
+    {
+      "item": "minecraft:obsidian",
+      "min": 16,
+      "max": 32,
+      "weight": 5
+    },
+    {
+      "item": "minecraft:glowstone",
+      "min": 16,
+      "max": 32,
+      "weight": 5
+    },
+    {
+      "item": "minecraft:potion[potion_contents={potion:\"minecraft:long_fire_resistance\"}]",
+      "min": 2,
+      "max": 3,
+      "weight": 5
+    },
+    {
+      "item": "create:brass_ingot",
+      "min": 8,
+      "max": 16,
+      "weight": 6
+    },
+    {
+      "item": "create:rose_quartz",
+      "min": 24,
+      "max": 48,
+      "weight": 4
+    },
+    {
+      "item": "irons_spellbooks:cinder_essence",
+      "min": 8,
+      "max": 16,
+      "weight": 5
+    }
+  ],
+  "rare": [
+    {
+      "item": "minecraft:diamond",
+      "min": 6,
+      "max": 10,
+      "weight": 14
+    },
+    {
+      "item": "minecraft:netherite_scrap",
+      "min": 1,
+      "max": 3,
+      "weight": 11
+    },
+    {
+      "item": "minecraft:golden_apple",
+      "min": 4,
+      "max": 8,
+      "weight": 10
+    },
+    {
+      "item": "minecraft:gold_block",
+      "min": 4,
+      "max": 7,
+      "weight": 8
+    },
+    {
+      "item": "minecraft:emerald",
+      "min": 20,
+      "max": 40,
+      "weight": 6
+    },
+    {
+      "item": "minecraft:wither_skeleton_skull",
+      "weight": 6
+    },
+    {
+      "item": "minecraft:enchanted_book[stored_enchantments={levels:{\"protection\":4}}]",
+      "weight": 5
+    },
+    {
+      "item": "minecraft:enchanted_book[stored_enchantments={levels:{\"sharpness\":5}}]",
+      "weight": 5
+    },
+    {
+      "item": "minecraft:enchanted_book[stored_enchantments={levels:{\"feather_falling\":4}}]",
+      "weight": 5
+    },
+    {
+      "item": "create:precision_mechanism",
+      "min": 4,
+      "max": 8,
+      "weight": 7
+    },
+    {
+      "item": "create:brass_ingot",
+      "min": 24,
+      "max": 48,
+      "weight": 6
+    },
+    {
+      "item": "irons_spellbooks:cooldown_ring",
+      "weight": 4
+    },
+    {
+      "item": "irons_spellbooks:arcane_ingot",
+      "min": 2,
+      "max": 4,
+      "weight": 5
+    },
+    {
+      "item": "botania:rune_greed",
+      "weight": 4
+    },
+    {
+      "item": "cataclysm:black_steel_ingot",
+      "min": 8,
+      "max": 16,
+      "weight": 4
+    },
+    {
+      "item": "vp:mystery_chest",
+      "min": 2,
+      "max": 3,
+      "weight": 8
+    },
+    {
+      "item": "vp:shard",
+      "min": 4,
+      "max": 8,
+      "weight": 5
+    },
+    {
+      "item": "relics:relic_experience_bottle",
+      "min": 2,
+      "max": 4,
+      "weight": 3
+    }
+  ],
+  "epic": [
+    {
+      "item": "minecraft:netherite_scrap",
+      "min": 4,
+      "max": 8,
+      "weight": 12
+    },
+    {
+      "item": "minecraft:diamond",
+      "min": 14,
+      "max": 22,
+      "weight": 12
+    },
+    {
+      "item": "minecraft:enchanted_golden_apple",
+      "min": 1,
+      "max": 2,
+      "weight": 8
+    },
+    {
+      "item": "minecraft:totem_of_undying",
+      "min": 1,
+      "max": 2,
+      "weight": 8
+    },
+    {
+      "item": "minecraft:netherite_upgrade_smithing_template",
+      "min": 1,
+      "max": 2,
+      "weight": 8
+    },
+    {
+      "item": "minecraft:enchanted_book[stored_enchantments={levels:{\"mending\":1}}]",
+      "weight": 7
+    },
+    {
+      "item": "minecraft:wither_skeleton_skull",
+      "min": 3,
+      "max": 3,
+      "weight": 6
+    },
+    {
+      "item": "create:experience_block",
+      "min": 8,
+      "max": 16,
+      "weight": 5
+    },
+    {
+      "item": "cataclysm:ignitium_ingot",
+      "min": 2,
+      "max": 3,
+      "weight": 5
+    },
+    {
+      "item": "irons_spellbooks:upgrade_orb",
+      "min": 1,
+      "max": 2,
+      "weight": 5
+    },
+    {
+      "item": "botania:dice",
+      "weight": 3
+    },
+    {
+      "item": "vp:refresher",
+      "min": 2,
+      "max": 3,
+      "weight": 5
+    },
+    {
+      "item": "vp:corrupted_fragment",
+      "min": 8,
+      "max": 16,
+      "weight": 4
+    }
+  ],
+  "legendary": [
+    {
+      "item": "minecraft:netherite_ingot",
+      "min": 3,
+      "max": 5,
+      "weight": 11
+    },
+    {
+      "item": "minecraft:diamond_block",
+      "min": 5,
+      "max": 9,
+      "weight": 9
+    },
+    {
+      "item": "minecraft:nether_star",
+      "min": 1,
+      "max": 2,
+      "weight": 7
+    },
+    {
+      "item": "minecraft:enchanted_golden_apple",
+      "min": 3,
+      "max": 5,
+      "weight": 7
+    },
+    {
+      "item": "minecraft:beacon",
+      "weight": 5
+    },
+    {
+      "item": "cataclysm:ignitium_block",
+      "min": 1,
+      "max": 2,
+      "weight": 4
+    },
+    {
+      "item": "botania:gaia_ingot",
+      "min": 2,
+      "max": 4,
+      "weight": 3
+    },
+    {
+      "item": "draconicevolution:draconium_ingot",
+      "min": 8,
+      "max": 16,
+      "weight": 3
+    },
+    {
+      "item": "vp:midas",
+      "weight": 4
+    },
+    {
+      "item": "vp:stellar",
+      "min": 1,
+      "max": 2,
+      "weight": 5
+    },
+    {
+      "item": "vp:ball",
+      "weight": 3
+    },
+    {
+      "item": "vp:donut",
+      "weight": 3
+    }
+  ]
+}

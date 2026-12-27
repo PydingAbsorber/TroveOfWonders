@@ -1,0 +1,514 @@
+{
+  "_comment": "A prize is chosen in two steps: first the category, then an item inside it. rarity_chances are percents of the rare, epic and legendary categories, common takes everything that is left. Entry: item id (components allowed) or #tag (first item of it), min/max count, weight among the items of the same category. Entries of missing mods are skipped. Apply with /trove reload.",
+  "rarity_chances": {
+    "rare": 38,
+    "epic": 14,
+    "legendary": 3
+  },
+  "common": [
+    {
+      "item": "minecraft:lapis_lazuli",
+      "min": 16,
+      "max": 38,
+      "weight": 12
+    },
+    {
+      "item": "minecraft:amethyst_shard",
+      "min": 13,
+      "max": 32,
+      "weight": 12
+    },
+    {
+      "item": "minecraft:experience_bottle",
+      "min": 6,
+      "max": 16,
+      "weight": 12
+    },
+    {
+      "item": "minecraft:glowstone_dust",
+      "min": 13,
+      "max": 32,
+      "weight": 8
+    },
+    {
+      "item": "minecraft:phantom_membrane",
+      "min": 3,
+      "max": 8,
+      "weight": 6
+    },
+    {
+      "item": "minecraft:ender_pearl",
+      "min": 3,
+      "max": 8,
+      "weight": 8
+    },
+    {
+      "item": "irons_spellbooks:arcane_essence",
+      "min": 10,
+      "max": 22,
+      "weight": 12
+    },
+    {
+      "item": "irons_spellbooks:common_ink",
+      "min": 2,
+      "max": 5,
+      "weight": 8
+    },
+    {
+      "item": "ars_nouveau:source_gem",
+      "min": 10,
+      "max": 26,
+      "weight": 12
+    },
+    {
+      "item": "ars_nouveau:magebloom_fiber",
+      "min": 6,
+      "max": 16,
+      "weight": 8
+    },
+    {
+      "item": "botania:mana_powder",
+      "min": 6,
+      "max": 19,
+      "weight": 8
+    },
+    {
+      "item": "botania:manasteel_ingot",
+      "min": 3,
+      "max": 10,
+      "weight": 9
+    },
+    {
+      "item": "astralsorcery:stardust",
+      "min": 5,
+      "max": 13,
+      "weight": 9
+    },
+    {
+      "item": "astralsorcery:illumination_powder",
+      "min": 6,
+      "max": 16,
+      "weight": 7
+    },
+    {
+      "item": "malum:arcane_spirit",
+      "min": 6,
+      "max": 16,
+      "weight": 7
+    },
+    {
+      "item": "malum:hex_ash",
+      "min": 10,
+      "max": 22,
+      "weight": 6
+    },
+    {
+      "item": "spectrum:topaz_shard",
+      "min": 10,
+      "max": 22,
+      "weight": 5
+    },
+    {
+      "item": "spectrum:citrine_shard",
+      "min": 10,
+      "max": 22,
+      "weight": 5
+    },
+    {
+      "item": "thaumaturge:salis_mundus",
+      "min": 3,
+      "max": 10,
+      "weight": 5
+    },
+    {
+      "item": "aether:ambrosium_shard",
+      "min": 13,
+      "max": 32,
+      "weight": 4
+    },
+    {
+      "item": "minecraft:spectral_arrow",
+      "min": 16,
+      "max": 32,
+      "weight": 10
+    },
+    {
+      "item": "minecraft:redstone",
+      "min": 24,
+      "max": 48,
+      "weight": 10
+    }
+  ],
+  "rare": [
+    {
+      "item": "minecraft:ender_eye",
+      "min": 2,
+      "max": 6,
+      "weight": 10
+    },
+    {
+      "item": "minecraft:blaze_rod",
+      "min": 3,
+      "max": 8,
+      "weight": 8
+    },
+    {
+      "item": "minecraft:echo_shard",
+      "min": 1,
+      "max": 3,
+      "weight": 9
+    },
+    {
+      "item": "minecraft:end_crystal",
+      "min": 1,
+      "max": 2,
+      "weight": 5
+    },
+    {
+      "item": "minecraft:dragon_breath",
+      "min": 2,
+      "max": 6,
+      "weight": 7
+    },
+    {
+      "item": "minecraft:enchanted_book[stored_enchantments={levels:{\"minecraft:unbreaking\":3}}]",
+      "min": 1,
+      "max": 1,
+      "weight": 6
+    },
+    {
+      "item": "irons_spellbooks:rare_ink",
+      "min": 1,
+      "max": 2,
+      "weight": 9
+    },
+    {
+      "item": "irons_spellbooks:mana_ring",
+      "min": 1,
+      "max": 1,
+      "weight": 5
+    },
+    {
+      "item": "irons_spellbooks:arcane_ingot",
+      "min": 1,
+      "max": 3,
+      "weight": 8
+    },
+    {
+      "item": "ars_nouveau:novice_spell_book",
+      "min": 1,
+      "max": 1,
+      "weight": 4
+    },
+    {
+      "item": "ars_nouveau:manipulation_essence",
+      "min": 2,
+      "max": 5,
+      "weight": 7
+    },
+    {
+      "item": "botania:mana_pearl",
+      "min": 2,
+      "max": 5,
+      "weight": 8
+    },
+    {
+      "item": "botania:mana_diamond",
+      "min": 1,
+      "max": 3,
+      "weight": 7
+    },
+    {
+      "item": "botania:pixie_dust",
+      "min": 2,
+      "max": 6,
+      "weight": 6
+    },
+    {
+      "item": "astralsorcery:starmetal_ingot",
+      "min": 2,
+      "max": 5,
+      "weight": 9
+    },
+    {
+      "item": "astralsorcery:rock_crystal",
+      "min": 1,
+      "max": 2,
+      "weight": 7
+    },
+    {
+      "item": "malum:soul_stained_steel_ingot",
+      "min": 2,
+      "max": 5,
+      "weight": 7
+    },
+    {
+      "item": "malum:hallowed_gold_ingot",
+      "min": 2,
+      "max": 5,
+      "weight": 7
+    },
+    {
+      "item": "mysticalagriculture:prosperity_shard",
+      "min": 6,
+      "max": 14,
+      "weight": 4
+    },
+    {
+      "item": "twilightforest:transformation_powder",
+      "min": 4,
+      "max": 10,
+      "weight": 4
+    },
+    {
+      "item": "thaumaturge:ingot_thaumium",
+      "min": 2,
+      "max": 5,
+      "weight": 5
+    },
+    {
+      "item": "vp:shard",
+      "min": 2,
+      "max": 5,
+      "weight": 8
+    },
+    {
+      "item": "vp:mystery_chest",
+      "min": 1,
+      "max": 3,
+      "weight": 6
+    },
+    {
+      "item": "minecraft:diamond",
+      "min": 3,
+      "max": 6,
+      "weight": 10
+    }
+  ],
+  "epic": [
+    {
+      "item": "minecraft:shulker_shell",
+      "min": 2,
+      "max": 4,
+      "weight": 9
+    },
+    {
+      "item": "minecraft:totem_of_undying",
+      "min": 1,
+      "max": 1,
+      "weight": 7
+    },
+    {
+      "item": "minecraft:enchanted_book[stored_enchantments={levels:{\"minecraft:mending\":1}}]",
+      "min": 1,
+      "max": 1,
+      "weight": 9
+    },
+    {
+      "item": "minecraft:enchanted_book[stored_enchantments={levels:{\"minecraft:sharpness\":5}}]",
+      "min": 1,
+      "max": 1,
+      "weight": 6
+    },
+    {
+      "item": "minecraft:enchanted_book[stored_enchantments={levels:{\"minecraft:protection\":4}}]",
+      "min": 1,
+      "max": 1,
+      "weight": 6
+    },
+    {
+      "item": "minecraft:eye_armor_trim_smithing_template",
+      "min": 1,
+      "max": 1,
+      "weight": 5
+    },
+    {
+      "item": "irons_spellbooks:epic_ink",
+      "min": 1,
+      "max": 1,
+      "weight": 8
+    },
+    {
+      "item": "irons_spellbooks:upgrade_orb",
+      "min": 1,
+      "max": 1,
+      "weight": 6
+    },
+    {
+      "item": "irons_spellbooks:diamond_spell_book",
+      "min": 1,
+      "max": 1,
+      "weight": 4
+    },
+    {
+      "item": "ars_nouveau:apprentice_spell_book",
+      "min": 1,
+      "max": 1,
+      "weight": 5
+    },
+    {
+      "item": "ars_nouveau:wilden_tribute",
+      "min": 1,
+      "max": 1,
+      "weight": 4
+    },
+    {
+      "item": "botania:terrasteel_ingot",
+      "min": 1,
+      "max": 2,
+      "weight": 7
+    },
+    {
+      "item": "botania:dragonstone",
+      "min": 2,
+      "max": 4,
+      "weight": 5
+    },
+    {
+      "item": "astralsorcery:resonating_gem",
+      "min": 1,
+      "max": 3,
+      "weight": 6
+    },
+    {
+      "item": "astralsorcery:celestial_crystal",
+      "min": 1,
+      "max": 1,
+      "weight": 5
+    },
+    {
+      "item": "malum:malignant_pewter_ingot",
+      "min": 1,
+      "max": 2,
+      "weight": 4
+    },
+    {
+      "item": "twilightforest:carminite",
+      "min": 2,
+      "max": 5,
+      "weight": 3
+    },
+    {
+      "item": "spectrum:moonstone_shard",
+      "min": 4,
+      "max": 10,
+      "weight": 3
+    },
+    {
+      "item": "vp:refresher",
+      "min": 1,
+      "max": 2,
+      "weight": 5
+    },
+    {
+      "item": "vp:chaos_orb",
+      "min": 1,
+      "max": 2,
+      "weight": 5
+    }
+  ],
+  "legendary": [
+    {
+      "item": "minecraft:elytra",
+      "min": 1,
+      "max": 1,
+      "weight": 8
+    },
+    {
+      "item": "minecraft:nether_star",
+      "min": 1,
+      "max": 1,
+      "weight": 7
+    },
+    {
+      "item": "minecraft:enchanted_golden_apple",
+      "min": 2,
+      "max": 2,
+      "weight": 5
+    },
+    {
+      "item": "irons_spellbooks:legendary_ink",
+      "min": 1,
+      "max": 1,
+      "weight": 8
+    },
+    {
+      "item": "irons_spellbooks:netherite_spell_book",
+      "min": 1,
+      "max": 1,
+      "weight": 5
+    },
+    {
+      "item": "irons_spellbooks:lightning_rod",
+      "min": 1,
+      "max": 1,
+      "weight": 2
+    },
+    {
+      "item": "ars_nouveau:archmage_spell_book",
+      "min": 1,
+      "max": 1,
+      "weight": 5
+    },
+    {
+      "item": "botania:gaia_ingot",
+      "min": 1,
+      "max": 3,
+      "weight": 6
+    },
+    {
+      "item": "botania:life_essence",
+      "min": 4,
+      "max": 8,
+      "weight": 4
+    },
+    {
+      "item": "astralsorcery:shifting_star",
+      "min": 1,
+      "max": 1,
+      "weight": 5
+    },
+    {
+      "item": "astralsorcery:akashic_singularity",
+      "min": 1,
+      "max": 1,
+      "weight": 1
+    },
+    {
+      "item": "vp:chaos",
+      "min": 1,
+      "max": 1,
+      "weight": 3
+    },
+    {
+      "item": "vp:prism",
+      "min": 1,
+      "max": 1,
+      "weight": 3
+    },
+    {
+      "item": "vp:rune",
+      "min": 1,
+      "max": 1,
+      "weight": 3
+    },
+    {
+      "item": "vp:book",
+      "min": 1,
+      "max": 1,
+      "weight": 3
+    },
+    {
+      "item": "vp:celestial_mirror",
+      "min": 1,
+      "max": 1,
+      "weight": 1
+    },
+    {
+      "item": "vp:stellar",
+      "min": 1,
+      "max": 2,
+      "weight": 5
+    }
+  ]
+}

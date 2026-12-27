@@ -6,7 +6,12 @@ import com.pyding.trove.ChestType;
 import com.pyding.trove.ModRegistry;
 import com.pyding.trove.TroveConfig;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
+import com.pyding.trove.worldgen.BarrelLoot;
+import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
@@ -78,6 +83,9 @@ public class AddKeyModifier extends LootModifier {
         } else if (path.startsWith("chests/") || path.equals("gameplay/fishing/treasure")) {
             ChestType type = chestTable(table);
             if (type != null && context.getRandom().nextFloat() < TroveConfig.KEY_CHEST_CHANCE.get()) loot.add(ModRegistry.key(type));
+            Vec3 origin = context.getParamOrNull(LootContextParams.ORIGIN);
+            BlockEntity container = origin == null ? null : context.getLevel().getBlockEntity(BlockPos.containing(origin));
+            if (container != null) loot.addAll(BarrelLoot.takeKeys(container));
         }
         return loot;
     }

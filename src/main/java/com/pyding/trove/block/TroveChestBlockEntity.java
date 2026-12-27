@@ -93,6 +93,10 @@ public class TroveChestBlockEntity extends BlockEntity {
     }
 
     public boolean isBusy() {
+        return isPlaying() || viewers > 0;
+    }
+
+    public boolean isPlaying() {
         return phase != Phase.NONE;
     }
 
@@ -123,6 +127,7 @@ public class TroveChestBlockEntity extends BlockEntity {
     }
 
     public void startGame(ServerPlayer player) {
+        heldOpen = false;
         ChestType type = chestType();
         playerId = player.getUUID();
         prepareGame(player);
@@ -134,7 +139,7 @@ public class TroveChestBlockEntity extends BlockEntity {
     }
 
     private void prepareGame(ServerPlayer player) {
-        game = GameSession.create(worldPosition, chestType(), player);
+        game = GameSession.create(worldPosition, chestType(), player, guardians.takeBonus());
         pending.clear();
         for (Reward reward : GameSession.prizes(game)) pending.addAll(reward.split());
         setChanged();

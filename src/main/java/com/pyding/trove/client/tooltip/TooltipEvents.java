@@ -52,6 +52,7 @@ public final class TooltipEvents {
                 return;
             }
             text(out, Component.translatable(PREFIX + "key.opens", key.type.displayName()).withStyle(ChatFormatting.GRAY));
+            text(out, Component.translatable(PREFIX + "key.home").withStyle(ChatFormatting.GRAY));
             text(out, Component.translatable(PREFIX + "key.source." + key.type.getSerializedName()).withStyle(ChatFormatting.DARK_AQUA));
             text(out, Component.translatable(PREFIX + "hold_shift", key("Shift")).withStyle(ChatFormatting.DARK_GRAY));
         } else if (stack.getItem() instanceof TroveChestItem item) {
@@ -62,6 +63,7 @@ public final class TooltipEvents {
                 where(out, item.type, multiplier);
             } else {
                 text(out, Component.translatable(PREFIX + "storage", multiplier).withStyle(ChatFormatting.GRAY));
+                text(out, Component.translatable(PREFIX + "key_use").withStyle(ChatFormatting.GOLD));
                 text(out, Component.translatable(PREFIX + "keep_open", key("Shift")).withStyle(ChatFormatting.GRAY));
                 text(out, Component.translatable(PREFIX + "hold_alt", key("Alt"), multiplier).withStyle(ChatFormatting.DARK_GRAY));
             }

@@ -1,266 +1,66 @@
 {
   "_comment": "A prize is chosen in two steps: first the category, then an item inside it. rarity_chances are percents of the rare, epic and legendary categories, common takes everything that is left. Entry: item id (components allowed) or #tag (first item of it), min/max count, weight among the items of the same category. Entries of missing mods are skipped. Apply with /trove reload.",
   "rarity_chances": {
-    "rare": 23,
-    "epic": 6,
-    "legendary": 1
+    "rare": 38,
+    "epic": 14,
+    "legendary": 3
   },
   "common": [
     {
-      "item": "minecraft:sandstone",
-      "min": 16,
-      "max": 32,
-      "weight": 8
+      "item": "minecraft:diamond",
+      "min": 3,
+      "max": 6,
+      "weight": 14
     },
     {
-      "item": "minecraft:bone",
-      "min": 8,
-      "max": 16,
-      "weight": 10
-    },
-    {
-      "item": "minecraft:gold_nugget",
-      "min": 12,
-      "max": 32,
-      "weight": 12
-    },
-    {
-      "item": "minecraft:raw_copper",
-      "min": 8,
-      "max": 20,
-      "weight": 10
-    },
-    {
-      "item": "minecraft:raw_iron",
-      "min": 6,
-      "max": 12,
-      "weight": 10
-    },
-    {
-      "item": "minecraft:lapis_lazuli",
-      "min": 8,
-      "max": 20,
-      "weight": 10
-    },
-    {
-      "item": "minecraft:redstone",
-      "min": 8,
-      "max": 20,
-      "weight": 10
-    },
-    {
-      "item": "minecraft:brush",
-      "min": 1,
-      "max": 1,
-      "weight": 5
-    },
-    {
-      "item": "minecraft:experience_bottle",
-      "min": 2,
+      "item": "minecraft:gold_block",
+      "min": 3,
       "max": 6,
       "weight": 10
     },
     {
-      "item": "create:zinc_ingot",
-      "min": 4,
-      "max": 10,
-      "weight": 8
-    },
-    {
-      "item": "create:copper_nugget",
+      "item": "minecraft:emerald",
       "min": 16,
       "max": 32,
-      "weight": 5
-    },
-    {
-      "item": "mekanism:raw_osmium",
-      "min": 6,
-      "max": 12,
-      "weight": 6
-    },
-    {
-      "item": "#c:raw_materials/tin",
-      "min": 6,
-      "max": 12,
-      "weight": 5
-    },
-    {
-      "item": "ars_nouveau:source_gem",
-      "min": 4,
-      "max": 10,
-      "weight": 6
-    },
-    {
-      "item": "malum:refined_soulstone",
-      "min": 3,
-      "max": 8,
-      "weight": 5
-    }
-  ],
-  "rare": [
-    {
-      "item": "minecraft:gold_ingot",
-      "min": 6,
-      "max": 14,
-      "weight": 12
-    },
-    {
-      "item": "minecraft:emerald",
-      "min": 4,
-      "max": 10,
       "weight": 10
     },
     {
       "item": "minecraft:golden_apple",
-      "min": 1,
-      "max": 2,
-      "weight": 8
+      "min": 4,
+      "max": 8,
+      "weight": 10
     },
     {
-      "item": "minecraft:sniffer_egg",
-      "min": 1,
-      "max": 1,
-      "weight": 2
+      "item": "minecraft:experience_bottle",
+      "min": 32,
+      "max": 64,
+      "weight": 10
     },
     {
-      "item": "minecraft:angler_pottery_sherd",
-      "min": 1,
-      "max": 1,
-      "weight": 3
-    },
-    {
-      "item": "minecraft:archer_pottery_sherd",
-      "min": 1,
-      "max": 1,
-      "weight": 3
-    },
-    {
-      "item": "minecraft:prize_pottery_sherd",
-      "min": 1,
-      "max": 1,
-      "weight": 3
-    },
-    {
-      "item": "minecraft:skull_pottery_sherd",
-      "min": 1,
-      "max": 1,
-      "weight": 3
-    },
-    {
-      "item": "minecraft:golden_horse_armor",
-      "min": 1,
-      "max": 1,
-      "weight": 4
-    },
-    {
-      "item": "cataclysm:ancient_metal_ingot",
-      "min": 1,
-      "max": 3,
-      "weight": 8
-    },
-    {
-      "item": "cataclysm:koboleton_bone",
-      "min": 2,
-      "max": 6,
-      "weight": 6
-    },
-    {
-      "item": "create:brass_ingot",
-      "min": 6,
-      "max": 12,
+      "item": "minecraft:iron_block",
+      "min": 8,
+      "max": 14,
       "weight": 7
     },
     {
-      "item": "irons_spellbooks:arcane_essence",
-      "min": 4,
-      "max": 10,
+      "item": "minecraft:ender_pearl",
+      "min": 8,
+      "max": 16,
       "weight": 6
-    },
-    {
-      "item": "botania:rune_earth",
-      "min": 1,
-      "max": 2,
-      "weight": 4
-    },
-    {
-      "item": "astralsorcery:aquamarine",
-      "min": 4,
-      "max": 10,
-      "weight": 6
-    },
-    {
-      "item": "vp:mystery_chest",
-      "min": 1,
-      "max": 2,
-      "weight": 6
-    },
-    {
-      "item": "vp:shard",
-      "min": 1,
-      "max": 3,
-      "weight": 5
-    }
-  ],
-  "epic": [
-    {
-      "item": "minecraft:diamond",
-      "min": 4,
-      "max": 8,
-      "weight": 12
-    },
-    {
-      "item": "minecraft:enchanted_golden_apple",
-      "min": 1,
-      "max": 1,
-      "weight": 3
-    },
-    {
-      "item": "minecraft:dune_armor_trim_smithing_template",
-      "min": 1,
-      "max": 1,
-      "weight": 6
-    },
-    {
-      "item": "minecraft:totem_of_undying",
-      "min": 1,
-      "max": 1,
-      "weight": 5
     },
     {
       "item": "minecraft:netherite_scrap",
-      "min": 1,
-      "max": 3,
-      "weight": 8
+      "weight": 7
     },
     {
-      "item": "minecraft:enchanted_book[stored_enchantments={levels:{\"minecraft:fortune\":3}}]",
-      "min": 1,
-      "max": 1,
+      "item": "minecraft:enchanted_book[stored_enchantments={levels:{\"unbreaking\":3}}]",
       "weight": 5
     },
     {
-      "item": "minecraft:enchanted_book[stored_enchantments={levels:{\"minecraft:looting\":3}}]",
-      "min": 1,
-      "max": 1,
-      "weight": 5
-    },
-    {
-      "item": "cataclysm:ancient_metal_block",
-      "min": 1,
-      "max": 1,
+      "item": "cataclysm:ancient_metal_ingot",
+      "min": 4,
+      "max": 8,
       "weight": 6
-    },
-    {
-      "item": "cataclysm:sandstorm_in_a_bottle",
-      "min": 1,
-      "max": 1,
-      "weight": 3
-    },
-    {
-      "item": "cataclysm:khopesh",
-      "min": 1,
-      "max": 1,
-      "weight": 5
     },
     {
       "item": "irons_spellbooks:arcane_ingot",
@@ -270,95 +70,251 @@
     },
     {
       "item": "astralsorcery:starmetal_ingot",
+      "min": 4,
+      "max": 8,
+      "weight": 5
+    },
+    {
+      "item": "create:brass_ingot",
+      "min": 24,
+      "max": 48,
+      "weight": 5
+    },
+    {
+      "item": "ars_nouveau:source_gem",
+      "min": 32,
+      "max": 64,
+      "weight": 4
+    },
+    {
+      "item": "vp:mystery_chest",
+      "min": 1,
+      "max": 3,
+      "weight": 5
+    },
+    {
+      "item": "vp:shard",
       "min": 2,
       "max": 5,
       "weight": 5
     },
     {
+      "item": "magicdelirium:brew_chill[magicdelirium:stats={power:30,radius:8,duration:25}]",
+      "min": 3,
+      "max": 5,
+      "weight": 4
+    }
+  ],
+  "rare": [
+    {
+      "item": "minecraft:diamond",
+      "min": 8,
+      "max": 14,
+      "weight": 14
+    },
+    {
+      "item": "minecraft:netherite_scrap",
+      "min": 2,
+      "max": 4,
+      "weight": 11
+    },
+    {
+      "item": "minecraft:totem_of_undying",
+      "weight": 8
+    },
+    {
+      "item": "minecraft:enchanted_book[stored_enchantments={levels:{\"mending\":1}}]",
+      "weight": 8
+    },
+    {
+      "item": "minecraft:enchanted_book[stored_enchantments={levels:{\"fortune\":3}}]",
+      "weight": 6
+    },
+    {
+      "item": "minecraft:enchanted_book[stored_enchantments={levels:{\"looting\":3}}]",
+      "weight": 6
+    },
+    {
+      "item": "minecraft:enchanted_book[stored_enchantments={levels:{\"sharpness\":5}}]",
+      "weight": 5
+    },
+    {
+      "item": "minecraft:netherite_upgrade_smithing_template",
+      "weight": 7
+    },
+    {
+      "item": "cataclysm:ancient_metal_block",
+      "min": 2,
+      "max": 4,
+      "weight": 5
+    },
+    {
+      "item": "irons_spellbooks:upgrade_orb",
+      "weight": 5
+    },
+    {
+      "item": "astralsorcery:resonating_gem",
+      "min": 2,
+      "max": 4,
+      "weight": 5
+    },
+    {
+      "item": "create:precision_mechanism",
+      "min": 6,
+      "max": 12,
+      "weight": 5
+    },
+    {
+      "item": "relics:relic_experience_bottle",
+      "min": 2,
+      "max": 4,
+      "weight": 3
+    },
+    {
       "item": "vp:refresher",
       "min": 1,
-      "max": 1,
+      "max": 2,
+      "weight": 5
+    },
+    {
+      "item": "magicdelirium:brew_mint[magicdelirium:stats={power:60,radius:15,duration:50}]",
+      "min": 4,
+      "max": 6,
+      "weight": 4
+    }
+  ],
+  "epic": [
+    {
+      "item": "minecraft:netherite_ingot",
+      "min": 1,
+      "max": 2,
+      "weight": 12
+    },
+    {
+      "item": "minecraft:diamond_block",
+      "min": 2,
+      "max": 4,
+      "weight": 10
+    },
+    {
+      "item": "minecraft:enchanted_golden_apple",
+      "min": 1,
+      "max": 2,
+      "weight": 9
+    },
+    {
+      "item": "minecraft:netherite_upgrade_smithing_template",
+      "min": 2,
+      "max": 3,
+      "weight": 5
+    },
+    {
+      "item": "minecraft:shulker_box",
+      "min": 1,
+      "max": 2,
+      "weight": 6
+    },
+    {
+      "item": "minecraft:netherite_pickaxe[enchantments={levels:{\"efficiency\":5,\"fortune\":3,\"unbreaking\":3}}]",
+      "weight": 7
+    },
+    {
+      "item": "cataclysm:sandstorm_in_a_bottle",
+      "weight": 6
+    },
+    {
+      "item": "irons_spellbooks:upgrade_orb",
+      "min": 2,
+      "max": 3,
+      "weight": 5
+    },
+    {
+      "item": "astralsorcery:celestial_crystal",
+      "min": 1,
+      "max": 2,
       "weight": 4
     },
     {
       "item": "vp:chaos_orb",
       "min": 1,
-      "max": 1,
-      "weight": 3
+      "max": 2,
+      "weight": 5
     },
     {
-      "item": "relics:relic_experience_bottle",
-      "min": 1,
+      "item": "vp:refresher",
+      "min": 2,
       "max": 3,
-      "weight": 3
+      "weight": 4
+    },
+    {
+      "item": "magicdelirium:brew_wick[magicdelirium:stats={power:60,radius:15,duration:50}]",
+      "min": 4,
+      "max": 6,
+      "weight": 4
     }
   ],
   "legendary": [
     {
       "item": "minecraft:netherite_ingot",
-      "min": 1,
-      "max": 2,
+      "min": 4,
+      "max": 6,
       "weight": 10
     },
     {
-      "item": "minecraft:netherite_upgrade_smithing_template",
-      "min": 1,
-      "max": 1,
+      "item": "minecraft:diamond_block",
+      "min": 8,
+      "max": 12,
       "weight": 8
     },
     {
-      "item": "minecraft:beacon",
+      "item": "minecraft:nether_star",
       "min": 1,
-      "max": 1,
-      "weight": 3
+      "max": 2,
+      "weight": 7
+    },
+    {
+      "item": "minecraft:beacon",
+      "weight": 5
     },
     {
       "item": "minecraft:heavy_core",
-      "min": 1,
-      "max": 1,
-      "weight": 3
+      "weight": 6
+    },
+    {
+      "item": "minecraft:enchanted_golden_apple",
+      "min": 4,
+      "max": 6,
+      "weight": 6
     },
     {
       "item": "cataclysm:wrath_of_the_desert",
-      "min": 1,
-      "max": 1,
-      "weight": 4
-    },
-    {
-      "item": "cataclysm:remnant_skull",
-      "min": 1,
-      "max": 1,
-      "weight": 3
+      "weight": 5
     },
     {
       "item": "cataclysm:soul_render",
-      "min": 1,
-      "max": 1,
-      "weight": 3
+      "weight": 5
     },
     {
       "item": "vp:midas",
-      "min": 1,
-      "max": 1,
       "weight": 4
     },
     {
       "item": "vp:treasure",
-      "min": 1,
-      "max": 1,
       "weight": 4
     },
     {
       "item": "vp:stellar",
       "min": 1,
-      "max": 1,
+      "max": 2,
       "weight": 4
     },
     {
       "item": "vp:mask",
-      "min": 1,
-      "max": 1,
       "weight": 3
+    },
+    {
+      "item": "magicdelirium:belt[container=[{slot:0,item:{id:\"magicdelirium:brew_fuse\",count:4,components:{\"magicdelirium:stats\":{power:60,radius:15,duration:50}}}},{slot:1,item:{id:\"magicdelirium:brew_wick\",count:4,components:{\"magicdelirium:stats\":{power:60,radius:15,duration:50}}}},{slot:2,item:{id:\"magicdelirium:brew_hiccup\",count:4,components:{\"magicdelirium:stats\":{power:60,radius:15,duration:50}}}},{slot:3,item:{id:\"magicdelirium:brew_zombium\",count:4,components:{\"magicdelirium:stats\":{power:60,radius:15,duration:50}}}},{slot:4,item:{id:\"magicdelirium:brew_prickle\",count:4,components:{\"magicdelirium:stats\":{power:60,radius:15,duration:50}}}},{slot:5,item:{id:\"magicdelirium:brew_doze\",count:4,components:{\"magicdelirium:stats\":{power:60,radius:15,duration:50}}}},{slot:6,item:{id:\"magicdelirium:brew_puff\",count:4,components:{\"magicdelirium:stats\":{power:60,radius:15,duration:50}}}},{slot:7,item:{id:\"magicdelirium:brew_chill\",count:4,components:{\"magicdelirium:stats\":{power:60,radius:15,duration:50}}}}]]",
+      "weight": 4
     }
   ]
 }

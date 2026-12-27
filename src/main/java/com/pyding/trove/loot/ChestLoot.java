@@ -6,6 +6,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.EnumMap;
@@ -28,7 +29,15 @@ public final class ChestLoot {
     private final List<Entry> entries;
     private final Map<LootRarity, Category> categories = new EnumMap<>(LootRarity.class);
 
+    @Nullable
+    private final GearEnchanting enchanting;
+
     public ChestLoot(List<Entry> entries) {
+        this(entries, null);
+    }
+
+    ChestLoot(List<Entry> entries, @Nullable GearEnchanting enchanting) {
+        this.enchanting = enchanting;
         this.entries = List.copyOf(entries);
         for (LootRarity rarity : LootRarity.values()) {
             List<Entry> matching = this.entries.stream().filter(e -> e.rarity == rarity).toList();
@@ -85,7 +94,8 @@ public final class ChestLoot {
             chosen = category.entries.get(random.nextInt(category.entries.size()));
         }
         int count = chosen.min + random.nextInt(Math.max(1, chosen.max - chosen.min + 1));
-        return new Reward(chosen.stack.copyWithCount(count), chosen.rarity);
+        ItemStack stack = chosen.stack.copyWithCount(count);
+        return new Reward(enchanting == null ? stack : enchanting.apply(stack, chosen.rarity, random), chosen.rarity);
     }
 
     private Category nearest(LootRarity rarity) {

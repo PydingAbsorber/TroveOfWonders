@@ -1,369 +1,303 @@
 {
   "_comment": "A prize is chosen in two steps: first the category, then an item inside it. rarity_chances are percents of the rare, epic and legendary categories, common takes everything that is left. Entry: item id (components allowed) or #tag (first item of it), min/max count, weight among the items of the same category. Entries of missing mods are skipped. Apply with /trove reload.",
   "rarity_chances": {
-    "rare": 23,
-    "epic": 6,
-    "legendary": 1
+    "rare": 38,
+    "epic": 14,
+    "legendary": 3
   },
   "common": [
     {
-      "item": "minecraft:cod",
-      "min": 6,
-      "max": 16,
+      "item": "minecraft:iron_ingot",
+      "min": 24,
+      "max": 48,
       "weight": 10
     },
     {
-      "item": "minecraft:salmon",
-      "min": 6,
-      "max": 16,
-      "weight": 10
-    },
-    {
-      "item": "minecraft:tropical_fish",
-      "min": 3,
-      "max": 8,
-      "weight": 8
-    },
-    {
-      "item": "minecraft:prismarine_shard",
-      "min": 8,
-      "max": 20,
-      "weight": 12
-    },
-    {
-      "item": "minecraft:prismarine_crystals",
-      "min": 6,
-      "max": 16,
-      "weight": 12
-    },
-    {
-      "item": "minecraft:ink_sac",
-      "min": 6,
-      "max": 14,
-      "weight": 10
-    },
-    {
-      "item": "minecraft:glow_ink_sac",
-      "min": 4,
-      "max": 10,
-      "weight": 8
-    },
-    {
-      "item": "minecraft:kelp",
+      "item": "minecraft:gold_ingot",
       "min": 16,
       "max": 32,
-      "weight": 6
+      "weight": 10
     },
     {
-      "item": "minecraft:clay_ball",
-      "min": 16,
-      "max": 40,
-      "weight": 6
-    },
-    {
-      "item": "minecraft:tube_coral_block",
-      "min": 4,
-      "max": 8,
-      "weight": 5
-    },
-    {
-      "item": "minecraft:fire_coral_block",
-      "min": 4,
-      "max": 8,
-      "weight": 5
-    },
-    {
-      "item": "minecraft:pufferfish",
-      "min": 2,
-      "max": 6,
-      "weight": 6
-    },
-    {
-      "item": "aquaculture:tuna",
+      "item": "minecraft:diamond",
       "min": 2,
       "max": 4,
+      "weight": 10
+    },
+    {
+      "item": "minecraft:experience_bottle",
+      "min": 24,
+      "max": 48,
+      "weight": 10
+    },
+    {
+      "item": "minecraft:emerald",
+      "min": 12,
+      "max": 24,
+      "weight": 8
+    },
+    {
+      "item": "minecraft:lapis_lazuli",
+      "min": 32,
+      "max": 64,
+      "weight": 7
+    },
+    {
+      "item": "minecraft:nautilus_shell",
+      "min": 2,
+      "max": 4,
+      "weight": 8
+    },
+    {
+      "item": "minecraft:sponge",
+      "min": 4,
+      "max": 8,
+      "weight": 7
+    },
+    {
+      "item": "minecraft:cooked_salmon",
+      "min": 32,
+      "max": 64,
       "weight": 6
     },
     {
-      "item": "aquaculture:pink_salmon",
-      "min": 2,
-      "max": 4,
+      "item": "minecraft:ender_pearl",
+      "min": 4,
+      "max": 8,
+      "weight": 6
+    },
+    {
+      "item": "minecraft:sea_lantern",
+      "min": 24,
+      "max": 48,
       "weight": 5
     },
     {
-      "item": "tropicraft:scale",
-      "min": 3,
-      "max": 8,
-      "weight": 4
-    },
-    {
-      "item": "botania:mana_bottle",
-      "min": 1,
-      "max": 2,
-      "weight": 3
+      "item": "minecraft:potion[potion_contents={potion:\"minecraft:long_water_breathing\"}]",
+      "min": 2,
+      "max": 3,
+      "weight": 6
     }
   ],
   "rare": [
     {
-      "item": "minecraft:nautilus_shell",
-      "min": 1,
-      "max": 3,
-      "weight": 12
+      "item": "minecraft:diamond",
+      "min": 5,
+      "max": 9,
+      "weight": 14
     },
     {
-      "item": "minecraft:sea_lantern",
-      "min": 6,
-      "max": 14,
+      "item": "minecraft:golden_apple",
+      "min": 3,
+      "max": 6,
       "weight": 10
     },
     {
-      "item": "minecraft:sponge",
-      "min": 2,
-      "max": 5,
+      "item": "minecraft:nautilus_shell",
+      "min": 8,
+      "max": 8,
       "weight": 8
     },
     {
-      "item": "minecraft:turtle_scute",
-      "min": 2,
-      "max": 5,
-      "weight": 8
-    },
-    {
-      "item": "minecraft:diamond",
-      "min": 1,
-      "max": 3,
-      "weight": 8
-    },
-    {
-      "item": "minecraft:name_tag",
+      "item": "minecraft:netherite_scrap",
       "min": 1,
       "max": 2,
+      "weight": 9
+    },
+    {
+      "item": "minecraft:enchanted_book[stored_enchantments={levels:{\"respiration\":3,\"aqua_affinity\":1}}]",
+      "weight": 6
+    },
+    {
+      "item": "minecraft:enchanted_book[stored_enchantments={levels:{\"depth_strider\":3}}]",
+      "weight": 6
+    },
+    {
+      "item": "minecraft:trident",
+      "weight": 6
+    },
+    {
+      "item": "minecraft:emerald_block",
+      "min": 3,
+      "max": 5,
       "weight": 5
     },
     {
-      "item": "minecraft:turtle_helmet",
-      "min": 1,
-      "max": 1,
-      "weight": 4
-    },
-    {
-      "item": "minecraft:axolotl_bucket",
-      "min": 1,
-      "max": 1,
-      "weight": 4
-    },
-    {
-      "item": "aquaculture:neptunium_nugget",
-      "min": 3,
-      "max": 9,
-      "weight": 7
+      "item": "aquaculture:neptunium_ingot",
+      "min": 2,
+      "max": 3,
+      "weight": 6
     },
     {
       "item": "cataclysm:lacrima",
-      "min": 1,
-      "max": 2,
-      "weight": 6
+      "min": 2,
+      "max": 4,
+      "weight": 5
     },
     {
       "item": "cataclysm:coral_chunk",
-      "min": 1,
-      "max": 3,
-      "weight": 6
+      "min": 4,
+      "max": 6,
+      "weight": 4
     },
     {
-      "item": "irons_spellbooks:ice_rune",
-      "min": 1,
-      "max": 2,
-      "weight": 6
+      "item": "irons_spellbooks:rare_ink",
+      "min": 2,
+      "max": 4,
+      "weight": 5
     },
     {
       "item": "botania:rune_water",
-      "min": 1,
-      "max": 3,
-      "weight": 6
+      "min": 2,
+      "max": 4,
+      "weight": 4
     },
     {
       "item": "astralsorcery:aquamarine",
-      "min": 6,
-      "max": 14,
-      "weight": 8
+      "min": 16,
+      "max": 32,
+      "weight": 5
     },
     {
       "item": "vp:seashell",
-      "min": 1,
-      "max": 3,
-      "weight": 8
+      "min": 2,
+      "max": 4,
+      "weight": 7
     },
     {
       "item": "vp:mystery_chest",
       "min": 1,
-      "max": 2,
+      "max": 3,
       "weight": 6
     },
     {
       "item": "vp:pinky_pearl",
-      "min": 1,
-      "max": 1,
       "weight": 4
     }
   ],
   "epic": [
     {
       "item": "minecraft:heart_of_the_sea",
-      "min": 1,
-      "max": 1,
-      "weight": 12
+      "weight": 10
     },
     {
       "item": "minecraft:diamond",
-      "min": 5,
-      "max": 9,
+      "min": 10,
+      "max": 16,
+      "weight": 11
+    },
+    {
+      "item": "minecraft:netherite_scrap",
+      "min": 3,
+      "max": 6,
       "weight": 10
     },
     {
-      "item": "minecraft:tide_armor_trim_smithing_template",
-      "min": 1,
-      "max": 1,
-      "weight": 6
+      "item": "minecraft:trident[enchantments={levels:{\"loyalty\":3,\"impaling\":5,\"unbreaking\":3,\"mending\":1}}]",
+      "weight": 9
     },
     {
-      "item": "minecraft:coast_armor_trim_smithing_template",
-      "min": 1,
-      "max": 1,
-      "weight": 6
-    },
-    {
-      "item": "minecraft:enchanted_book[stored_enchantments={levels:{\"minecraft:depth_strider\":3}}]",
-      "min": 1,
-      "max": 1,
-      "weight": 6
-    },
-    {
-      "item": "minecraft:enchanted_book[stored_enchantments={levels:{\"minecraft:riptide\":3}}]",
-      "min": 1,
-      "max": 1,
-      "weight": 5
-    },
-    {
-      "item": "minecraft:enchanted_book[stored_enchantments={levels:{\"minecraft:channeling\":1}}]",
-      "min": 1,
-      "max": 1,
-      "weight": 5
-    },
-    {
-      "item": "aquaculture:neptunium_ingot",
-      "min": 1,
-      "max": 3,
-      "weight": 7
-    },
-    {
-      "item": "cataclysm:coral_spear",
-      "min": 1,
-      "max": 1,
-      "weight": 4
-    },
-    {
-      "item": "cataclysm:coral_bardiche",
-      "min": 1,
-      "max": 1,
-      "weight": 4
-    },
-    {
-      "item": "cataclysm:athame",
-      "min": 1,
-      "max": 1,
-      "weight": 3
-    },
-    {
-      "item": "irons_spellbooks:cooldown_ring",
-      "min": 1,
-      "max": 1,
-      "weight": 3
-    },
-    {
-      "item": "astralsorcery:resonating_gem",
-      "min": 1,
-      "max": 2,
-      "weight": 5
-    },
-    {
-      "item": "vp:hearty_pearl",
-      "min": 1,
-      "max": 1,
-      "weight": 6
-    },
-    {
-      "item": "vp:hungry_oyster_summoner",
-      "min": 1,
-      "max": 1,
-      "weight": 3
-    },
-    {
-      "item": "vp:silly_seashell_summoner",
-      "min": 1,
-      "max": 1,
-      "weight": 3
-    }
-  ],
-  "legendary": [
-    {
-      "item": "minecraft:trident",
-      "min": 1,
-      "max": 1,
-      "weight": 10
-    },
-    {
-      "item": "minecraft:conduit",
-      "min": 1,
-      "max": 1,
+      "item": "minecraft:trident[enchantments={levels:{\"riptide\":3,\"impaling\":5,\"unbreaking\":3,\"mending\":1}}]",
       "weight": 8
     },
     {
-      "item": "minecraft:netherite_ingot",
-      "min": 1,
-      "max": 2,
+      "item": "minecraft:conduit",
+      "weight": 7
+    },
+    {
+      "item": "minecraft:totem_of_undying",
+      "weight": 8
+    },
+    {
+      "item": "minecraft:enchanted_golden_apple",
       "weight": 6
     },
     {
-      "item": "cataclysm:tidal_claws",
-      "min": 1,
-      "max": 1,
-      "weight": 3
-    },
-    {
-      "item": "cataclysm:abyssal_sacrifice",
-      "min": 1,
-      "max": 1,
-      "weight": 4
+      "item": "aquaculture:neptunium_ingot",
+      "min": 5,
+      "max": 9,
+      "weight": 6
     },
     {
       "item": "irons_spellbooks:upgrade_orb",
       "min": 1,
       "max": 2,
+      "weight": 5
+    },
+    {
+      "item": "astralsorcery:resonating_gem",
+      "min": 2,
+      "max": 4,
+      "weight": 5
+    },
+    {
+      "item": "vp:hearty_pearl",
+      "weight": 6
+    },
+    {
+      "item": "vp:hungry_oyster_summoner",
+      "weight": 3
+    },
+    {
+      "item": "vp:silly_seashell_summoner",
+      "weight": 3
+    }
+  ],
+  "legendary": [
+    {
+      "item": "minecraft:netherite_ingot",
+      "min": 3,
+      "max": 5,
+      "weight": 10
+    },
+    {
+      "item": "minecraft:diamond_block",
+      "min": 4,
+      "max": 8,
+      "weight": 9
+    },
+    {
+      "item": "minecraft:nether_star",
+      "weight": 7
+    },
+    {
+      "item": "minecraft:trident[enchantments={levels:{\"loyalty\":3,\"channeling\":1,\"impaling\":6,\"unbreaking\":3,\"mending\":1}}]",
+      "weight": 8
+    },
+    {
+      "item": "minecraft:netherite_upgrade_smithing_template",
+      "min": 2,
+      "max": 3,
       "weight": 4
     },
     {
+      "item": "minecraft:enchanted_golden_apple",
+      "min": 3,
+      "max": 5,
+      "weight": 6
+    },
+    {
+      "item": "cataclysm:tidal_claws",
+      "weight": 5
+    },
+    {
+      "item": "cataclysm:abyssal_sacrifice",
+      "weight": 2
+    },
+    {
       "item": "vp:pearl",
-      "min": 1,
-      "max": 1,
       "weight": 4
     },
     {
       "item": "vp:whirlpool",
-      "min": 1,
-      "max": 1,
       "weight": 4
     },
     {
       "item": "vp:anemoculus",
-      "min": 1,
-      "max": 1,
       "weight": 3
     },
     {
       "item": "vp:flirty_jellyfish",
-      "min": 1,
-      "max": 1,
       "weight": 3
     }
   ]

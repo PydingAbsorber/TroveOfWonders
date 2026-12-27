@@ -28,7 +28,11 @@ public final class TroveConfig {
     public static final ModConfigSpec.DoubleValue KEY_MOB_MULTIPLIER;
     public static final ModConfigSpec.BooleanValue KEY_TRADES;
 
+    public static final int DEFAULT_PITY = 12;
+    public static final int OLD_PITY = 64;
     public static final ModConfigSpec.IntValue PITY_OPENINGS;
+    public static final ModConfigSpec.DoubleValue FIRST_EPIC;
+    public static final ModConfigSpec.DoubleValue FIRST_LEGENDARY;
     public static final ModConfigSpec.DoubleValue JACKPOT_CHANCE;
     public static final ModConfigSpec.IntValue JACKPOT_MULTIPLIER;
     public static final ModConfigSpec.IntValue WATER_MIN;
@@ -71,7 +75,9 @@ public final class TroveConfig {
 
         b.push("minigames");
         PITY_OPENINGS = b.comment("A legendary prize is guaranteed on this opening when the previous ones gave none.",
-                "Counted per player and per chest type, never shown in game. 0 disables").defineInRange("legendaryGuarantee", 64, 0, 10000);
+                "Counted per player and per chest type, never shown in game. 0 disables").defineInRange("legendaryGuarantee", DEFAULT_PITY, 0, 10000);
+        FIRST_EPIC = chance(b.comment("The first opening of a dungeon chest gives at least a rare prize. Chances of an epic and a legendary one, the rest is rare"), "firstOpeningEpicChance", 0.5);
+        FIRST_LEGENDARY = chance(b, "firstOpeningLegendaryChance", 0.1);
         JACKPOT_CHANCE = chance(b.comment("Extra chance that all three casino reels match"), "casinoJackpotChance", 0.05);
         JACKPOT_MULTIPLIER = b.defineInRange("casinoJackpotMultiplier", 5, 1, 64);
         WATER_MIN = b.defineInRange("waterMinBubbles", 8, 2, 20);
