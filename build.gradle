@@ -11,6 +11,20 @@ base {
     archivesName = "TroveOfWonders-${minecraft_version}"
 }
 
+repositories {
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = 'Modrinth'
+                url = 'https://api.modrinth.com/maven'
+            }
+        }
+        filter {
+            includeGroup 'maven.modrinth'
+        }
+    }
+}
+
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
 sourceSets {
@@ -75,6 +89,11 @@ neoForge {
             logLevel = org.slf4j.event.Level.INFO
         }
     }
+}
+
+dependencies {
+    compileOnly "maven.modrinth:toms-storage:${toms_storage_version}"
+    devtestCompileOnly "maven.modrinth:toms-storage:${toms_storage_version}"
 }
 
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {

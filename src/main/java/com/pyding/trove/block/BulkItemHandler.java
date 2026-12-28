@@ -36,6 +36,10 @@ public class BulkItemHandler extends ItemStackHandler {
         return stack.getMaxStackSize() * (stack.is(type.bulkTag) ? multiplier() : 1);
     }
 
+    public boolean isBulk(ItemStack stack) {
+        return stackLimit(stack) > stack.getMaxStackSize();
+    }
+
     public int comparatorSignal() {
         float filled = 0;
         for (ItemStack stack : stacks) if (!stack.isEmpty()) filled += Math.min(1, stack.getCount() / (float) stackLimit(stack));
