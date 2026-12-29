@@ -144,6 +144,18 @@ public class ClientScript {
                 case "keys" -> keys();
                 case "arena" -> arena();
                 case "natural" -> natural();
+                case "facade" -> facade();
+                case "home" -> home();
+                case "weak" -> weak();
+                case "toms" -> toms();
+                case "delirium" -> delirium();
+                case "looks" -> looks();
+                case "recall" -> recall();
+                case "balance" -> balance();
+                case "barrels" -> barrels();
+                case "promogui" -> promoGui();
+                case "promodungeons" -> promoDungeons();
+                case "film" -> PromoFilm.run();
                 case "crowd" -> play(() -> create(ChestType.WEAPON), "crowd", 0.6, 2.2, 4, 7, 10, 13, 16, 18, 20);
                 case "weapon" -> weapon();
                 case "gear" -> gear();
@@ -309,7 +321,7 @@ public class ClientScript {
     }
 
     static OpenGamePayload create(ChestType type) {
-        return GameSession.create(PAD.above(50), type, player());
+        return GameSession.create(PAD.above(50), type, player(), false);
     }
 
     static OpenGamePayload tycoon(int position) {
@@ -360,17 +372,17 @@ public class ClientScript {
             String result = server(() -> {
                 int dry = 0, longest = 0, legendary = 0, guaranteed = 0, opens = 6000;
                 for (int i = 0; i < opens; i++) {
-                    boolean won = GameSession.prizes(GameSession.create(PAD.above(50), type, player())).stream().anyMatch(r -> r.rarity() == LootRarity.LEGENDARY);
+                    boolean won = GameSession.prizes(GameSession.create(PAD.above(50), type, player(), false)).stream().anyMatch(r -> r.rarity() == LootRarity.LEGENDARY);
                     dry++;
                     longest = Math.max(longest, dry);
                     if (!won) continue;
                     legendary++;
-                    if (dry == 64) guaranteed++;
+                    if (dry == 12) guaranteed++;
                     dry = 0;
                 }
-                return longest + " longest wait, legendary openings " + legendary * 100F / opens + "%, on the 64th " + guaranteed;
+                return longest + " longest wait, legendary openings " + legendary * 100F / opens + "%, on the 12th " + guaranteed;
             });
-            check(type + " guarantee: " + result, result.startsWith("64 ") || type == ChestType.TYCOON && Integer.parseInt(result.split(" ")[0]) <= 64);
+            check(type + " guarantee: " + result, result.startsWith("12 ") || type == ChestType.TYCOON && Integer.parseInt(result.split(" ")[0]) <= 12);
         }
     }
 
@@ -801,11 +813,11 @@ public class ClientScript {
                     shot(name + "_roof");
                 }
                 int expected = switch (kind) {
-                    case DESERT_TOMB -> 12;
-                    case MAGIC_TOWER -> 35;
+                    case DESERT_TOMB -> 18;
+                    case MAGIC_TOWER -> 34;
                     case GLADIATOR_ARENA -> -1;
-                    case TYCOON_VILLA -> 15;
-                    case TYCOON_BANK -> 21;
+                    case TYCOON_VILLA -> 46;
+                    case TYCOON_BANK -> 20;
                     default -> -1;
                 };
                 if (expected > 0) {
@@ -909,9 +921,564 @@ public class ClientScript {
 
     static void gear() {
         for (LootRarity rarity : LootRarity.values()) {
-            var ids = LootManager.get(ChestType.WEAPON).entries().stream().filter(e -> e.rarity() == rarity).map(e -> com.pyding.trove.loot.GearKind.of(e.stack()) + " " + BuiltInRegistries.ITEM.getKey(e.stack().getItem())).sorted().toList();
-            for (int i = 0; i < ids.size(); i += 40) TroveDev.LOGGER.info("CHECK {} {} {}", rarity, ids.size(), ids.subList(i, Math.min(ids.size(), i + 40)));
+            var ids = LootManager.get(ChestType.WEAPON).entries().stream().filter(e -> e.rarity() == rarity).map(e -> BuiltInRegistries.ITEM.getKey(e.stack().getItem()).toString()).sorted().toList();
+            for (int i = 0; i < ids.size(); i += 60) TroveDev.LOGGER.info("CHECK {} {} {}", rarity, ids.size(), ids.subList(i, Math.min(ids.size(), i + 60)));
         }
+        StringBuilder out = new StringBuilder();
+        for (var item : BuiltInRegistries.ITEM) {
+            String id = BuiltInRegistries.ITEM.getKey(item).toString();
+            if (id.startsWith("minecraft:")) continue;
+            ItemStack stack = new ItemStack(item);
+            var kind = com.pyding.trove.loot.GearKind.of(stack);
+            if (kind == null) continue;
+            out.append(id).append(' ').append(kind).append(' ').append(stack.getRarity()).append(" dur").append(stack.getMaxDamage());
+            for (var m : stack.getAttributeModifiers().modifiers()) out.append(' ').append(m.attribute().unwrapKey().orElseThrow().location().getPath().replace("generic.", "").replace("player.", "")).append('=').append(Math.round(m.modifier().amount() * 100) / 100.0);
+            try {
+                String tip = stack.getTooltipLines(net.minecraft.world.item.Item.TooltipContext.of(MC.level), MC.player, net.minecraft.world.item.TooltipFlag.NORMAL).stream().skip(1).map(net.minecraft.network.chat.Component::getString).filter(t -> !t.isBlank()).collect(java.util.stream.Collectors.joining(" / "));
+                out.append(" ## ").append(tip.replace('\n', ' '));
+            } catch (RuntimeException e) {
+                out.append(" ## ?");
+            }
+            out.append('\n');
+        }
+        try {
+            java.nio.file.Files.writeString(MC.gameDirectory.toPath().resolve("gear.txt"), out);
+        } catch (java.io.IOException e) {
+            throw new IllegalStateException(e);
+        }
+    }
+
+    static void fullscreen() {
+        client(() -> {
+            MC.options.guiScale().set(0);
+            MC.options.renderDistance().set(16);
+            MC.options.fov().set(70);
+            if (!MC.getWindow().isFullscreen()) MC.getWindow().toggleFullScreen();
+            MC.resizeDisplay();
+        });
+        sleep(3);
+        TroveDev.LOGGER.info("CHECK window {}x{} fullscreen {}", MC.getWindow().getWidth(), MC.getWindow().getHeight(), MC.getWindow().isFullscreen());
+    }
+
+    static float duration() {
+        try {
+            Method method = com.pyding.trove.client.screen.MinigameScreen.class.getDeclaredMethod("duration");
+            method.setAccessible(true);
+            return (float) method.invoke(MC.screen);
+        } catch (ReflectiveOperationException e) {
+            throw new IllegalStateException(e);
+        }
+    }
+
+    static Reward prize(net.minecraft.world.item.Item item, int count, LootRarity rarity) {
+        return new Reward(new ItemStack(item, count), rarity);
+    }
+
+    static void promo(String name, Supplier<OpenGamePayload> game) {
+        client(() -> MC.player.getInventory().clearContent());
+        server(() -> {
+            player().getInventory().clearContent();
+            PacketDistributor.sendToPlayer(player(), game.get());
+            return 0;
+        });
+        while (MC.screen == null) sleep(0.02);
+        long start = System.currentTimeMillis();
+        if (name.equals("casino")) {
+            sleep(1);
+            clickCanvas(259, 60);
+            sleep(0.3);
+        }
+        float end = duration();
+        for (double before : new double[]{5, 4, 3.4, 3, 2.6, 2.2, 1.8, 1.4, 1, 0.6}) {
+            double wait = end - before - (System.currentTimeMillis() - start) / 1000.0;
+            if (wait < 0) continue;
+            sleep(wait);
+            shot("promo_gui_" + name + "_" + before);
+        }
+        for (int i = 0; i < 400 && MC.screen != null; i++) sleep(0.1);
+    }
+
+    static void promoGui() {
+        fullscreen();
+        BlockPos at = PAD.above(50);
+        promo("desert", () -> new OpenGamePayload(at, ChestType.DESERT, 3, List.of(prize(Items.GOLD_INGOT, 16, LootRarity.COMMON), prize(Items.ENCHANTED_GOLDEN_APPLE, 1, LootRarity.LEGENDARY), prize(Items.DIAMOND, 4, LootRarity.RARE),
+                prize(Items.TOTEM_OF_UNDYING, 1, LootRarity.EPIC), prize(Items.EMERALD, 12, LootRarity.COMMON), prize(Items.BONE, 20, LootRarity.COMMON)), 1, Optional.empty(), Optional.empty(), 0));
+        promo("water", () -> {
+            List<Reward> items = new java.util.ArrayList<>();
+            for (int i = 0; i < 11; i++) items.add(LootManager.get(ChestType.WATER).roll(player().getRandom()));
+            items.add(prize(Items.TRIDENT, 1, LootRarity.LEGENDARY));
+            return new OpenGamePayload(at, ChestType.WATER, 5, items, 11, Optional.empty(), Optional.empty(), 0);
+        });
+        promo("casino", () -> {
+            Reward r = prize(Items.NETHERITE_INGOT, 2, LootRarity.LEGENDARY);
+            return new OpenGamePayload(at, ChestType.CASINO, 5, List.of(r, r, r), 5, Optional.empty(), Optional.empty(), 0);
+        });
+        promo("magic", () -> new OpenGamePayload(at, ChestType.MAGIC, 7, List.of(prize(Items.NETHER_STAR, 1, LootRarity.LEGENDARY)), 0, Optional.empty(), Optional.empty(), 0));
+        promo("tycoon", () -> {
+            player().setData(ModRegistry.BOARD, BoardData.create(LootManager.get(ChestType.TYCOON), player().getRandom()));
+            BoardData board = player().getData(ModRegistry.BOARD);
+            int node = 0;
+            for (int i = 0; i < 4; i++) node = BoardData.next(node, i == 0);
+            board.setCell(node, prize(Items.BEACON, 1, LootRarity.LEGENDARY));
+            return new OpenGamePayload(at, ChestType.TYCOON, 9, List.of(board.cell(node)), 0, Optional.of(board.at(0)), Optional.empty(), 4);
+        });
+        promo("weapon", () -> new OpenGamePayload(at, ChestType.WEAPON, 33, List.of(prize(Items.DIAMOND_SWORD, 1, LootRarity.RARE), prize(Items.BOW, 1, LootRarity.COMMON), prize(Items.MACE, 1, LootRarity.LEGENDARY),
+                prize(Items.NETHERITE_CHESTPLATE, 1, LootRarity.EPIC), prize(Items.SHIELD, 1, LootRarity.COMMON), prize(Items.GOLDEN_HELMET, 1, LootRarity.COMMON), prize(Items.NETHERITE_AXE, 1, LootRarity.EPIC),
+                prize(Items.TOTEM_OF_UNDYING, 1, LootRarity.EPIC)), 2, Optional.empty(), Optional.empty(), 0));
+    }
+
+    static void promoDungeons() {
+        fullscreen();
+        client(() -> MC.options.hideGui = true);
+        command("effect give @a minecraft:water_breathing infinite 0 true");
+        server(() -> {
+            player().setGameMode(GameType.SPECTATOR);
+            return 0;
+        });
+        for (DungeonKind kind : List.of(DungeonKind.DESERT_TOMB, DungeonKind.SUNKEN_TEMPLE, DungeonKind.INFERNAL_CASINO, DungeonKind.MAGIC_TOWER, DungeonKind.TYCOON_BANK, DungeonKind.GLADIATOR_ARENA)) {
+            String name = "promo_" + kind.getSerializedName();
+            ServerLevel level = server(() -> MC.getSingleplayerServer().getLevel(ServerScript.dims(kind).getFirst()));
+            BlockPos found = server(() -> ServerScript.locate(level, kind, BlockPos.ZERO, 80));
+            BlockPos chest = server(() -> {
+                int cx = (found.getX() >> 4 << 4) + 8, cz = (found.getZ() >> 4 << 4) + 8;
+                for (BlockPos p : BlockPos.betweenClosed(cx - 24, level.getMinBuildHeight(), cz - 24, cx + 24, level.getMaxBuildHeight() - 1, cz + 24)) {
+                    if (level.getBlockState(p).getBlock() instanceof TroveChestBlock) return p.immutable();
+                }
+                return null;
+            });
+            if (chest == null) {
+                check(name + " found", false);
+                continue;
+            }
+            Vec3 c = chest.getCenter();
+            boolean tower = kind == DungeonKind.MAGIC_TOWER;
+            command(kind == DungeonKind.SUNKEN_TEMPLE ? "effect give @a minecraft:night_vision infinite 0 true" : "effect clear @a minecraft:night_vision");
+            look(level, c.add(26, tower ? 26 : 13, 26), c);
+            sleep(tower || kind == DungeonKind.TYCOON_BANK ? 14 : 10);
+            for (int side = 0; side < 4; side++) {
+                double a = Math.PI / 4 + side * Math.PI / 2, far = tower ? 34 : 31, up = tower ? 20 : kind == DungeonKind.TYCOON_BANK ? 15 : 13;
+                look(level, c.add(Math.sin(a) * far, up, Math.cos(a) * far), c.add(0, tower ? 15 : kind == DungeonKind.TYCOON_BANK ? 7 : 2, 0));
+                sleep(2.5);
+                shot(name + "_out" + side);
+            }
+            look(level, c.add(0.5, 2.2, 8), c.add(0, 1, 0));
+            sleep(2);
+            shot(name + "_in0");
+            look(level, c.add(-6.5, 3.6, 6), c.add(0.5, 0.3, 0));
+            sleep(1.2);
+            shot(name + "_in1");
+            look(level, c.add(5, 2.8, 6), c.add(-0.5, 0.6, -0.5));
+            sleep(1.2);
+            shot(name + "_in2");
+            look(level, c.add(3, 1.3, 4.5), c.add(-0.7, 0.9, 0));
+            sleep(1.2);
+            shot(name + "_in3");
+        }
+    }
+
+    static void balance() {
+        check("guarantee migrated to 12: " + com.pyding.trove.TroveConfig.PITY_OPENINGS.get(), com.pyding.trove.TroveConfig.PITY_OPENINGS.get() == 12);
+        for (ChestType type : ChestType.values()) {
+            String text = server(() -> {
+                int[] seen = new int[4];
+                int opens = 8000;
+                for (int i = 0; i < opens; i++) {
+                    player().setData(ModRegistry.PITY, com.pyding.trove.game.Pity.NONE);
+                    var prizes = GameSession.prizes(GameSession.create(PAD.above(50), type, player(), true));
+                    seen[prizes.stream().mapToInt(r -> r.rarity().ordinal()).max().orElseThrow()]++;
+                }
+                return String.format(java.util.Locale.ROOT, "%.1f / %.1f / %.1f / %.1f", seen[0] * 100.0 / opens, seen[1] * 100.0 / opens, seen[2] * 100.0 / opens, seen[3] * 100.0 / opens);
+            });
+            check(type + " first opening, best prize common/rare/epic/legendary: " + text, text.startsWith("0.0 "));
+        }
+        var random = net.minecraft.util.RandomSource.create(3);
+        for (LootRarity rarity : LootRarity.values()) {
+            int gear = 0, enchanted = 0, above = 0, curses = 0;
+            var samples = new java.util.TreeSet<String>();
+            for (int i = 0; i < 20000; i++) {
+                ItemStack stack = LootManager.get(ChestType.WEAPON).rollItem(random, rarity).stack();
+                var kind = com.pyding.trove.loot.GearKind.of(stack);
+                if (kind == null || kind == com.pyding.trove.loot.GearKind.ACCESSORY) continue;
+                gear++;
+                var all = stack.getEnchantments();
+                if (!all.isEmpty()) enchanted++;
+                boolean over = false;
+                for (var e : all.entrySet()) {
+                    over |= e.getIntValue() > e.getKey().value().getMaxLevel();
+                    if (e.getKey().is(net.minecraft.tags.EnchantmentTags.CURSE)) curses++;
+                }
+                if (over) above++;
+                if (i % 2500 == 0) samples.add(BuiltInRegistries.ITEM.getKey(stack.getItem()) + "{" + all.entrySet().stream().map(e -> e.getKey().unwrapKey().orElseThrow().location().getPath() + " " + e.getIntValue()).collect(java.util.stream.Collectors.joining(", ")) + "}");
+            }
+            boolean expected = rarity.ordinal() >= 2;
+            check(rarity + " gear " + gear + " enchanted " + enchanted + " above max " + above + " " + samples, curses == 0 && enchanted > gear * 0.5 && (expected ? above > gear * 0.7 : above == 0));
+        }
+    }
+
+    static void barrels() {
+        for (DungeonKind kind : List.of(DungeonKind.INFERNAL_CASINO, DungeonKind.MAGIC_TOWER, DungeonKind.DESERT_TOMB)) {
+            ServerLevel level = server(() -> MC.getSingleplayerServer().getLevel(ServerScript.dims(kind).getFirst()));
+            for (int at : new int[]{0, 9000, -9000}) {
+                String text = server(() -> {
+                    BlockPos found = ServerScript.locate(level, kind, new BlockPos(at, 0, at), 60);
+                    if (found == null) return "not found";
+                    int cx = (found.getX() >> 4 << 4) + 8, cz = (found.getZ() >> 4 << 4) + 8, keys = 0;
+                    var tables = new java.util.TreeMap<String, Integer>();
+                    var content = new java.util.TreeMap<String, Integer>();
+                    for (int x = (cx >> 4) - 1; x <= (cx >> 4) + 1; x++) for (int z = (cz >> 4) - 1; z <= (cz >> 4) + 1; z++) {
+                        for (var be : List.copyOf(level.getChunk(x, z).getBlockEntities().values())) {
+                            if (!(be instanceof net.minecraft.world.level.block.entity.BarrelBlockEntity barrel) || barrel.getLootTable() == null) continue;
+                            tables.merge(barrel.getLootTable().location().toString(), 1, Integer::sum);
+                            for (int i = 0; i < barrel.getContainerSize(); i++) {
+                                ItemStack stack = barrel.getItem(i);
+                                if (stack.isEmpty()) continue;
+                                String id = BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();
+                                if (id.startsWith("trove_of_wonders:")) keys += stack.getCount();
+                                content.merge(id, stack.getCount(), Integer::sum);
+                            }
+                        }
+                    }
+                    return "keys " + keys + " " + tables + " " + content;
+                });
+                check(kind + " barrels: " + text, !text.equals("not found"));
+            }
+        }
+    }
+
+    static void recall() {
+        command("kill @e[type=!player]");
+        command("effect give @a minecraft:resistance infinite 255 true");
+        TroveChestBlockEntity be = server(() -> {
+            TroveChestBlockEntity b = place(ChestType.WEAPON, PAD.offset(0, 0, 1), true);
+            player().setGameMode(GameType.SURVIVAL);
+            b.guardians().arm(9);
+            return b;
+        });
+        sleep(1.5);
+        Vec3 chest = be.getBlockPos().getCenter();
+        java.util.function.Supplier<String> where = () -> guardians().stream().map(m -> String.format(java.util.Locale.ROOT, "%.1f", m.position().distanceTo(chest))).toList().toString();
+        List<LivingEntity> mobs = server(() -> guardians());
+        check("glowing " + mobs.size(), server(() -> !mobs.isEmpty() && mobs.stream().allMatch(Entity::isCurrentlyGlowing)));
+        shot("recall_glow");
+        server(() -> {
+            for (int i = 0; i < mobs.size(); i++) {
+                ((net.minecraft.world.entity.Mob) mobs.get(i)).setNoAi(true);
+                mobs.get(i).setNoGravity(true);
+                if (i > 0) mobs.get(i).teleportTo(chest.x + 18 + i, chest.y + 3, chest.z);
+            }
+            mobs.get(1).setGlowingTag(false);
+            return 0;
+        });
+        Vec3 stays = mobs.getFirst().position();
+        command("tick rate 100");
+        sleep(4);
+        check("before a minute " + server(where), server(() -> mobs.stream().skip(1).allMatch(m -> m.position().distanceTo(chest) > 15)));
+        check("glow restored", server(() -> mobs.get(1).hasGlowingTag()));
+        sleep(10);
+        command("tick rate 20");
+        check("after a minute " + server(where), server(() -> mobs.stream().allMatch(m -> m.isAlive() && m.position().distanceTo(chest) < 10)));
+        check("the one inside was not moved", mobs.getFirst().position().distanceTo(stays) < 0.5);
+        sleep(0.5);
+        shot("recall_after");
+        server(() -> {
+            guardians().forEach(m -> m.hurt(m.damageSources().genericKill(), Float.MAX_VALUE));
+            return 0;
+        });
+        sleep(1);
+        check("cleared after recall", server(() -> !be.isProtected()));
+    }
+
+    static void looks() {
+        command("time set 3000");
+        command("weather clear");
+        server(() -> {
+            player().setGameMode(GameType.SPECTATOR);
+            return 0;
+        });
+        client(() -> {
+            MC.options.hideGui = true;
+            MC.options.renderDistance().set(10);
+            MC.options.bobView().set(false);
+        });
+        int slot = 0;
+        String only = System.getProperty("trove.chests", "");
+        for (String name : List.of("tycoon_bank", "tycoon_villa", "magic_tower", "magic_tower2", "infernal_casino", "desert_tomb", "magic_end")) {
+            BlockPos at = new BlockPos(400 + 90 * slot++, 100, 400);
+            if (!only.isEmpty() && !java.util.Arrays.asList(only.split("\\+")).contains(name)) continue;
+            DungeonKind kind = name.startsWith("magic") ? DungeonKind.MAGIC_TOWER : java.util.Arrays.stream(DungeonKind.values()).filter(k -> k.getSerializedName().equals(name)).findFirst().orElseThrow();
+            long seed = name.equals("magic_tower") ? 0 : 128;
+            ServerLevel level = server(() -> MC.getSingleplayerServer().overworld());
+            long took = server(() -> {
+                for (int x = -2; x <= 2; x++) for (int z = -2; z <= 2; z++) level.getChunk((at.getX() >> 4) + x, (at.getZ() >> 4) + z);
+                for (BlockPos p : BlockPos.betweenClosed(at.offset(-30, -1, -30), at.offset(30, -1, 30))) level.setBlock(p, (kind == DungeonKind.DESERT_TOMB ? net.minecraft.world.level.block.Blocks.SAND : kind == DungeonKind.INFERNAL_CASINO ? net.minecraft.world.level.block.Blocks.NETHERRACK : net.minecraft.world.level.block.Blocks.GRASS_BLOCK).defaultBlockState(), 2);
+                for (BlockPos p : BlockPos.betweenClosed(at.offset(-30, -2, -30), at.offset(30, -2, 30))) level.setBlock(p, net.minecraft.world.level.block.Blocks.STONE.defaultBlockState(), 2);
+                var piece = new com.pyding.trove.worldgen.TrovePiece(kind, at, net.minecraft.world.level.block.Rotation.NONE, seed, name.equals("magic_end"));
+                long start = System.nanoTime();
+                piece.postProcess(level, level.structureManager(), level.getChunkSource().getGenerator(), level.random, piece.getBoundingBox(), new net.minecraft.world.level.ChunkPos(at), at);
+                long time = (System.nanoTime() - start) / 1000000;
+                var box = piece.getBoundingBox();
+                for (BlockPos p : BlockPos.betweenClosed(box.minX(), box.minY(), box.minZ(), box.maxX(), box.maxY(), box.maxZ())) {
+                    var state = level.getBlockState(p);
+                    if (!state.isAir()) level.setBlock(p, net.minecraft.world.level.block.Block.updateFromNeighbourShapes(state, level, p), 2);
+                }
+                return time;
+            });
+            Vec3 c = Vec3.atBottomCenterOf(at);
+            int tall = kind.maxY;
+            String report = server(() -> {
+                int blocked = 0, total = 0, unsupported = 0;
+                try {
+                    var guard = new GuardianEncounter((TroveChestBlockEntity) level.getBlockEntity(at.above()));
+                    guard.arm(kind.roomRadius);
+                    Method find = GuardianEncounter.class.getDeclaredMethod("findSpot", ServerLevel.class, net.minecraft.world.entity.Mob.class, net.minecraft.util.RandomSource.class);
+                    find.setAccessible(true);
+                    for (EntityType<?> type : com.pyding.trove.guard.GuardianList.roll(kind.chest, 200, level.random)) {
+                        if (!(type.create(level) instanceof net.minecraft.world.entity.Mob mob)) continue;
+                        Vec3 spot = (Vec3) find.invoke(guard, level, mob, level.random);
+                        mob.moveTo(spot);
+                        total++;
+                        if (mob.isInWall() || !level.noCollision(mob) || spot.y > at.getY() + 4) blocked++;
+                    }
+                } catch (ReflectiveOperationException e) {
+                    throw new IllegalStateException(e);
+                }
+                var forbidden = new java.util.TreeSet<String>();
+                var broken = new java.util.TreeMap<String, Integer>();
+                int barrels = 0;
+                for (BlockPos p : BlockPos.betweenClosed(at.offset(-kind.halfSize, kind.minY, -kind.halfSize), at.offset(kind.halfSize, kind.maxY, kind.halfSize))) {
+                    var state = level.getBlockState(p);
+                    String id = BuiltInRegistries.BLOCK.getKey(state.getBlock()).getPath();
+                    if (id.matches("(iron|gold|diamond|emerald|netherite|lapis|redstone)_block|end_rod|dragon_head|beacon")) forbidden.add(id);
+                    if (state.is(net.minecraft.world.level.block.Blocks.BARREL)) barrels++;
+                    if (!state.isAir() && !state.canSurvive(level, p)) broken.merge(id, 1, Integer::sum);
+                }
+                return "bad spots " + blocked + "/" + total + " forbidden " + forbidden + " unsupported " + broken + " barrels " + barrels;
+            });
+            check(name + " built in " + took + " ms, " + report, report.contains("bad spots 0/") && report.contains("forbidden []") && report.contains("unsupported {}"));
+            double far = 14 + tall * 0.55;
+            look(level, c.add(far, tall * 0.5, -far), c);
+            sleep(4);
+            look(level, c.add(far * 0.62, tall * 0.42 + 3, -far), c.add(0, tall * 0.42, 0));
+            sleep(2.5);
+            shot("look_" + name + "_front");
+            look(level, c.add(-far * 0.95, tall * 0.7, far * 0.75), c.add(0, tall * 0.42, 0));
+            sleep(1.2);
+            shot("look_" + name + "_back");
+            look(level, c.add(1, 1.7, -14), c.add(0, 3, 0));
+            sleep(0.7);
+            shot("look_" + name + "_door");
+            look(level, c.add(6, 5.5, -6.5), c.add(-2, 1, 3));
+            sleep(0.7);
+            shot("look_" + name + "_in");
+        }
+        client(() -> MC.options.hideGui = false);
+    }
+
+    static void delirium() {
+        int listed = 0, loaded = 0;
+        for (ChestType type : ChestType.values()) {
+            String name = "loot/" + type.getSerializedName() + ".json";
+            for (LootRarity rarity : LootRarity.values()) {
+                for (var e : LootManager.readConfig(name).getAsJsonArray(rarity.name().toLowerCase(java.util.Locale.ROOT))) {
+                    if (e.getAsJsonObject().get("item").getAsString().contains("magicdelirium:")) listed++;
+                }
+            }
+            for (var e : LootManager.get(type).entries()) {
+                if (!BuiltInRegistries.ITEM.getKey(e.stack().getItem()).getNamespace().equals("magicdelirium")) continue;
+                loaded++;
+                TroveDev.LOGGER.info("CHECK {} {} {}% {}-{} {} {}", type, e.rarity(), String.format("%.2f", e.chance() * 100), e.min(), e.max(), e.stack().getItem(), e.stack().getComponentsPatch());
+            }
+        }
+        check("magic delirium entries " + loaded + " of " + listed, loaded == listed && listed > 0);
+        server(() -> {
+            player().getInventory().clearContent();
+            player().setGameMode(GameType.SURVIVAL);
+            int slot = 0;
+            for (var e : LootManager.get(ChestType.MAGIC).entries()) {
+                if (BuiltInRegistries.ITEM.getKey(e.stack().getItem()).getNamespace().equals("magicdelirium")) player().getInventory().add(e.stack().copyWithCount(Math.min(e.max(), e.stack().getMaxStackSize())));
+            }
+            return slot;
+        });
+        sleep(1);
+        client(() -> MC.setScreen(new net.minecraft.client.gui.screens.inventory.InventoryScreen(MC.player)));
+        sleep(0.6);
+        shot("delirium_inventory");
+        client(() -> MC.setScreen(null));
+    }
+
+    static net.minecraft.world.level.block.state.BlockState toms(String name) {
+        return BuiltInRegistries.BLOCK.get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("toms_storage", name)).defaultBlockState();
+    }
+
+    static int stored(BlockPos pos, net.minecraft.world.item.Item item) {
+        var handler = MC.getSingleplayerServer().overworld().getCapability(net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK, pos, null);
+        int count = 0;
+        for (int i = 0; i < handler.getSlots(); i++) if (handler.getStackInSlot(i).is(item)) count += handler.getStackInSlot(i).getCount();
+        return count;
+    }
+
+    static void toms() {
+        pad();
+        var sand = net.minecraft.world.item.Items.SAND;
+        var bread = net.minecraft.world.item.Items.BREAD;
+        int[] elsewhere = new int[2];
+        for (int run = 0; run < 12; run++) {
+            boolean control = run >= 8, filtered = run % 4 == 3, partial = run % 2 == 1;
+            BlockPos connector = PAD.offset(run * 7 % 5 - 2, 0, -run % 3);
+            BlockPos terminal = connector.south();
+            List<BlockPos> spots = new ArrayList<>(List.of(connector.north(), connector.east(), connector.west(), connector.above()));
+            BlockPos trove = spots.remove(run % 4);
+            server(() -> {
+                com.pyding.trove.TroveConfig.BULK_MULTIPLIER.set(control ? 1 : 8);
+                ServerLevel level = MC.getSingleplayerServer().overworld();
+                for (BlockPos p : spots) {
+                    level.setBlockAndUpdate(p, net.minecraft.world.level.block.Blocks.BARREL.defaultBlockState());
+                    var barrel = (net.minecraft.world.level.block.entity.BarrelBlockEntity) level.getBlockEntity(p);
+                    barrel.setItem(3, new ItemStack(sand, 10));
+                }
+                var be = place(ChestType.DESERT, trove, false);
+                if (partial) be.inventory().setStackInSlot(20, new ItemStack(sand, 30));
+                if (filtered) com.tom.storagemod.inventory.PlatformInventoryAccess.getBlockFilterAt(level, trove, true);
+                level.setBlockAndUpdate(connector, toms("inventory_connector"));
+                level.setBlockAndUpdate(terminal, toms("storage_terminal").setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING, Direction.NORTH));
+                player().setGameMode(GameType.SURVIVAL);
+                player().getInventory().clearContent();
+                for (int i = 9; i < 21; i++) player().getInventory().setItem(i, new ItemStack(i == 20 ? bread : sand, 64));
+                player().teleportTo(level, terminal.getX() + 0.5, terminal.getY(), terminal.getZ() + 2.5, 180, 20);
+                return 0;
+            });
+            sleep(1.6);
+            client(() -> MC.gameMode.useItemOn(MC.player, InteractionHand.MAIN_HAND, new BlockHitResult(terminal.getCenter(), Direction.SOUTH, terminal, false)));
+            for (int i = 0; i < 40 && MC.player.containerMenu == MC.player.inventoryMenu; i++) sleep(0.05);
+            sleep(0.3);
+            if (run == 0) check("terminal menu " + MC.player.containerMenu.getClass().getSimpleName(), MC.player.containerMenu.getClass().getName().startsWith("com.tom"));
+            client(() -> {
+                for (var slot : List.copyOf(MC.player.containerMenu.slots)) {
+                    if (slot.container == MC.player.getInventory() && slot.hasItem()) MC.gameMode.handleInventoryMouseClick(MC.player.containerMenu.containerId, slot.index, 0, net.minecraft.world.inventory.ClickType.QUICK_MOVE, MC.player);
+                }
+            });
+            sleep(0.5);
+            if (run == 1) shot("toms_terminal");
+            int inTrove = server(() -> stored(trove, sand)), inBarrels = server(() -> spots.stream().mapToInt(p -> stored(p, sand)).sum());
+            int breads = server(() -> stored(trove, bread) + spots.stream().mapToInt(p -> stored(p, bread)).sum());
+            int left = server(() -> player().getInventory().items.stream().mapToInt(ItemStack::getCount).sum());
+            int slots = server(() -> {
+                var h = ((TroveChestBlockEntity) MC.getSingleplayerServer().overworld().getBlockEntity(trove)).inventory();
+                int n = 0;
+                for (int i = 0; i < h.getSlots(); i++) if (h.getStackInSlot(i).is(sand)) n++;
+                return n;
+            });
+            String what = "run " + run + (control ? " multiplier 1" : "") + (filtered ? " filtered" : "") + (partial ? " partial" : "") + ": trove " + inTrove + " in " + slots + " slots, barrels " + inBarrels + ", bread " + breads + ", left " + left;
+            boolean kept = left == 0 && breads == 64 && inTrove + inBarrels == 704 + 30 + (partial ? 30 : 0);
+            if (control) {
+                if (inBarrels > 30) elsewhere[0]++;
+                check(what, kept);
+            } else {
+                check(what, kept && inBarrels == 30 && slots == 2);
+            }
+            client(() -> MC.player.closeContainer());
+            server(() -> {
+                ServerLevel level = MC.getSingleplayerServer().overworld();
+                for (BlockPos p : List.of(terminal, connector, connector.north(), connector.east(), connector.west(), connector.above())) {
+                    if (level.getBlockEntity(p) instanceof net.minecraft.world.Container c) c.clearContent();
+                    if (level.getBlockEntity(p) instanceof TroveChestBlockEntity b) for (int i = 0; i < b.inventory().getSlots(); i++) b.inventory().setStackInSlot(i, ItemStack.EMPTY);
+                    level.setBlockAndUpdate(p, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
+                }
+                return 0;
+            });
+            sleep(0.2);
+        }
+        server(() -> {
+            com.pyding.trove.TroveConfig.BULK_MULTIPLIER.set(8);
+            return 0;
+        });
+        check("without the priority sand went elsewhere in " + elsewhere[0] + " of 4 runs", elsewhere[0] > 0);
+    }
+
+    static void weak() {
+        var loaded = new java.util.HashSet<String>();
+        LootManager.get(ChestType.WEAPON).entries().forEach(e -> loaded.add(BuiltInRegistries.ITEM.getKey(e.stack().getItem()).toString()));
+        for (LootRarity rarity : LootRarity.values()) {
+            var out = new java.util.TreeSet<String>();
+            LootManager.readConfig("loot/weapon.json").getAsJsonArray(rarity.name().toLowerCase(java.util.Locale.ROOT)).forEach(e -> {
+                String id = e.getAsJsonObject().get("item").getAsString();
+                if (!id.contains("[") && BuiltInRegistries.ITEM.containsKey(net.minecraft.resources.ResourceLocation.parse(id)) && !loaded.contains(id)) out.add(id);
+            });
+            TroveDev.LOGGER.info("CHECK rejected as weak from {}: {}", rarity, out);
+        }
+        check("the dagger and the glass sword are gone", !loaded.contains("cataclysm:athame") && !loaded.contains("twilightforest:glass_sword"));
+        for (ChestType type : ChestType.values()) {
+            var templates = LootManager.get(type).entries().stream().map(e -> BuiltInRegistries.ITEM.getKey(e.stack().getItem()).toString()).filter(id -> id.contains("armor_trim")).toList();
+            check(type + " entries " + LootManager.get(type).entries().size() + " armor trims " + templates, templates.isEmpty());
+        }
+    }
+
+    static void home() {
+        for (ChestType type : ChestType.values()) {
+            command("kill @e[type=!player]");
+            TroveChestBlockEntity be = server(() -> {
+                TroveChestBlockEntity b = place(type, PAD.offset(0, 0, 1), false);
+                b.inventory().setStackInSlot(0, new ItemStack(net.minecraft.world.item.Items.DIAMOND, 5));
+                player().getInventory().clearContent();
+                player().setGameMode(GameType.SURVIVAL);
+                player().getInventory().setItem(0, ModRegistry.key(type == ChestType.WATER ? ChestType.DESERT : ChestType.WATER));
+                return b;
+            });
+            pad();
+            client(() -> MC.player.getInventory().selected = 0);
+            sleep(0.3);
+            use(be.getBlockPos());
+            sleep(0.4);
+            check(type + " refuses a wrong key", server(() -> !be.isPlaying() && player().getInventory().getItem(0).getCount() == 1));
+            server(() -> {
+                player().getInventory().setItem(0, ModRegistry.key(type));
+                return 0;
+            });
+            sleep(0.4);
+            use(be.getBlockPos());
+            sleep(0.4);
+            check(type + " key works at home", server(() -> be.isPlaying() && player().getInventory().getItem(0).isEmpty()));
+            for (int i = 0; i < 100 && MC.screen == null; i++) sleep(0.05);
+            check(type + " minigame " + (MC.screen == null ? null : MC.screen.getClass().getSimpleName()), MC.screen instanceof com.pyding.trove.client.screen.MinigameScreen);
+            client(() -> MC.screen.onClose());
+            sleep(3);
+            String got = server(() -> {
+                var items = new ArrayList<String>();
+                for (ItemStack s : player().getInventory().items) if (!s.isEmpty()) items.add(s.toString());
+                return items.toString();
+            });
+            check(type + " prize " + got, !got.equals("[]"));
+            check(type + " storage is intact and unlocked", server(() -> !be.isPlaying() && !be.isSealed() && be.inventory().getStackInSlot(0).getCount() == 5));
+            use(be.getBlockPos());
+            sleep(0.6);
+            check(type + " still opens as storage " + (MC.screen == null ? null : MC.screen.getClass().getSimpleName()), MC.screen != null && !(MC.screen instanceof com.pyding.trove.client.screen.MinigameScreen));
+            client(() -> MC.player.closeContainer());
+            sleep(0.4);
+        }
+    }
+
+    static void facade() {
+        command("effect give @a minecraft:night_vision infinite 0 true");
+        client(() -> MC.options.hideGui = true);
+        ServerLevel level = server(() -> MC.getSingleplayerServer().getLevel(Level.NETHER));
+        int n = 0;
+        for (int at : new int[]{0, 5000, -5000, 11000}) {
+            BlockPos chest = server(() -> {
+                player().setGameMode(GameType.SPECTATOR);
+                BlockPos found = ServerScript.locate(level, DungeonKind.INFERNAL_CASINO, new BlockPos(at, 0, at), 60);
+                int cx = (found.getX() >> 4 << 4) + 8, cz = (found.getZ() >> 4 << 4) + 8;
+                for (int dx = -2; dx <= 2; dx++) for (int dz = -2; dz <= 2; dz++) level.getChunk((cx >> 4) + dx, (cz >> 4) + dz);
+                for (int y = 30; y < 115; y++) if (level.getBlockState(new BlockPos(cx, y, cz)).getBlock() instanceof TroveChestBlock) return new BlockPos(cx, y, cz);
+                return null;
+            });
+            check("casino chest " + chest, chest != null);
+            var facing = server(() -> level.getBlockState(chest).getValue(TroveChestBlock.FACING));
+            Vec3 c = chest.getCenter();
+            look(level, c.add(facing.getStepX() * 17.0 + facing.getStepZ() * 3, 5, facing.getStepZ() * 17.0 + facing.getStepX() * 3), c.add(0, 8, 0));
+            sleep(6);
+            shot("facade_" + n++);
+        }
+        client(() -> MC.options.hideGui = false);
     }
 
     static void natural() {
