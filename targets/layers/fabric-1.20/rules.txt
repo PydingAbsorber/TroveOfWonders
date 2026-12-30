@@ -1,0 +1,17 @@
+[ModRegistry.java]
+    public static final Supplier<DataComponentType<Boolean>> SEALED[\s\S]*?;\n\n ==> 
+new ExtendedScreenHandlerType<>\(\(id, inventory, type\) -> new TroveChestMenu\(id, inventory, type\), ChestType\.STREAM_CODEC\) ==> new ExtendedScreenHandlerType<>((id, inventory, buf) -> new TroveChestMenu(id, inventory, ChestType.STREAM_CODEC.decode(buf)))
+        Platform\.init\(\);\n ==> 
+import (com\.mojang\.serialization\.Codec|net\.minecraft\.core\.component\.DataComponentType|com\.pyding\.trove\.shim\.ByteBufCodecs);\n ==> 
+[mixin/LootTableMixin.java]
+ResourceLocation id = .*; ==> ResourceLocation id = com.pyding.trove.shim.LootIds.of(table);
+[CommonEvents.java]
+import net\.minecraft\.world\.item\.trading\.ItemCost; ==> import net.minecraft.world.item.ItemStack;
+new ItemCost\( ==> new ItemStack(
+        LootManager\.load ==>         com.pyding.trove.shim.LootIds.rebuild(server);\n        LootManager.load
+    static void register\(\) \{ ==>     static void register() {\n        net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents.COPY_FROM.register((from, to, alive) -> Platform.copy(from, to));
+return NbtUtils\.readBlockPos\(Platform\.data\(entity\), GuardianEncounter\.GUARD_TAG\) ==> return java.util.Optional.of(NbtUtils.readBlockPos(Platform.data(entity).getCompound(GuardianEncounter.GUARD_TAG)))
+[client/render/ClientSetup.java]
+\(stack, context, flag, lines\) ==> (stack, flag, lines)
+ClientPlayNetworking\.registerGlobalReceiver\((\w+)\.TYPE, \(payload, context\) -> MinigameScreens\.open\(payload\)\); ==> ClientPlayNetworking.registerGlobalReceiver($1.TYPE.id(), (client, handler, buf, sender) -> {\n            $1 payload = $1.STREAM_CODEC.decode(buf);\n            client.execute(() -> MinigameScreens.open(payload));\n        });\n        ClientPlayNetworking.registerGlobalReceiver(com.pyding.trove.network.StackCountsPayload.TYPE.id(), (client, handler, buf, sender) -> {\n            com.pyding.trove.network.StackCountsPayload payload = com.pyding.trove.network.StackCountsPayload.STREAM_CODEC.decode(buf);\n            client.execute(() -> payload.apply(client.player.containerMenu));\n        });
+ClientPlayNetworking\.registerGlobalReceiver\(SyncLootPayload\.TYPE, \(payload, context\) -> \{([\s\S]*?)\n        \}\); ==> ClientPlayNetworking.registerGlobalReceiver(SyncLootPayload.TYPE.id(), (client, handler, buf, sender) -> {\n            SyncLootPayload payload = SyncLootPayload.STREAM_CODEC.decode(buf);\n            client.execute(() -> {$1\n            });\n        });

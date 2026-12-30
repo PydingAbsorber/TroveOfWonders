@@ -2,6 +2,7 @@ package com.pyding.trove.block;
 
 import com.pyding.trove.ChestType;
 import com.pyding.trove.ModRegistry;
+import com.pyding.trove.Platform;
 import com.pyding.trove.TroveConfig;
 import com.pyding.trove.game.GameSession;
 import com.pyding.trove.guard.GuardianEncounter;
@@ -28,8 +29,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.items.ItemHandlerHelper;
-import net.neoforged.neoforge.network.PacketDistributor;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -157,7 +156,7 @@ public class TroveChestBlockEntity extends BlockEntity {
 
     private void sendGame(ServerPlayer player) {
         play(game.chest() == ChestType.TYCOON ? ChestAnim.roll(game.roll()) : ChestAnim.IDLE_OPEN);
-        PacketDistributor.sendToPlayer(player, game);
+        Platform.send(player, game);
         setPhase(Phase.PLAYING, GAME_TIMEOUT);
     }
 
@@ -185,7 +184,7 @@ public class TroveChestBlockEntity extends BlockEntity {
     }
 
     private void givePending(ServerPlayer player) {
-        for (ItemStack stack : pending) ItemHandlerHelper.giveItemToPlayer(player, stack.copy());
+        for (ItemStack stack : pending) Platform.give(player, stack.copy());
         pending.clear();
     }
 
@@ -242,8 +241,7 @@ public class TroveChestBlockEntity extends BlockEntity {
 
     public void openStorage(Player player, boolean stayOpen) {
         this.stayOpen = stayOpen;
-        player.openMenu(new SimpleMenuProvider((id, inv, p) -> new TroveChestMenu(id, inv, this), chestType().displayName()),
-                buf -> ChestType.STREAM_CODEC.encode(buf, chestType()));
+        Platform.openMenu(player, new SimpleMenuProvider((id, inv, p) -> new TroveChestMenu(id, inv, this), chestType().displayName()), chestType());
     }
 
     public void addViewer() {

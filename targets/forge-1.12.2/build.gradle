@@ -1,0 +1,40 @@
+buildscript {
+    repositories {
+        maven { url = 'https://maven.minecraftforge.net/' }
+        mavenCentral()
+    }
+    dependencies { classpath 'net.minecraftforge.gradle:ForgeGradle:5.1.+' }
+}
+apply plugin: 'java'
+apply plugin: 'net.minecraftforge.gradle'
+
+
+archivesBaseName = 'TroveOfWonders-forge-1.12.2'
+
+minecraft {
+    mappings channel: 'stable', version: '39-1.12'
+    runs {
+        client {
+            forceExit false
+            workingDirectory file('run')
+            args '--width', '1280', '--height', '720'
+            mods { trove_of_wonders { source sourceSets.main } }
+        }
+        server {
+            workingDirectory file('run-server')
+            mods { trove_of_wonders { source sourceSets.main } }
+        }
+    }
+}
+dependencies { minecraft 'net.minecraftforge:forge:1.12.2-14.23.5.2860' }
+
+ext.oldJava = System.getenv('JAVA8_HOME') ? System.getenv('JAVA8_HOME') + '/bin/java' : 'C:/Program Files/Java/jdk1.8.0_231/bin/java.exe'
+ext.layers = ['shim', 'forge', 'mc-1.20.1', 'mc-1.19.2', 'forge-1.19', 'mc-1.16.5', 'forge-1.16', 'legacy', 'forge-1.12']
+ext.dataFormat = 20
+ext.oldLang = 'lower'
+ext.placeholders = [minecraft: '1.12.2']
+apply from: '../merge.gradle'
+sourceSets.all { it.output.resourcesDir = it.output.classesDirs.files.iterator().next() }
+apply from: '../java8.gradle'
+jar.finalizedBy 'reobfJar'
+processResources.mustRunAfter compileJava

@@ -1,5 +1,5 @@
 {
-  "_comment": "A prize is chosen in two steps: first the category, then an item inside it. rarity_chances are percents of the rare, epic and legendary categories, common takes everything that is left. Entry: item id (components allowed) or #tag (first item of it), min/max count, weight among the items of the same category. Entries of missing mods are skipped. Apply with /trove reload.",
+  "_comment": "A prize is chosen in two steps: first the category, then an item inside it. rarity_chances are percents of the rare, epic and legendary categories, common takes everything that is left. Entry: item id (components allowed) or #tag (first item of it), min/max count, weight among the items of the same category. The list is the same for every version of the game: items that do not exist in this version or belong to missing mods are skipped. Old versions take id:metadata. Apply with /trove reload.",
   "rarity_chances": {
     "rare": 38,
     "epic": 14,
@@ -119,6 +119,36 @@
       "min": 3,
       "max": 5,
       "weight": 5
+    },
+    {
+      "item": "mekanism:ingot:1",
+      "min": 12,
+      "max": 24,
+      "weight": 6
+    },
+    {
+      "item": "Mekanism:Ingot:1",
+      "min": 12,
+      "max": 24,
+      "weight": 6
+    },
+    {
+      "item": "mekanism:ingot:6",
+      "min": 12,
+      "max": 24,
+      "weight": 5
+    },
+    {
+      "item": "Mekanism:Ingot:6",
+      "min": 12,
+      "max": 24,
+      "weight": 5
+    },
+    {
+      "item": "enderio:item_alloy_ingot:0",
+      "min": 12,
+      "max": 24,
+      "weight": 4
     }
   ],
   "rare": [
@@ -261,6 +291,66 @@
     {
       "item": "magicdelirium:belt",
       "weight": 3
+    },
+    {
+      "item": "mekanism:ingot:4",
+      "min": 12,
+      "max": 24,
+      "weight": 6
+    },
+    {
+      "item": "Mekanism:Ingot:4",
+      "min": 12,
+      "max": 24,
+      "weight": 6
+    },
+    {
+      "item": "mekanism:controlcircuit:1",
+      "min": 2,
+      "max": 4,
+      "weight": 5
+    },
+    {
+      "item": "Mekanism:ControlCircuit:1",
+      "min": 2,
+      "max": 4,
+      "weight": 5
+    },
+    {
+      "item": "enderio:item_alloy_ingot:6",
+      "min": 8,
+      "max": 16,
+      "weight": 5
+    },
+    {
+      "item": "enderio:item_alloy_ingot:1",
+      "min": 8,
+      "max": 16,
+      "weight": 5
+    },
+    {
+      "item": "appliedenergistics2:material:22",
+      "min": 4,
+      "max": 8,
+      "weight": 5
+    },
+    {
+      "item": "appliedenergistics2:item.ItemMultiMaterial:22",
+      "min": 4,
+      "max": 8,
+      "weight": 5
+    },
+    {
+      "item": "techreborn:advanced_alloy_ingot",
+      "min": 8,
+      "max": 16,
+      "weight": 5
+    },
+    {
+      "item": "thermal:invar_ingot",
+      "min": 12,
+      "max": 24,
+      "weight": 4
     }
   ],
   "epic": [
@@ -351,6 +441,72 @@
       "min": 4,
       "max": 6,
       "weight": 5
+    },
+    {
+      "item": "mekanism:reinforcedalloy",
+      "min": 8,
+      "max": 16,
+      "weight": 5
+    },
+    {
+      "item": "Mekanism:ReinforcedAlloy",
+      "min": 8,
+      "max": 16,
+      "weight": 5
+    },
+    {
+      "item": "mekanism:controlcircuit:2",
+      "min": 3,
+      "max": 6,
+      "weight": 5
+    },
+    {
+      "item": "Mekanism:ControlCircuit:2",
+      "min": 3,
+      "max": 6,
+      "weight": 5
+    },
+    {
+      "item": "enderio:item_alloy_ingot:2",
+      "min": 8,
+      "max": 16,
+      "weight": 5
+    },
+    {
+      "item": "appliedenergistics2:material:24",
+      "min": 6,
+      "max": 12,
+      "weight": 5
+    },
+    {
+      "item": "appliedenergistics2:item.ItemMultiMaterial:24",
+      "min": 6,
+      "max": 12,
+      "weight": 5
+    },
+    {
+      "item": "techreborn:iridium_ingot",
+      "min": 3,
+      "max": 6,
+      "weight": 5
+    },
+    {
+      "item": "IC2:itemPartIridium",
+      "min": 2,
+      "max": 4,
+      "weight": 5
+    },
+    {
+      "item": "thermalfoundation:material:166",
+      "min": 6,
+      "max": 12,
+      "weight": 4
+    },
+    {
+      "item": "thermal:lumium_ingot",
+      "min": 6,
+      "max": 12,
+      "weight": 4
     }
   ],
   "legendary": [
@@ -422,6 +578,54 @@
     },
     {
       "item": "magicdelirium:belt[container=[{slot:0,item:{id:\"magicdelirium:brew_fuse\",count:4,components:{\"magicdelirium:stats\":{power:30,radius:8,duration:25}}}},{slot:1,item:{id:\"magicdelirium:brew_wick\",count:4,components:{\"magicdelirium:stats\":{power:30,radius:8,duration:25}}}},{slot:2,item:{id:\"magicdelirium:brew_hiccup\",count:4,components:{\"magicdelirium:stats\":{power:30,radius:8,duration:25}}}},{slot:3,item:{id:\"magicdelirium:brew_zombium\",count:4,components:{\"magicdelirium:stats\":{power:30,radius:8,duration:25}}}},{slot:4,item:{id:\"magicdelirium:brew_prickle\",count:4,components:{\"magicdelirium:stats\":{power:30,radius:8,duration:25}}}},{slot:5,item:{id:\"magicdelirium:brew_doze\",count:4,components:{\"magicdelirium:stats\":{power:30,radius:8,duration:25}}}},{slot:6,item:{id:\"magicdelirium:brew_puff\",count:4,components:{\"magicdelirium:stats\":{power:30,radius:8,duration:25}}}},{slot:7,item:{id:\"magicdelirium:brew_chill\",count:4,components:{\"magicdelirium:stats\":{power:30,radius:8,duration:25}}}}]]",
+      "weight": 4
+    },
+    {
+      "item": "mekanism:controlcircuit:3",
+      "min": 3,
+      "max": 6,
+      "weight": 4
+    },
+    {
+      "item": "Mekanism:ControlCircuit:3",
+      "min": 3,
+      "max": 6,
+      "weight": 4
+    },
+    {
+      "item": "mekanism:atomicalloy",
+      "min": 8,
+      "max": 16,
+      "weight": 3
+    },
+    {
+      "item": "Mekanism:AtomicAlloy",
+      "min": 8,
+      "max": 16,
+      "weight": 3
+    },
+    {
+      "item": "enderio:item_alloy_ingot:8",
+      "min": 8,
+      "max": 16,
+      "weight": 4
+    },
+    {
+      "item": "thermalfoundation:material:167",
+      "min": 8,
+      "max": 16,
+      "weight": 4
+    },
+    {
+      "item": "ThermalFoundation:material:76",
+      "min": 8,
+      "max": 16,
+      "weight": 4
+    },
+    {
+      "item": "thermal:enderium_ingot",
+      "min": 8,
+      "max": 16,
       "weight": 4
     }
   ]

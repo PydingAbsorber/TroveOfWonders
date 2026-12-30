@@ -1,0 +1,64 @@
+def versions = [
+    'forge-1.7.10'    : 8,
+    'forge-1.12.2'    : 17,
+    'forge-1.16.5'    : 21,
+    'forge-1.19.2'    : 17,
+    'forge-1.20.1'    : 17,
+    'neoforge-26.1.2' : 25,
+    'fabric-1.16.5'   : 21,
+    'fabric-1.19.2'   : 21,
+    'fabric-1.20.1'   : 21,
+    'fabric-1.21.1'   : 21,
+    'fabric-26.1.2'   : 25
+]
+def windows = System.getProperty('os.name').startsWith('Windows')
+
+def javaHomeFor = { int major ->
+    def override = System.getenv("JDK${major}")
+    if (override) return override
+    def roots = [new File(System.getProperty('user.home'), '.jdks'), new File(gradle.gradleUserHomeDir, 'jdks')]
+    roots.add(windows ? new File(System.getenv('ProgramFiles'), 'Java') : new File('/usr/lib/jvm'))
+    for (def root : roots) for (def home : (root.listFiles() ?: []).sort { a, b -> b.name <=> a.name }) {
+        def release = new File(home, 'release')
+        if (!release.isFile() || !new File(home, windows ? 'bin/javac.exe' : 'bin/javac').isFile()) continue
+        def props = new Properties()
+        release.withInputStream { props.load(it) }
+        if (props.getProperty('JAVA_VERSION', '').replace('"', '').replaceFirst('^1[.]', '').tokenize('.-+_')[0] == major.toString()) return home.absolutePath
+    }
+    return null
+}
+
+def javaHomes = [8, 21].collectEntries { [it, javaHomeFor(it)] }
+def previous = null
+def builds = versions.collect { target, jdk ->
+    def home = javaHomeFor(jdk)
+    def register = { String action ->
+        tasks.register("${action}-${target}", Exec) {
+            group = action == 'build' ? 'build versions' : action == 'runClient' ? 'run client' : 'run server'
+            description = "Runs ${action} in targets/${target} (JDK ${jdk})"
+            workingDir file("targets/${target}")
+            commandLine((windows ? ['cmd', '/c', '.\\gradlew.bat'] : ['sh', './gradlew']) + (action == 'build' ? ['clean', 'build'] : [action]) + ['--no-daemon'])
+            if (home) environment 'JAVA_HOME', home
+            [8, 21].each { major -> if (javaHomes[major]) environment "JAVA${major}_HOME", javaHomes[major] }
+        }
+    }
+    register('runClient')
+    register('runServer')
+    def build = register('build')
+    if (previous) {
+        def before = previous
+        build.configure { mustRunAfter before }
+    }
+    previous = build
+    return build
+}
+
+tasks.register('buildAll', Sync) {
+    group = 'build'
+    description = 'Builds the mod for every version and collects the jars in dist'
+    dependsOn builds
+    dependsOn 'build'
+    from('build/libs') { include "*-${mod_version}.jar" }
+    from(versions.keySet().collect { "targets/${it}/build/libs" }) { include "TroveOfWonders-*-${mod_version}.jar" }
+    into layout.projectDirectory.dir('dist')
+}

@@ -1,0 +1,64 @@
+package com.pyding.trove.mc;
+
+public final class SoundEvents {
+    public static final SoundEvent ANVIL_LAND = new SoundEvent("anvil_land");
+    public static final SoundEvent ARROW_HIT = new SoundEvent("arrow_hit");
+    public static final SoundEvent ARROW_SHOOT = new SoundEvent("arrow_shoot");
+    public static final SoundEvent BEACON_POWER_SELECT = new SoundEvent("beacon_power_select");
+    public static final SoundEvent BELL_BLOCK = new SoundEvent("bell_block");
+    public static final SoundEvent BONE_BLOCK_HIT = new SoundEvent("bone_block_hit");
+    public static final SoundEvent BONE_BLOCK_PLACE = new SoundEvent("bone_block_place");
+    public static final SoundEvent BUBBLE_COLUMN_BUBBLE_POP = new SoundEvent("bubble_column_bubble_pop");
+    public static final SoundEvent BUBBLE_COLUMN_UPWARDS_INSIDE = new SoundEvent("bubble_column_upwards_inside");
+    public static final SoundEvent CHAIN_PLACE = new SoundEvent("chain_place");
+    public static final SoundEvent CHEST_CLOSE = new SoundEvent("chest_close");
+    public static final SoundEvent CHEST_LOCKED = new SoundEvent("chest_locked");
+    public static final SoundEvent CHEST_OPEN = new SoundEvent("chest_open");
+    public static final SoundEvent CONDUIT_ACTIVATE = new SoundEvent("conduit_activate");
+    public static final SoundEvent ELDER_GUARDIAN_CURSE = new SoundEvent("elder_guardian_curse");
+    public static final SoundEvent ENDERMAN_TELEPORT = new SoundEvent("enderman_teleport");
+    public static final SoundEvent ENDER_CHEST_CLOSE = new SoundEvent("ender_chest_close");
+    public static final SoundEvent EVOKER_PREPARE_SUMMON = new SoundEvent("evoker_prepare_summon");
+    public static final SoundEvent EXPERIENCE_ORB_PICKUP = new SoundEvent("experience_orb_pickup");
+    public static final SoundEvent FIREWORK_ROCKET_BLAST = new SoundEvent("firework_rocket_blast");
+    public static final SoundEvent FIREWORK_ROCKET_LAUNCH = new SoundEvent("firework_rocket_launch");
+    public static final SoundEvent GENERIC_EXPLODE = new SoundEvent("generic_explode");
+    public static final SoundEvent GLASS_BREAK = new SoundEvent("glass_break");
+    public static final SoundEvent GRINDSTONE_USE = new SoundEvent("grindstone_use");
+    public static final SoundEvent IRON_TRAPDOOR_CLOSE = new SoundEvent("iron_trapdoor_close");
+    public static final SoundEvent IRON_TRAPDOOR_OPEN = new SoundEvent("iron_trapdoor_open");
+    public static final SoundEvent ITEM_FRAME_ADD_ITEM = new SoundEvent("item_frame_add_item");
+    public static final SoundEvent LEVER_CLICK = new SoundEvent("lever_click");
+    public static final SoundEvent NOTE_BLOCK_BASEDRUM = new SoundEvent("note_block_basedrum");
+    public static final SoundEvent NOTE_BLOCK_BELL = new SoundEvent("note_block_bell");
+    public static final SoundEvent NOTE_BLOCK_CHIME = new SoundEvent("note_block_chime");
+    public static final SoundEvent NOTE_BLOCK_HAT = new SoundEvent("note_block_hat");
+    public static final SoundEvent NOTE_BLOCK_PLING = new SoundEvent("note_block_pling");
+    public static final SoundEvent PILLAGER_CELEBRATE = new SoundEvent("pillager_celebrate");
+    public static final SoundEvent PISTON_EXTEND = new SoundEvent("piston_extend");
+    public static final SoundEvent PLAYER_ATTACK_CRIT = new SoundEvent("player_attack_crit");
+    public static final SoundEvent PLAYER_ATTACK_STRONG = new SoundEvent("player_attack_strong");
+    public static final SoundEvent PLAYER_ATTACK_SWEEP = new SoundEvent("player_attack_sweep");
+    public static final SoundEvent PLAYER_BIG_FALL = new SoundEvent("player_big_fall");
+    public static final SoundEvent PLAYER_DEATH = new SoundEvent("player_death");
+    public static final SoundEvent PLAYER_HURT = new SoundEvent("player_hurt");
+    public static final SoundEvent PLAYER_LEVELUP = new SoundEvent("player_levelup");
+    public static final SoundEvent PLAYER_SPLASH = new SoundEvent("player_splash");
+    public static final SoundEvent RAID_HORN = new SoundEvent("raid_horn");
+    public static final SoundEvent RAVAGER_ROAR = new SoundEvent("ravager_roar");
+    public static final SoundEvent SAND_BREAK = new SoundEvent("sand_break");
+    public static final SoundEvent SAND_STEP = new SoundEvent("sand_step");
+    public static final SoundEvent SHIELD_BLOCK = new SoundEvent("shield_block");
+    public static final SoundEvent TRIDENT_HIT = new SoundEvent("trident_hit");
+    public static final SoundEvent TRIDENT_RIPTIDE_2 = new SoundEvent("trident_riptide_2");
+    public static final SoundEvent UI_BUTTON_CLICK = new SoundEvent("ui_button_click");
+    public static final SoundEvent UI_TOAST_CHALLENGE_COMPLETE = new SoundEvent("ui_toast_challenge_complete");
+    public static final SoundEvent UI_TOAST_IN = new SoundEvent("ui_toast_in");
+    public static final SoundEvent VILLAGER_CELEBRATE = new SoundEvent("villager_celebrate");
+    public static final SoundEvent VILLAGER_YES = new SoundEvent("villager_yes");
+    public static final SoundEvent VINDICATOR_CELEBRATE = new SoundEvent("vindicator_celebrate");
+    public static final SoundEvent WOOD_PLACE = new SoundEvent("wood_place");
+    public static final SoundEvent WOOL_FALL = new SoundEvent("wool_fall");
+
+    private SoundEvents() {}
+}

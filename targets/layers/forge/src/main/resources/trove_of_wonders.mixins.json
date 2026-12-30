@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.pyding.trove.mixin",
+  "compatibilityLevel": "JAVA_8",
+  "refmap": "trove_of_wonders.refmap.json",
+  "client": [
+    "ContainerScreenMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

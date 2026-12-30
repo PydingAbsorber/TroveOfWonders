@@ -1,7 +1,7 @@
 package com.pyding.trove.game;
 
 import com.pyding.trove.ChestType;
-import com.pyding.trove.ModRegistry;
+import com.pyding.trove.Platform;
 import com.pyding.trove.TroveConfig;
 import com.pyding.trove.loot.ChestLoot;
 import com.pyding.trove.loot.LootManager;
@@ -84,7 +84,7 @@ public final class GameSession {
     }
 
     private static OpenGamePayload tycoon(BlockPos pos, ChestLoot loot, RandomSource random, @Nullable LootRarity forced, ServerPlayer player) {
-        BoardData board = player.getData(ModRegistry.BOARD);
+        BoardData board = Platform.board(player);
         if (!board.isReady()) board = BoardData.create(loot, random);
         BoardData renewed = BoardData.create(loot, random);
 
@@ -104,7 +104,7 @@ public final class GameSession {
         BoardData landing = move.lap ? renewed : board;
         if (forced != null && landing.cell(move.node).rarity() != forced) landing.setCell(move.node, loot.rollItem(random, forced));
 
-        player.setData(ModRegistry.BOARD, landing.at(move.node));
+        Platform.setBoard(player, landing.at(move.node));
         return new OpenGamePayload(pos, ChestType.TYCOON, random.nextLong(), List.of(landing.cell(move.node)), 0,
                 Optional.of(board.at(board.position())), move.lap ? Optional.of(landing.at(move.node)) : Optional.empty(), move.roll);
     }

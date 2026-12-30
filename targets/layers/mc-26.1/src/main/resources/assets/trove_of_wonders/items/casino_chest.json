@@ -1,0 +1,25 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:display_context",
+    "cases": [
+      {
+        "when": [
+          "gui"
+        ],
+        "model": {
+          "type": "minecraft:model",
+          "model": "trove_of_wonders:item/casino_chest"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:special",
+      "base": "trove_of_wonders:item/casino_chest_hand",
+      "model": {
+        "type": "trove_of_wonders:chest",
+        "chest": "casino"
+      }
+    }
+  }
+}

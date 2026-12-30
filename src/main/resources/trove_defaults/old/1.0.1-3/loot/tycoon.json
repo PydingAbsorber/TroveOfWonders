@@ -1,0 +1,428 @@
+{
+  "_comment": "A prize is chosen in two steps: first the category, then an item inside it. rarity_chances are percents of the rare, epic and legendary categories, common takes everything that is left. Entry: item id (components allowed) or #tag (first item of it), min/max count, weight among the items of the same category. Entries of missing mods are skipped. Apply with /trove reload.",
+  "rarity_chances": {
+    "rare": 38,
+    "epic": 14,
+    "legendary": 3
+  },
+  "common": [
+    {
+      "item": "minecraft:iron_ingot",
+      "min": 16,
+      "max": 32,
+      "weight": 14
+    },
+    {
+      "item": "minecraft:coal",
+      "min": 32,
+      "max": 64,
+      "weight": 12
+    },
+    {
+      "item": "minecraft:cooked_beef",
+      "min": 24,
+      "max": 48,
+      "weight": 10
+    },
+    {
+      "item": "minecraft:oak_log",
+      "min": 48,
+      "max": 64,
+      "weight": 8
+    },
+    {
+      "item": "minecraft:gold_ingot",
+      "min": 8,
+      "max": 16,
+      "weight": 8
+    },
+    {
+      "item": "minecraft:emerald",
+      "min": 8,
+      "max": 16,
+      "weight": 8
+    },
+    {
+      "item": "minecraft:experience_bottle",
+      "min": 16,
+      "max": 32,
+      "weight": 8
+    },
+    {
+      "item": "minecraft:diamond",
+      "min": 1,
+      "max": 3,
+      "weight": 8
+    },
+    {
+      "item": "minecraft:redstone",
+      "min": 32,
+      "max": 64,
+      "weight": 7
+    },
+    {
+      "item": "minecraft:lapis_lazuli",
+      "min": 24,
+      "max": 48,
+      "weight": 7
+    },
+    {
+      "item": "minecraft:torch",
+      "min": 48,
+      "max": 64,
+      "weight": 6
+    },
+    {
+      "item": "minecraft:arrow",
+      "min": 48,
+      "max": 64,
+      "weight": 6
+    },
+    {
+      "item": "create:andesite_alloy",
+      "min": 24,
+      "max": 48,
+      "weight": 8
+    },
+    {
+      "item": "create:zinc_ingot",
+      "min": 16,
+      "max": 32,
+      "weight": 6
+    },
+    {
+      "item": "mekanism:ingot_osmium",
+      "min": 12,
+      "max": 24,
+      "weight": 6
+    },
+    {
+      "item": "mekanism:ingot_tin",
+      "min": 12,
+      "max": 24,
+      "weight": 5
+    },
+    {
+      "item": "#c:ingots/aluminum",
+      "min": 12,
+      "max": 24,
+      "weight": 4
+    },
+    {
+      "item": "#c:ingots/lead",
+      "min": 12,
+      "max": 24,
+      "weight": 4
+    },
+    {
+      "item": "magicdelirium:brew_mint[magicdelirium:stats={power:12,radius:5,duration:12}]",
+      "min": 3,
+      "max": 5,
+      "weight": 5
+    }
+  ],
+  "rare": [
+    {
+      "item": "minecraft:diamond",
+      "min": 4,
+      "max": 7,
+      "weight": 14
+    },
+    {
+      "item": "minecraft:iron_block",
+      "min": 4,
+      "max": 8,
+      "weight": 10
+    },
+    {
+      "item": "minecraft:golden_apple",
+      "min": 3,
+      "max": 6,
+      "weight": 8
+    },
+    {
+      "item": "minecraft:ender_pearl",
+      "min": 4,
+      "max": 8,
+      "weight": 8
+    },
+    {
+      "item": "minecraft:obsidian",
+      "min": 14,
+      "max": 20,
+      "weight": 6
+    },
+    {
+      "item": "minecraft:bookshelf",
+      "min": 15,
+      "max": 20,
+      "weight": 6
+    },
+    {
+      "item": "minecraft:emerald",
+      "min": 20,
+      "max": 32,
+      "weight": 6
+    },
+    {
+      "item": "minecraft:gold_block",
+      "min": 2,
+      "max": 4,
+      "weight": 6
+    },
+    {
+      "item": "minecraft:diamond_pickaxe[enchantments={levels:{\"efficiency\":3,\"unbreaking\":2}}]",
+      "weight": 8
+    },
+    {
+      "item": "minecraft:diamond_sword[enchantments={levels:{\"sharpness\":3,\"unbreaking\":2}}]",
+      "weight": 6
+    },
+    {
+      "item": "minecraft:diamond_axe[enchantments={levels:{\"efficiency\":3,\"unbreaking\":2}}]",
+      "weight": 4
+    },
+    {
+      "item": "minecraft:diamond_chestplate[enchantments={levels:{\"protection\":2,\"unbreaking\":2}}]",
+      "weight": 6
+    },
+    {
+      "item": "create:brass_ingot",
+      "min": 16,
+      "max": 32,
+      "weight": 9
+    },
+    {
+      "item": "create:precision_mechanism",
+      "min": 3,
+      "max": 6,
+      "weight": 8
+    },
+    {
+      "item": "create:electron_tube",
+      "min": 8,
+      "max": 16,
+      "weight": 5
+    },
+    {
+      "item": "mekanism:ingot_steel",
+      "min": 12,
+      "max": 24,
+      "weight": 6
+    },
+    {
+      "item": "mekanism:advanced_control_circuit",
+      "min": 2,
+      "max": 4,
+      "weight": 5
+    },
+    {
+      "item": "#c:ingots/bronze",
+      "min": 12,
+      "max": 24,
+      "weight": 4
+    },
+    {
+      "item": "#c:ingots/steel",
+      "min": 12,
+      "max": 24,
+      "weight": 4
+    },
+    {
+      "item": "#c:ingots/electrum",
+      "min": 12,
+      "max": 24,
+      "weight": 4
+    },
+    {
+      "item": "#c:ingots/invar",
+      "min": 12,
+      "max": 24,
+      "weight": 4
+    },
+    {
+      "item": "#c:ingots/constantan",
+      "min": 12,
+      "max": 24,
+      "weight": 3
+    },
+    {
+      "item": "vp:mystery_chest",
+      "min": 1,
+      "max": 3,
+      "weight": 6
+    },
+    {
+      "item": "magicdelirium:brew_prickle[magicdelirium:stats={power:12,radius:5,duration:12}]",
+      "min": 4,
+      "max": 6,
+      "weight": 5
+    },
+    {
+      "item": "magicdelirium:belt",
+      "weight": 3
+    }
+  ],
+  "epic": [
+    {
+      "item": "minecraft:diamond",
+      "min": 10,
+      "max": 16,
+      "weight": 14
+    },
+    {
+      "item": "minecraft:netherite_scrap",
+      "min": 2,
+      "max": 4,
+      "weight": 10
+    },
+    {
+      "item": "minecraft:totem_of_undying",
+      "weight": 7
+    },
+    {
+      "item": "minecraft:emerald_block",
+      "min": 5,
+      "max": 9,
+      "weight": 5
+    },
+    {
+      "item": "minecraft:enchanted_book[stored_enchantments={levels:{\"mending\":1}}]",
+      "weight": 7
+    },
+    {
+      "item": "minecraft:enchanted_book[stored_enchantments={levels:{\"efficiency\":5,\"unbreaking\":3}}]",
+      "weight": 6
+    },
+    {
+      "item": "minecraft:enchanted_book[stored_enchantments={levels:{\"fortune\":3}}]",
+      "weight": 6
+    },
+    {
+      "item": "minecraft:diamond_pickaxe[enchantments={levels:{\"efficiency\":5,\"fortune\":3,\"unbreaking\":3,\"mending\":1}}]",
+      "weight": 8
+    },
+    {
+      "item": "minecraft:diamond_chestplate[enchantments={levels:{\"protection\":4,\"unbreaking\":3,\"mending\":1}}]",
+      "weight": 6
+    },
+    {
+      "item": "create:brass_block",
+      "min": 6,
+      "max": 12,
+      "weight": 6
+    },
+    {
+      "item": "create:sturdy_sheet",
+      "min": 16,
+      "max": 32,
+      "weight": 5
+    },
+    {
+      "item": "create:mechanical_arm",
+      "min": 2,
+      "max": 3,
+      "weight": 4
+    },
+    {
+      "item": "mekanism:alloy_reinforced",
+      "min": 8,
+      "max": 16,
+      "weight": 5
+    },
+    {
+      "item": "mekanism:elite_control_circuit",
+      "min": 3,
+      "max": 6,
+      "weight": 5
+    },
+    {
+      "item": "vp:refresher",
+      "min": 1,
+      "max": 2,
+      "weight": 5
+    },
+    {
+      "item": "sophisticatedbackpacks:gold_backpack",
+      "weight": 5
+    },
+    {
+      "item": "magicdelirium:brew_fuse[magicdelirium:stats={power:30,radius:8,duration:25}]",
+      "min": 4,
+      "max": 6,
+      "weight": 5
+    }
+  ],
+  "legendary": [
+    {
+      "item": "minecraft:netherite_ingot",
+      "min": 2,
+      "max": 4,
+      "weight": 11
+    },
+    {
+      "item": "minecraft:diamond_block",
+      "min": 3,
+      "max": 5,
+      "weight": 10
+    },
+    {
+      "item": "minecraft:beacon",
+      "weight": 7
+    },
+    {
+      "item": "minecraft:netherite_pickaxe[enchantments={levels:{\"efficiency\":5,\"fortune\":3,\"unbreaking\":3,\"mending\":1}}]",
+      "weight": 8
+    },
+    {
+      "item": "minecraft:netherite_upgrade_smithing_template",
+      "min": 2,
+      "max": 3,
+      "weight": 4
+    },
+    {
+      "item": "create:rotation_speed_controller",
+      "min": 2,
+      "max": 3,
+      "weight": 4
+    },
+    {
+      "item": "mekanism:ultimate_control_circuit",
+      "min": 3,
+      "max": 6,
+      "weight": 4
+    },
+    {
+      "item": "mekanism:alloy_atomic",
+      "min": 8,
+      "max": 16,
+      "weight": 3
+    },
+    {
+      "item": "sophisticatedbackpacks:diamond_backpack",
+      "weight": 4
+    },
+    {
+      "item": "vp:treasure",
+      "weight": 4
+    },
+    {
+      "item": "vp:midas",
+      "weight": 3
+    },
+    {
+      "item": "vp:stellar",
+      "min": 1,
+      "max": 2,
+      "weight": 5
+    },
+    {
+      "item": "vp:atlas",
+      "weight": 3
+    },
+    {
+      "item": "magicdelirium:belt[container=[{slot:0,item:{id:\"magicdelirium:brew_fuse\",count:4,components:{\"magicdelirium:stats\":{power:30,radius:8,duration:25}}}},{slot:1,item:{id:\"magicdelirium:brew_wick\",count:4,components:{\"magicdelirium:stats\":{power:30,radius:8,duration:25}}}},{slot:2,item:{id:\"magicdelirium:brew_hiccup\",count:4,components:{\"magicdelirium:stats\":{power:30,radius:8,duration:25}}}},{slot:3,item:{id:\"magicdelirium:brew_zombium\",count:4,components:{\"magicdelirium:stats\":{power:30,radius:8,duration:25}}}},{slot:4,item:{id:\"magicdelirium:brew_prickle\",count:4,components:{\"magicdelirium:stats\":{power:30,radius:8,duration:25}}}},{slot:5,item:{id:\"magicdelirium:brew_doze\",count:4,components:{\"magicdelirium:stats\":{power:30,radius:8,duration:25}}}},{slot:6,item:{id:\"magicdelirium:brew_puff\",count:4,components:{\"magicdelirium:stats\":{power:30,radius:8,duration:25}}}},{slot:7,item:{id:\"magicdelirium:brew_chill\",count:4,components:{\"magicdelirium:stats\":{power:30,radius:8,duration:25}}}}]]",
+      "weight": 4
+    }
+  ]
+}

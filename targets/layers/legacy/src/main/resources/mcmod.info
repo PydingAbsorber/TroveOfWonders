@@ -1,0 +1,17 @@
+[
+  {
+    "modid": "trove_of_wonders",
+    "name": "Trove of Wonders",
+    "description": "${mod_description}",
+    "version": "${mod_version}",
+    "mcversion": "${minecraft}",
+    "url": "",
+    "authorList": [
+      "${mod_authors}"
+    ],
+    "credits": "",
+    "logoFile": "",
+    "screenshots": [],
+    "dependencies": []
+  }
+]

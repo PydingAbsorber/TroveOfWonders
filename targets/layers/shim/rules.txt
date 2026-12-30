@@ -1,0 +1,20 @@
+- compat/**
+- mixin/**
+- data/neoforge/**
+- data/trove_of_wonders/loot_modifiers/**
+- trove_of_wonders.mixins.json
+
+    @Override\n    public AABB getRenderBoundingBox\([\s\S]*?\n    \}\n ==> 
+net\.neoforged\.neoforge\.client\.event\.EntityRenderersEvent ==> com.pyding.trove.shim.LayerSink
+net\.neoforged\.neoforge\.(common\.Tags|common\.ModConfigSpec|items\.\w+|client\.event\.\w+|common\.loot\.\w+) ==> com.pyding.trove.shim.$1
+com\.pyding\.trove\.shim\.(common\.loot|common|items|client\.event)\. ==> com.pyding.trove.shim.
+net\.neoforged\.neoforge\.common\.util\.INBTSerializable ==> com.pyding.trove.shim.INBTSerializable
+^import net\.neoforged\..*(EventBusSubscriber|SubscribeEvent|Dist);$ ==> 
+EntityRenderersEvent\.RegisterLayerDefinitions ==> LayerSink
+^    static void (gather|scroll)\( ==>     public static void $1(
+int id, Inventory inventory, RegistryFriendlyByteBuf buf ==> int id, Inventory inventory, ChestType type
+ChestType\.STREAM_CODEC\.decode\(buf\), null ==> type, null
+stack\.getAttributeModifiers\(\) ==> com.pyding.trove.shim.Stacks.attributes(stack)
+stack\.getEnchantmentValue\(\) ==> stack.getItem().getEnchantmentValue()
+stack\.supportsEnchantment\((\w+)\) ==> $1.value().canEnchant(stack)
+    @SubscribeEvent\n|@EventBusSubscriber\(.*\)\n ==> 

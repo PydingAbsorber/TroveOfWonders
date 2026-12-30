@@ -7,6 +7,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.mojang.brigadier.StringReader;
 import com.pyding.trove.ChestType;
+import com.pyding.trove.Platform;
 import com.pyding.trove.TroveConfig;
 import com.pyding.trove.TroveOfWonders;
 import net.minecraft.commands.arguments.item.ItemParser;
@@ -19,8 +20,6 @@ import net.minecraft.util.GsonHelper;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.fml.ModList;
-import net.neoforged.fml.loading.FMLPaths;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -31,6 +30,7 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.EnumMap;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -40,7 +40,7 @@ import java.util.Set;
 public final class LootManager {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
     private static final String DEFAULTS = "/trove_defaults/";
-    private static final List<String> OLD_DEFAULTS = List.of("old/", "old/1.0.1/", "old/1.0.1-2/");
+    private static final List<String> OLD_DEFAULTS = List.of("old/", "old/1.0.1/", "old/1.0.1-2/", "old/1.0.1-3/");
     private static final int OLD_LEGENDARY_WEIGHT = 3;
     private static Map<ChestType, ChestLoot> server = new EnumMap<>(ChestType.class);
     private static Map<ChestType, ChestLoot> client = new EnumMap<>(ChestType.class);
@@ -106,7 +106,7 @@ public final class LootManager {
     private static JsonObject renew(String name, JsonObject old) {
         JsonObject bundled = readDefault(name);
         try {
-            Files.writeString(FMLPaths.CONFIGDIR.get().resolve(TroveOfWonders.MODID).resolve(name), GSON.toJson(bundled));
+            Files.writeString(Platform.configDir().resolve(TroveOfWonders.MODID).resolve(name), GSON.toJson(bundled));
             TroveOfWonders.LOGGER.info("{} was never edited, replaced it with the new default", name);
             return bundled;
         } catch (IOException e) {
@@ -116,7 +116,7 @@ public final class LootManager {
     }
 
     public static JsonObject readConfig(String name) {
-        Path file = FMLPaths.CONFIGDIR.get().resolve(TroveOfWonders.MODID).resolve(name);
+        Path file = Platform.configDir().resolve(TroveOfWonders.MODID).resolve(name);
         try {
             if (Files.notExists(file)) {
                 Files.createDirectories(file.getParent());
@@ -159,7 +159,7 @@ public final class LootManager {
             }
             json.add("rarity_chances", chances);
             json.add("_comment", bundled.get("_comment"));
-            Files.writeString(FMLPaths.CONFIGDIR.get().resolve(TroveOfWonders.MODID).resolve(name), GSON.toJson(json));
+            Files.writeString(Platform.configDir().resolve(TroveOfWonders.MODID).resolve(name), GSON.toJson(json));
             TroveOfWonders.LOGGER.info("Converted {} to category percents", name);
         } catch (IOException | RuntimeException e) {
             TroveOfWonders.LOGGER.error("Could not convert {}", name, e);
@@ -213,14 +213,27 @@ public final class LootManager {
         return new ChestLoot(entries, json.get("enchanting") instanceof JsonObject enchanting ? GearEnchanting.parse(enchanting, registries) : null);
     }
 
+    private static boolean exists(String id) {
+        ResourceLocation item = ResourceLocation.tryParse(id.split("[\\[{]", 2)[0]);
+        return item != null && BuiltInRegistries.ITEM.containsKey(item);
+    }
+
     private static Set<String> listedMods(JsonObject json) {
-        Set<String> mods = new HashSet<>();
-        mods.add("minecraft");
+        Map<String, int[]> counts = new HashMap<>();
         for (LootRarity rarity : LootRarity.values()) {
             for (JsonElement element : GsonHelper.getAsJsonArray(json, rarity.key, new JsonArray())) {
-                if (element instanceof JsonObject entry && entry.has("item")) mods.add(entry.get("item").getAsString().split("[:\\[]")[0]);
+                if (!(element instanceof JsonObject entry) || !entry.has("item")) continue;
+                String id = entry.get("item").getAsString();
+                int[] count = counts.computeIfAbsent(id.split("[:\\[]")[0], mod -> new int[2]);
+                count[0]++;
+                if (!id.startsWith("#") && exists(id)) count[1]++;
             }
         }
+        Set<String> mods = new HashSet<>();
+        counts.forEach((mod, count) -> {
+            if (count[1] * 2 >= count[0]) mods.add(mod);
+        });
+        mods.add("minecraft");
         return mods;
     }
 
@@ -253,12 +266,7 @@ public final class LootManager {
             if (first.isEmpty()) return Optional.empty();
             stack = new ItemStack(first.get());
         } else {
-            int components = id.indexOf('[');
-            ResourceLocation item = ResourceLocation.parse(components < 0 ? id : id.substring(0, components));
-            if (!BuiltInRegistries.ITEM.containsKey(item)) {
-                if (ModList.get().isLoaded(item.getNamespace())) TroveOfWonders.LOGGER.warn("Unknown loot item {}", item);
-                return Optional.empty();
-            }
+            if (!exists(id)) return Optional.empty();
             ItemParser.ItemResult result = parser.parse(new StringReader(id));
             stack = new ItemStack(result.item(), 1, result.components());
         }

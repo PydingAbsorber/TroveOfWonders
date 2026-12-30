@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "trove_of_wonders:item/casino_chest"
+  }
+}

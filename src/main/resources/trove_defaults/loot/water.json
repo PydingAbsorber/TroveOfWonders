@@ -1,5 +1,5 @@
 {
-  "_comment": "A prize is chosen in two steps: first the category, then an item inside it. rarity_chances are percents of the rare, epic and legendary categories, common takes everything that is left. Entry: item id (components allowed) or #tag (first item of it), min/max count, weight among the items of the same category. Entries of missing mods are skipped. Apply with /trove reload.",
+  "_comment": "A prize is chosen in two steps: first the category, then an item inside it. rarity_chances are percents of the rare, epic and legendary categories, common takes everything that is left. Entry: item id (components allowed) or #tag (first item of it), min/max count, weight among the items of the same category. The list is the same for every version of the game: items that do not exist in this version or belong to missing mods are skipped. Old versions take id:metadata. Apply with /trove reload.",
   "rarity_chances": {
     "rare": 38,
     "epic": 14,
@@ -77,6 +77,24 @@
       "min": 2,
       "max": 3,
       "weight": 6
+    },
+    {
+      "item": "thermalfoundation:material:130",
+      "min": 8,
+      "max": 16,
+      "weight": 4
+    },
+    {
+      "item": "ThermalFoundation:material:66",
+      "min": 8,
+      "max": 16,
+      "weight": 4
+    },
+    {
+      "item": "astralsorcery:itemcraftingcomponent:0",
+      "min": 8,
+      "max": 16,
+      "weight": 4
     }
   ],
   "rare": [
@@ -173,6 +191,18 @@
     {
       "item": "vp:pinky_pearl",
       "weight": 4
+    },
+    {
+      "item": "Botania:rune:0",
+      "min": 2,
+      "max": 4,
+      "weight": 4
+    },
+    {
+      "item": "astralsorcery:itemcraftingcomponent:4",
+      "min": 1,
+      "max": 2,
+      "weight": 4
     }
   ],
   "epic": [
@@ -241,6 +271,12 @@
     {
       "item": "vp:silly_seashell_summoner",
       "weight": 3
+    },
+    {
+      "item": "astralsorcery:itemcraftingcomponent:4",
+      "min": 2,
+      "max": 4,
+      "weight": 5
     }
   ],
   "legendary": [

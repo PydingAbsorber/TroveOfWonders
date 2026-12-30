@@ -1,5 +1,5 @@
 {
-  "_comment": "Prizes are chosen in two steps: first the category, then an item inside it. rarity_chances are percents of the rare, epic and legendary categories, common takes everything that is left. Entries of missing mods are skipped. enchanting: the level of the enchantments put on weapons and armor of every category, 0 leaves them plain; categories listed in above_max also get one enchantment a level above its maximum. check_power: weapons and armor of mods that turn out weaker than diamond gear, or break almost at once, and have no useful bonus are left out; epic and legendary ones that are only a little better than diamond become rare. auto: weapons, armor and accessories of mods that are not in this list join it by themselves, except anything weaker than diamond; exclude and rarity take item ids, * is any text. Apply with /trove reload.",
+  "_comment": "Prizes are chosen in two steps: first the category, then an item inside it. rarity_chances are percents of the rare, epic and legendary categories, common takes everything that is left. The list is the same for every version of the game: items that do not exist in this version or belong to missing mods are skipped. enchanting: the level of the enchantments put on weapons and armor of every category, 0 leaves them plain; categories listed in above_max also get one enchantment a level above its maximum. check_power: weapons and armor of mods that turn out weaker than diamond gear, or break almost at once, and have no useful bonus are left out; epic and legendary ones that are only a little better than diamond become rare. auto: weapons, armor and accessories of mods that are not in this list join it by themselves, except anything weaker than diamond; exclude and rarity take item ids, * is any text. Apply with /trove reload.",
   "rarity_chances": {
     "rare": 38,
     "epic": 14,
@@ -66,33 +66,9 @@
       "weight": 8.9
     },
     {
-      "item": "minecraft:diamond",
-      "min": 4,
-      "max": 8,
-      "weight": 10
-    },
-    {
-      "item": "minecraft:experience_bottle",
-      "min": 32,
-      "max": 64,
-      "weight": 10
-    },
-    {
-      "item": "minecraft:golden_apple",
-      "min": 4,
-      "max": 8,
-      "weight": 10
-    },
-    {
       "item": "minecraft:netherite_scrap",
       "min": 1,
       "max": 2,
-      "weight": 10
-    },
-    {
-      "item": "minecraft:ender_pearl",
-      "min": 8,
-      "max": 16,
       "weight": 10
     },
     {
@@ -969,18 +945,6 @@
     },
     {
       "item": "minecraft:netherite_upgrade_smithing_template",
-      "weight": 10
-    },
-    {
-      "item": "minecraft:diamond",
-      "min": 8,
-      "max": 14,
-      "weight": 10
-    },
-    {
-      "item": "minecraft:golden_apple",
-      "min": 8,
-      "max": 12,
       "weight": 10
     },
     {
@@ -2588,21 +2552,9 @@
       "weight": 10
     },
     {
-      "item": "minecraft:enchanted_golden_apple",
-      "min": 1,
-      "max": 2,
-      "weight": 10
-    },
-    {
       "item": "minecraft:netherite_ingot",
       "min": 2,
       "max": 3,
-      "weight": 10
-    },
-    {
-      "item": "minecraft:diamond_block",
-      "min": 2,
-      "max": 4,
       "weight": 10
     },
     {
@@ -4137,18 +4089,6 @@
     },
     {
       "item": "minecraft:netherite_ingot",
-      "min": 4,
-      "max": 6,
-      "weight": 10
-    },
-    {
-      "item": "minecraft:nether_star",
-      "min": 1,
-      "max": 2,
-      "weight": 10
-    },
-    {
-      "item": "minecraft:enchanted_golden_apple",
       "min": 4,
       "max": 6,
       "weight": 10

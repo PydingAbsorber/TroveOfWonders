@@ -1,0 +1,30 @@
+buildscript {
+    repositories {
+        mavenCentral()
+        maven { url = 'https://maven.minecraftforge.net/' }
+    }
+    dependencies { classpath 'com.anatawa12.forge:ForgeGradle:1.2-1.1.1' }
+}
+apply plugin: 'java'
+apply plugin: 'forge'
+
+archivesBaseName = 'TroveOfWonders-forge-1.7.10'
+minecraft {
+    version = '1.7.10-10.13.4.1614-1.7.10'
+    runDir = 'run'
+}
+
+ext.oldJava = System.getenv('JAVA8_HOME') ? System.getenv('JAVA8_HOME') + '/bin/java' : 'C:/Program Files/Java/jdk1.8.0_231/bin/java.exe'
+ext.layers = ['shim', 'forge', 'mc-1.20.1', 'mc-1.19.2', 'forge-1.19', 'mc-1.16.5', 'forge-1.16', 'legacy', 'forge-1.7']
+ext.dataFormat = 20
+ext.oldLang = 'upper'
+ext.placeholders = [minecraft: '1.7.10']
+apply from: '../merge.gradle'
+apply from: '../java8.gradle'
+
+processResources {
+    eachFile {
+        path = path.replace('textures/item/', 'textures/items/').replace('textures/block/tycoon/', 'textures/blocks/tycoon/')
+    }
+    includeEmptyDirs = false
+}

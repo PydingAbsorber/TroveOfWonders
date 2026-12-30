@@ -1,0 +1,19 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.149'
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+base.archivesName = 'TroveOfWonders-neoforge-26.1.2'
+neoForge {
+    version = '26.1.2.130'
+    runs {
+        client { client(); gameDirectory = file('run'); programArguments.addAll '--width', '1280', '--height', '720' }
+        server { server(); programArgument '--nogui'; gameDirectory = file('run-server') }
+    }
+    mods { trove_of_wonders { sourceSet(sourceSets.main) } }
+}
+
+ext.layers = ['mc-26.1', 'neoforge-26.1']
+ext.placeholders = [minecraft: '26.1.2']
+apply from: '../merge.gradle'

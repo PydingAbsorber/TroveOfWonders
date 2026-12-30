@@ -1,0 +1,15 @@
+{
+  "gives": {
+    "id": "trove_of_wonders:tycoon_key"
+  },
+  "max_uses": 1,
+  "merchant_predicate": {
+    "condition": "trove_of_wonders:trades_enabled"
+  },
+  "reputation_discount": 0.05,
+  "wants": {
+    "id": "minecraft:emerald",
+    "count": 40
+  },
+  "xp": 30
+}

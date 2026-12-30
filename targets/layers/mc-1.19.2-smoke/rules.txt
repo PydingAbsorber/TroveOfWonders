@@ -1,0 +1,7 @@
+[dev/SmokeTooltips.java]
+public void render\(GuiGraphics g, int mouseX, int mouseY, float partialTick\) \{ ==> public void render(com.mojang.blaze3d.vertex.PoseStack stack, int mouseX, int mouseY, float partialTick) {\n        GuiGraphics g = new GuiGraphics(stack);
+super\.render\(g, ==> super.render(stack,
+g\.renderTooltip\(font, ==> renderTooltip(stack,
+[dev/Smoke.java]
+"time set noon", ==> "gamemode creative @a", "time set noon",
+net\.minecraft\.core\.registries\.BuiltInRegistries ==> com.pyding.trove.shim.BuiltInRegistries

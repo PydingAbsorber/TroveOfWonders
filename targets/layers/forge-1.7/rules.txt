@@ -1,0 +1,23 @@
+net\.minecraftforge\.fml ==> cpw.mods.fml
+\.getNamespace\(\) ==> .getResourceDomain()
+[guard/GuardianList.java]
+\bid\.getPath\(\) ==> id.getResourcePath()
+[client/render/ChestAnimations.java]
+\bid\.getPath\(\) ==> id.getResourcePath()
+[CommonEvents.java]
+event\.getOriginal\(\), event\.getEntityPlayer\(\) ==> event.original, event.entityPlayer
+event\.getEntityLiving\(\) ==> event.entityLiving
+event\.getDrops\(\) ==> event.drops
+[network/ModNetwork.java]
+getServerHandler\(\)\.player ==> getServerHandler().playerEntity
+, GameFinishedPayload\.STREAM_CODEC\) ==> , GameFinishedPayload.STREAM_CODEC, HudPayload.STREAM_CODEC)
+ \? 2 : 3\) ==>  ? 2 : payload instanceof HudPayload ? 4 : 3)
+[client/render/ClientProxy.java]
+            if \(message instanceof OpenGamePayload payload\) \{ ==>             if (message instanceof com.pyding.trove.network.HudPayload payload) {\n                payload.show();\n            } else if (message instanceof OpenGamePayload payload) {
+[guard/GuardianEncounter.java]
+\.clearPath\(\) ==> .clearPathEntity()
+mob\.enablePersistence\(\) ==> mob.func_110163_bv()
+[network/StackCountsPayload.java]
+open\.inventorySlots\.get\(slot\)\.putStack ==> open.getSlot(slot).putStack
+[shim/CustomPacketPayload.java]
+        else throw new ==>         else if (this instanceof com.pyding.trove.network.HudPayload p) com.pyding.trove.network.HudPayload.STREAM_CODEC.encode(buf, p);\n        else throw new

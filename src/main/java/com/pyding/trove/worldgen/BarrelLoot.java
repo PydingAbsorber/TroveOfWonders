@@ -2,6 +2,7 @@ package com.pyding.trove.worldgen;
 
 import com.pyding.trove.ChestType;
 import com.pyding.trove.ModRegistry;
+import com.pyding.trove.Platform;
 import com.pyding.trove.TroveOfWonders;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
@@ -37,14 +38,14 @@ public record BarrelLoot(ResourceLocation table, List<ChestType> keys) {
 
     void hideKeys(BlockEntity barrel) {
         if (keys.isEmpty()) return;
-        barrel.getPersistentData().putIntArray(KEYS, keys.stream().map(Enum::ordinal).toList());
+        Platform.data(barrel).putIntArray(KEYS, keys.stream().map(Enum::ordinal).toList());
         barrel.setChanged();
     }
 
     public static List<ItemStack> takeKeys(BlockEntity barrel) {
-        if (!barrel.getPersistentData().contains(KEYS)) return List.of();
-        int[] types = barrel.getPersistentData().getIntArray(KEYS);
-        barrel.getPersistentData().remove(KEYS);
+        if (!Platform.data(barrel).contains(KEYS)) return List.of();
+        int[] types = Platform.data(barrel).getIntArray(KEYS);
+        Platform.data(barrel).remove(KEYS);
         barrel.setChanged();
         return Arrays.stream(types).filter(i -> i >= 0 && i < ChestType.values().length).mapToObj(i -> ModRegistry.key(ChestType.values()[i])).toList();
     }

@@ -1,0 +1,62 @@
+import net\.minecraft\.client\.gui\.GuiGraphics; ==> import com.pyding.trove.shim.GuiGraphics;
+import org\.joml\. ==> import com.pyding.trove.shim.math.
+import com\.mojang\.math\.Axis;\n ==> 
+\bAxis\.([XYZ]P)\b ==> com.mojang.math.Vector3f.$1
+import net\.minecraft\.core\.registries\.BuiltInRegistries; ==> import com.pyding.trove.shim.BuiltInRegistries;
+import net\.minecraft\.core\.registries\.Registries; ==> import net.minecraft.core.Registry;
+\bRegistries\.([A-Z_]+) ==> Registry.$1_REGISTRY
+import net\.minecraft\.world\.item\.ItemDisplayContext; ==> import net.minecraft.client.renderer.block.model.ItemTransforms.TransformType;
+\bItemDisplayContext\b ==> TransformType
+import net\.minecraft\.world\.item\.Equipable; ==> import com.pyding.trove.shim.Equipable;
+(\w+)\.level\(\) ==> $1.level
+SoundEvents\.(\w+)\.value\(\) ==> SoundEvents.$1
+SoundEvents\.AMETHYST_BLOCK_RESONATE ==> SoundEvents.AMETHYST_BLOCK_CHIME
+SoundEvents\.BRUSH_SAND ==> SoundEvents.SAND_BREAK
+Blocks\.CHERRY_LEAVES ==> Blocks.FLOWERING_AZALEA_LEAVES
+Blocks\.CHERRY_PLANKS ==> Blocks.BIRCH_PLANKS
+Blocks\.STRIPPED_CHERRY_WOOD ==> Blocks.PINK_TERRACOTTA
+Blocks\.CHISELED_BOOKSHELF ==> Blocks.BOOKSHELF
+Blocks\.DECORATED_POT ==> Blocks.FLOWER_POT
+([\w.]+\((?:[^()]|\([^()]*\))*\))\.asMap\(\) ==> com.pyding.trove.shim.Lists.map($1)
+(\w+(?:\.\w+(?:\(\))?)*)\.copyWithCount\(((?:[^;()]|\((?:[^()]|\([^()]*\))*\))+)\) ==> com.pyding.trove.shim.Lists.copy($1, $2)
+BlockPos\.containing\( ==> new BlockPos(
+worldPosition\.getCenter\(\) ==> net.minecraft.world.phys.Vec3.atCenterOf(worldPosition)
+\.sendSuccess\(\(\) -> (Component\.translatable\("[^"]*"\)) ==> .sendSuccess($1
+BlockBehaviour\.Properties\.of\(\) ==> BlockBehaviour.Properties.of(net.minecraft.world.level.material.Material.WOOD)
+new Item\.Properties\(\) ==> new Item.Properties().tab(TAB)
+there\.canBeReplaced\(\) ==> there.getMaterial().isReplaceable()
+import com\.mojang\.blaze3d\.vertex\.VertexSorting;\n ==> 
+ *VertexSorting oldSorting = .*;\n ==> 
+Matrix4f oldProjection ==> com.mojang.math.Matrix4f oldProjection
+setProjectionMatrix\(projection, VertexSorting\.\w+\) ==> setProjectionMatrix(com.pyding.trove.shim.Poses.vanilla(projection))
+setProjectionMatrix\(oldProjection, oldSorting\) ==> setProjectionMatrix(oldProjection)
+RenderSystem\.setShaderLights\((new Vector3f\(.*\)\.normalize\(\)), (new Vector3f\(.*\)\.normalize\(\))\); ==> RenderSystem.setShaderLights(com.pyding.trove.shim.Poses.vanilla($1), com.pyding.trove.shim.Poses.vanilla($2));
+drawWithShader\(view, projection, ==> drawWithShader(com.pyding.trove.shim.Poses.vanilla(view), com.pyding.trove.shim.Poses.vanilla(projection),
+Poses\.mul\(spare, pose\.last\(\)\.pose\(\)\) ==> Poses.mul(spare, com.pyding.trove.shim.Poses.of(pose))
+(\w+(?:\.pose\(\))?)\.last\(\)\.pose\(\)\.(transformPosition|m00)\( ==> com.pyding.trove.shim.Poses.of($1).$2(
+Matrix4f m = g\.pose ==> com.mojang.math.Matrix4f m = g.pose
+renderStatic\((.*), pose, buffers, (?:gladiator\.level|minecraft\.level), 0\) ==> renderStatic($1, pose, buffers, 0)
+public void renderImage\(Font font, int x, int y, GuiGraphics g\) \{ ==> public void renderImage(Font font, int x, int y, com.mojang.blaze3d.vertex.PoseStack pose, net.minecraft.client.renderer.entity.ItemRenderer items, int depth) {\n        pose.pushPose();\n        pose.translate(0, 0, depth);\n        draw(font, x, y, new GuiGraphics(pose));\n        pose.popPose();\n    }\n\n    private void draw(Font font, int x, int y, GuiGraphics g) {
+\bHolderLookup\.Provider\b ==> Object
+import net\.minecraft\.core\.HolderLookup;\n ==> 
+import net\.minecraft\.util\.ByIdMap; ==> import com.pyding.trove.shim.ByIdMap;
+(chest\.getBlockPos\(\)|\bcenter)\.getCenter\(\) ==> net.minecraft.world.phys.Vec3.atCenterOf($1)
+MobEffectInstance\.INFINITE_DURATION ==> Integer.MAX_VALUE
+new VertexBuffer\(VertexBuffer\.Usage\.STATIC\) ==> new VertexBuffer()
+"Gladiator"\)\); ==> "Gladiator"), null);
+slot\.setByPlayer\( ==> slot.set(
+stack\.is\(ItemTags\.SWORDS\) \|\| stack\.is\(ItemTags\.AXES\) ==> item instanceof net.minecraft.world.item.AxeItem
+import net\.minecraft\.tags\.ItemTags;\n ==> 
+[client/screen/*.java]
+    @Override\n    public void render\(GuiGraphics g, int mouseX, int mouseY, float partialTick\) \{ ==>     @Override\n    public void render(com.mojang.blaze3d.vertex.PoseStack stack, int mouseX, int mouseY, float partialTick) {\n        GuiGraphics g = new GuiGraphics(stack);
+protected void renderBg\(GuiGraphics g, float partialTick, int mouseX, int mouseY\) \{ ==> protected void renderBg(com.mojang.blaze3d.vertex.PoseStack stack, float partialTick, int mouseX, int mouseY) {\n        GuiGraphics g = new GuiGraphics(stack);
+protected void renderLabels\(GuiGraphics g, int mouseX, int mouseY\) \{ ==> protected void renderLabels(com.mojang.blaze3d.vertex.PoseStack stack, int mouseX, int mouseY) {\n        GuiGraphics g = new GuiGraphics(stack);
+renderBackground\(g\); ==> renderBackground(stack);
+super\.render\(g, ==> super.render(stack,
+renderTooltip\(g, ==> renderTooltip(stack,
+[worldgen/TroveStructure.java]
+protected Optional<GenerationStub> ==> public Optional<GenerationStub>
+[shim/SlotItemHandler.java]
+\n    @Override\n    public void set\( ==> \n    @Override\n    public void initialize(ItemStack stack) {\n        set(stack);\n    }\n\n    @Override\n    public void set(
+[shim/UnitSprite.java]
+sprite\.contents\(\)\.name\(\) ==> sprite.getName()

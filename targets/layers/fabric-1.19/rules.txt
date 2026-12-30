@@ -1,0 +1,16 @@
+[ModRegistry.java]
+import com\.pyding\.trove\.shim\.BuiltInRegistries;\n ==> 
+BuiltInRegistries\. ==> Registry.
+Registry\.STRUCTURE_TYPE\b ==> Registry.STRUCTURE_TYPES
+Registry\.BLOCK_ENTITY_TYPE\b ==> Registry.BLOCK_ENTITY_TYPE
+        Registry\.register\(Registry\.CREATIVE_MODE_TAB[\s\S]*?\}\)\.build\(\)\);\n ==> 
+public final class ModRegistry \{ ==> public final class ModRegistry {\n    public static final net.minecraft.world.item.CreativeModeTab TAB = net.fabricmc.fabric.api.client.itemgroup.FabricItemGroupBuilder.create(TroveOfWonders.id("main"))\n            .icon(() -> new ItemStack(ModRegistry.CHEST_ITEMS.get(ChestType.WATER).get())).appendItems(ModRegistry::fillTab).build();\n\n    private static void fillTab(java.util.List<ItemStack> out) {\n        CHEST_ITEMS.values().forEach(item -> out.add(new ItemStack(item.get())));\n        KEYS.values().forEach(item -> out.add(new ItemStack(item.get())));\n        CHEST_ITEMS.values().forEach(item -> {\n            ItemStack stack = new ItemStack(item.get());\n            stack.getOrCreateTag().putBoolean("Sealed", true);\n            out.add(stack);\n        });\n    }\n
+import net\.fabricmc\.fabric\.api\.itemgroup\.v1\.FabricItemGroup;\n ==> 
+[client/render/ClientSetup.java]
+ModelLoadingPlugin\.register\(.*\); ==> net.fabricmc.fabric.api.client.model.ModelLoadingRegistry.INSTANCE.registerModelProvider((manager, out) -> ModRegistry.CHEST_ITEMS.keySet().forEach(type -> out.accept(TroveItemRenderer.icon(type))));\n        net.fabricmc.fabric.api.event.client.ClientSpriteRegistryCallback.event(net.minecraft.world.inventory.InventoryMenu.BLOCK_ATLAS).register((atlas, registry) -> com.pyding.trove.shim.Sprites.collect(registry::register));
+import net\.fabricmc\.fabric\.api\.client\.model\.loading\.v1\.ModelLoadingPlugin;\n ==> 
+[client/render/TroveItemRenderer.java]
+minecraft\.getModelManager\(\)\.getModel\((.*)\)\); ==> net.fabricmc.fabric.api.client.model.BakedModelManagerHelper.getModel(minecraft.getModelManager(), $1));
+[CommonEvents.java]
+ServerLivingEntityEvents\.MOB_CONVERSION\.register\(\(previous, converted, keepEquipment\) -> \{([\s\S]*?)\n        \}\); ==> 
+private CommonEvents\(\) \{\} ==> public static void onConversion(LivingEntity previous, LivingEntity converted) {\n        GuardianEncounter encounter = encounterOf(previous);\n        if (encounter != null) encounter.onGuardianConverted(previous, converted);\n    }\n\n    private CommonEvents() {}

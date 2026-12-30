@@ -1,0 +1,157 @@
+- compat/**
+- mixin/**
+- *.mixins.json
+\bResourceLocation\b ==> Identifier
+import net\.minecraft\.Util; ==> import net.minecraft.util.Util;
+import net\.minecraft\.client\.gui\.GuiGraphics; ==> import com.pyding.trove.shim.GuiGraphics;
+import com\.mojang\.blaze3d\.systems\.RenderSystem; ==> import com.pyding.trove.shim.RenderSystem;
+import com\.mojang\.blaze3d\.vertex\.VertexBuffer; ==> import com.pyding.trove.shim.VertexBuffer;
+import com\.mojang\.blaze3d\.vertex\.BufferUploader; ==> import com.pyding.trove.shim.VertexBuffer;
+BufferUploader\.drawWithShader\( ==> VertexBuffer.draw(
+import com\.mojang\.blaze3d\.platform\.GlStateManager;\n ==> 
+import net\.minecraft\.client\.renderer\.GameRenderer;\n ==> 
+import net\.minecraft\.client\.renderer\.LightTexture; ==> import net.minecraft.util.LightCoordsUtil;
+\bLightTexture\.FULL_BRIGHT ==> LightCoordsUtil.FULL_BRIGHT
+RenderSystem\.blendFunc\([^;]*\); ==> RenderSystem.additive();
+RenderSystem\.setShader\([^;]*\);\n ==> \n
+RenderSystem\.clear\(256, Minecraft\.ON_OSX\) ==> RenderSystem.clearDepth()
+ *minecraft\.getTextureManager\(\)\.getTexture\(InventoryMenu\.BLOCK_ATLAS\)\.setFilter\(false, true\);\n ==> 
+import net\.minecraft\.world\.inventory\.InventoryMenu; ==> import net.minecraft.client.renderer.texture.TextureAtlas;
+InventoryMenu\.BLOCK_ATLAS ==> TextureAtlas.LOCATION_BLOCKS
+Lighting\.setupFor3DItems\(\) ==> Minecraft.getInstance().gameRenderer.getLighting().setupFor(Lighting.Entry.ITEMS_3D)
+new VertexBuffer\(VertexBuffer\.Usage\.STATIC\) ==> new VertexBuffer()
+ *scene\.bind\(\);\n ==> 
+ *VertexBuffer\.unbind\(\);\n ==> 
+scene\.drawWithShader\([^;]*\); ==> scene.draw();
+import net\.minecraft\.world\.entity\.monster\.(Evoker|Pillager|Vindicator|AbstractIllager); ==> import net.minecraft.world.entity.monster.illager.$1;
+import net\.minecraft\.world\.entity\.monster\.Zombie; ==> import net.minecraft.world.entity.monster.zombie.Zombie;
+import net\.minecraft\.world\.entity\.monster\.AbstractSkeleton; ==> import net.minecraft.world.entity.monster.skeleton.AbstractSkeleton;
+import net\.minecraft\.world\.entity\.npc\.VillagerProfession; ==> import net.minecraft.world.entity.npc.villager.VillagerProfession;
+import net\.minecraft\.world\.entity\.MobSpawnType; ==> import net.minecraft.world.entity.EntitySpawnReason;
+\bMobSpawnType\b ==> EntitySpawnReason
+import net\.minecraft\.world\.inventory\.ClickType; ==> import net.minecraft.world.inventory.ContainerInput;
+\bClickType\b ==> ContainerInput
+import net\.minecraft\.world\.item\.(Equipable|SwordItem|DiggerItem|TieredItem);\n ==> 
+import net\.minecraft\.world\.level\.block\.state\.properties\.DirectionProperty; ==> import net.minecraft.world.level.block.state.properties.EnumProperty;
+\bDirectionProperty FACING ==> EnumProperty<Direction> FACING
+import net\.minecraft\.world\.ItemInteractionResult;\n ==> 
+ItemInteractionResult\.PASS_TO_DEFAULT_BLOCK_INTERACTION ==> InteractionResult.TRY_WITH_EMPTY_HAND
+\bItemInteractionResult\b ==> InteractionResult
+isClientSide\b(?!\() ==> isClientSide()
+displayClientMessage\((.*), true\); ==> sendOverlayMessage($1);
+\.getMinBuildHeight\(\) ==> .getMinY()
+\.getMaxBuildHeight\(\) ==> .getMaxY()
+\btag\.getCompound\( ==> tag.getCompoundOrEmpty(
+\btag\.getList\(("\w+"), Tag\.\w+\) ==> tag.getListOrEmpty($1)
+\btag\.getInt\(("\w+")\) ==> tag.getIntOr($1, 0)
+\btag\.getBoolean\(("\w+")\) ==> tag.getBooleanOr($1, false)
+\btag\.getString\(("\w+")\) ==> tag.getStringOr($1, "")
+NbtUtils\.createUUID\(id\) ==> new IntArrayTag(net.minecraft.core.UUIDUtil.uuidToIntArray(id))
+NbtUtils\.loadUUID\(array\) ==> net.minecraft.core.UUIDUtil.uuidFromIntArray(array.getAsIntArray())
+Screen\.has(Shift|Alt|Control)Down\(\) ==> Minecraft.getInstance().has$1Down()
+NbtUtils\.(write|read)BlockPos\( ==> com.pyding.trove.shim.StackData.$1BlockPos(
+([\w.]+(?:\(\w*\))?)\.save\((provider|registries)\) ==> com.pyding.trove.shim.StackData.save($1, $2)
+ItemStack\.parse\( ==> com.pyding.trove.shim.StackData.parse(
+Blocks\.CHAIN\b ==> Blocks.IRON_CHAIN
+\blevel\.random\b ==> level.getRandom()
+\.location\(\) ==> .identifier()
+BuiltInRegistries\.ITEM\.getTag\( ==> BuiltInRegistries.ITEM.get(
+\bc\.getCompound\( ==> c.getCompoundOrEmpty(
+\bc\.getInt\(("\w+")\) ==> c.getIntOr($1, 0)
+\btag\.getLong\(("\w+")\) ==> tag.getLongOr($1, 0)
+\bnbt\.getList\(("\w+"), Tag\.\w+\) ==> nbt.getListOrEmpty($1)
+list\.getCompound\(i\) ==> list.getCompoundOrEmpty(i)
+import net\.minecraft\.world\.item\.Equipable;\n ==> 
+[game/BoardData.java]
+import .*\.INBTSerializable;\n ==> 
+ implements INBTSerializable<CompoundTag> \{ ==>  {\n    public static final com.mojang.serialization.Codec<BoardData> CODEC = com.mojang.serialization.codecs.RecordCodecBuilder.create(i -> i.group(\n            com.mojang.serialization.codecs.RecordCodecBuilder.<Reward>create(r -> r.group(ItemStack.CODEC.fieldOf("Item").forGetter(Reward::stack),\n                    com.mojang.serialization.Codec.INT.xmap(n -> LootRarity.values()[Math.floorMod(n, LootRarity.values().length)], LootRarity::ordinal).fieldOf("Rarity").forGetter(Reward::rarity))\n                    .apply(r, Reward::new)).listOf().fieldOf("Cells").forGetter(b -> b.cells),\n            com.mojang.serialization.Codec.INT.fieldOf("Position").forGetter(BoardData::position)).apply(i, (cells, position) -> new BoardData(new ArrayList<>(cells), position)));
+    @Override\n(    public \w+ (?:de)?serializeNBT) ==> $1
+[block/BulkItemHandler.java]
+    @Override\n(    public \w+ (?:de)?serializeNBT) ==> $1
+    @Override\n    public int getSlotLimit ==>     public net.minecraft.core.NonNullList<ItemStack> raw() {\n        return stacks;\n    }\n\n    public void changed(int slot) {\n        onContentsChanged(slot);\n    }\n\n    @Override\n    public int getSlotLimit
+int stackLimit\(ItemStack ==> int stackLimit(ItemStack
+[block/TroveChestBlock.java]
+protected BlockState updateShape\([^)]*\) \{ ==> protected BlockState updateShape(BlockState state, net.minecraft.world.level.LevelReader level, net.minecraft.world.level.ScheduledTickAccess ticks, BlockPos pos, Direction dir, BlockPos otherPos, BlockState other, RandomSource random) {
+level\.scheduleTick\(pos, Fluids\.WATER ==> ticks.scheduleTick(pos, Fluids.WATER
+super\.updateShape\([^)]*\) ==> super.updateShape(state, level, ticks, pos, dir, otherPos, other, random)
+RenderShape\.ENTITYBLOCK_ANIMATED ==> RenderShape.INVISIBLE
+(?s)protected void onRemove\(.*?super\.onRemove\([^;]*;\n ==> protected void affectNeighborsAfterRemoval(BlockState state, net.minecraft.server.level.ServerLevel level, BlockPos pos, boolean moved) {\n        net.minecraft.world.Containers.updateNeighboursAfterDestroy(state, level, pos);\n
+getAnalogOutputSignal\(BlockState state, Level level, BlockPos pos\) ==> getAnalogOutputSignal(BlockState state, Level level, BlockPos pos, Direction side)
+[block/TroveChestBlockEntity.java]
+protected void saveAdditional\(CompoundTag tag, HolderLookup\.Provider registries\) \{\n *super.*;\n ==> public void preRemoveSideEffects(BlockPos pos, BlockState state) {\n        dropEverything();\n        super.preRemoveSideEffects(pos, state);\n    }\n\n    @Override\n    protected void saveAdditional(net.minecraft.world.level.storage.ValueOutput output) {\n        super.saveAdditional(output);\n        CompoundTag tag = new CompoundTag();\n        save(tag, level == null ? net.minecraft.core.RegistryAccess.EMPTY : level.registryAccess());\n        output.store("Trove", CompoundTag.CODEC, tag);\n    }\n\n    private void save(CompoundTag tag, HolderLookup.Provider registries) {\n
+protected void loadAdditional\(CompoundTag tag, HolderLookup\.Provider registries\) \{\n *super.*;\n ==> protected void loadAdditional(net.minecraft.world.level.storage.ValueInput input) {\n        super.loadAdditional(input);\n        load(input.read("Trove", CompoundTag.CODEC).orElseGet(CompoundTag::new), input.lookup());\n    }\n\n    private void load(CompoundTag tag, HolderLookup.Provider registries) {\n
+        return tag;\n ==>         CompoundTag outer = new CompoundTag();\n        outer.put("Trove", tag);\n        return outer;\n
+[guard/GuardianEncounter.java]
+type\.create\(level\) ==> type.create(level, net.minecraft.world.entity.EntitySpawnReason.TRIGGERED)
+mob\.moveTo\( ==> mob.snapTo(
+new ServerBossEvent\( ==> new ServerBossEvent(UUID.randomUUID(), 
+[guard/GuardianList.java]
+ENTITY_TYPE\.get\(id\) ==> ENTITY_TYPE.getValue(id)
+[loot/GearEnchanting.java]
+stack(?:\.getItem\(\))?\.getEnchantmentValue\(\) > 0 ==> stack.has(net.minecraft.core.component.DataComponents.ENCHANTABLE)
+[loot/GearKind.java]
+tag\.identifier\(\) ==> tag.location()
+Equipable\.get\(stack\) != null ==> stack.has(net.minecraft.core.component.DataComponents.EQUIPPABLE)
+Equipable equipable = Equipable\.get\(stack\); ==> net.minecraft.world.item.equipment.Equippable equipable = stack.get(net.minecraft.core.component.DataComponents.EQUIPPABLE);
+getEquipmentSlot\(\) ==> slot()
+item instanceof SwordItem \|\|  ==> 
+!\(item instanceof DiggerItem\) ==> !stack.has(net.minecraft.core.component.DataComponents.TOOL)
+stack\.getTags\(\) ==> stack.tags()
+[loot/GearLoot.java]
+(?s)        if \(stack\.getItem\(\) instanceof TieredItem tiered\) \{.*?\n        \}\n ==> 
+[loot/LootManager.java]
+GsonHelper\.parse\(reader, true\) ==> com.google.gson.JsonParser.parseReader(reader).getAsJsonObject()
+ItemParser\.ItemResult ==> net.minecraft.commands.arguments.item.ItemInput
+[worldgen/TroveStructure.java]
+registryOrThrow\( ==> lookupOrThrow(
+\bchunk\.(x|z)\b(?!\() ==> chunk.$1()
+[worldgen/BarrelLoot.java]
+map\(Enum::ordinal\)\.toList\(\) ==> mapToInt(Enum::ordinal).toArray()
+getIntArray\(KEYS\) ==> getIntArray(KEYS).orElse(new int[0])
+[client/tooltip/TooltipEvents.java]
+HolderSet<Item> items ==> HolderSet.Named<Item> items
+[client/screen/ArenaScreen.java]
+renderer\.render\(gladiator, .*FULL_BRIGHT\) ==> renderer.render(gladiator, pose)
+            buffers\.endBatch\(\);\n ==>             Gladiator.flush();\n            buffers.endBatch();\n
+SoundEvents\.SHIELD_BLOCK ==> SoundEvents.SHIELD_BLOCK.value()
+[client/screen/ArenaCrowd.java]
+Raid\.getLeaderBannerInstance ==> Raid.getOminousBannerInstance
+(?s)        EntityRenderer<\? super Mob> renderer = .*?FULL_BRIGHT\);\n ==>         Gladiator.draw(mob, Mth.frac(ticks), pose);\n
+import net\.minecraft\.client\.renderer\.entity\.EntityRenderer;\n ==> 
+import net\.minecraft\.util\.LightCoordsUtil;\n ==> 
+[client/screen/MinigameScreen.java]
+    public void render\(GuiGraphics g, int mouseX, int mouseY, float partialTick\) \{ ==>     public void extractBackground(net.minecraft.client.gui.GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {}\n\n    @Override\n    public void extractRenderState(net.minecraft.client.gui.GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {\n        GuiGraphics.screen(graphics, g -> render(g, mouseX, mouseY));\n    }\n\n    private void render(GuiGraphics g, int mouseX, int mouseY) {
+getTimer\(\) ==> getDeltaTracker()
+mouseClicked\(double mouseX, double mouseY, int button\) \{ ==> mouseClicked(net.minecraft.client.input.MouseButtonEvent event, boolean twice) {\n        double mouseX = event.x(), mouseY = event.y();
+keyPressed\(int key, int scanCode, int modifiers\) \{ ==> keyPressed(net.minecraft.client.input.KeyEvent event) {\n        int key = event.key();
+[client/tooltip/*.java]
+getHeight\(\) ==> getHeight(Font font)
+public void renderImage\(Font font, int x, int y, GuiGraphics g\) \{ ==> public void extractImage(Font font, int x, int y, int width, int height, net.minecraft.client.gui.GuiGraphicsExtractor graphics) {\n        GuiGraphics g = new GuiGraphics(graphics);
+[client/render/ChestModels.java]
+getAllParts\(\)\.toList\(\) ==> getAllParts()
+import net\.minecraft\.client\.renderer\.RenderType; ==> import net.minecraft.client.renderer.rendertype.RenderType;\nimport net.minecraft.client.renderer.rendertype.RenderTypes;
+RenderType\.entityTranslucent ==> RenderTypes.entityTranslucent
+RenderType\.entityCutoutNoCull ==> RenderTypes.entityCutout
+    private ChestModels\(\) \{\} ==>     public static void submit(ChestType type, String animation, float seconds, Direction facing, PoseStack pose, net.minecraft.client.renderer.SubmitNodeCollector collector, int light, int overlay) {\n        collector.submitCustomGeometry(pose, BAKED.computeIfAbsent(type, ChestModels::bake).renderType, (at, buffer) -> {\n            PoseStack stack = new PoseStack();\n            stack.last().set(at);\n            render(type, animation, seconds, facing, stack, t -> buffer, light, overlay);\n        });\n    }\n\n    private ChestModels() {}
+[client/render/ChestAnimations.java]
+extends SimpleJsonResourceReloadListener ==> extends SimpleJsonResourceReloadListener<JsonElement>
+super\(new Gson\(\), "chest_animations"\) ==> super(net.minecraft.util.ExtraCodecs.JSON, net.minecraft.resources.FileToIdConverter.json("chest_animations"))
+import com\.google\.gson\.Gson;\n ==> 
+[client/screen/SceneMesh.java]
+Minecraft\.getInstance\(\)\.getTextureAtlas\(TextureAtlas\.LOCATION_BLOCKS\) ==> Minecraft.getInstance().getAtlasManager().getAtlasOrThrow(net.minecraft.data.AtlasIds.BLOCKS)::getSprite
+[client/screen/TycoonScreen.java]
+minecraft\.getItemRenderer\(\)\.renderStatic\(reward\.stack\(\), [^;]*\); ==> GuiGraphics.renderItem(reward.stack(), pose);
+import net\.minecraft\.world\.item\.ItemDisplayContext;\n ==> 
+[client/Draw.java]
+(?s)        g\.flush\(\);\n        RenderSystem\.enableBlend\(\);\n        if \(additive\).*?        RenderSystem\.enableCull\(\);\n        RenderSystem\.defaultBlendFunc\(\);\n ==>         g.quad(additive, ax, ay, ac, bx, by, bc, cx, cy, cc, dx, dy, dc);\n
+import com\.mojang\.blaze3d\.vertex\.(BufferBuilder|DefaultVertexFormat|Tesselator|VertexFormat);\n ==> 
+import org\.joml\.Matrix4f;\n ==> 
+[/data/trove_of_wonders/tags/item/bulk/*.json]
+"minecraft:chain" ==> "minecraft:iron_chain"
+"#minecraft:trim_templates", ==> 
+[/trove_defaults/**]
+enchantments=\{levels:(\{.*?\})\} ==> enchantments=$1
+[loot/LootManager.java]
+String id = GsonHelper\.getAsString\(json, "item"\); ==> String id = GsonHelper.getAsString(json, "item").replaceAll("enchantments=\\\\{levels:(\\\\{.*?})}", "enchantments=\$1");
+[shim/Stacks.java]
+own\.modifiers\(\)\.isEmpty\(\) \? stack\.getItem\(\)\.getDefaultAttributeModifiers\(\) : own ==> own

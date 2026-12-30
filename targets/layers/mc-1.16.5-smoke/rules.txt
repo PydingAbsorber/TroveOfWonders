@@ -1,0 +1,5 @@
+[dev/*]
+player\(\)\.getInventory\(\) ==> player().inventory
+MC\.gameMode\.useItemOn\(MC\.player, ==> MC.gameMode.useItemOn(MC.player, MC.level,
+be\.saveWithFullMetadata\(\) ==> be.save(new CompoundTag())
+BlockEntity\.loadStatic\(be\.getBlockPos\(\), be\.getBlockState\(\), tag\) ==> BlockEntity.loadStatic(be.getBlockState(), tag)

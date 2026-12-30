@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "facing=north,sealed=false": {
+      "model": "trove_of_wonders:tycoon_chest"
+    },
+    "facing=north,sealed=true": {
+      "model": "trove_of_wonders:tycoon_chest"
+    },
+    "facing=south,sealed=false": {
+      "model": "trove_of_wonders:tycoon_chest"
+    },
+    "facing=south,sealed=true": {
+      "model": "trove_of_wonders:tycoon_chest"
+    },
+    "facing=west,sealed=false": {
+      "model": "trove_of_wonders:tycoon_chest"
+    },
+    "facing=west,sealed=true": {
+      "model": "trove_of_wonders:tycoon_chest"
+    },
+    "facing=east,sealed=false": {
+      "model": "trove_of_wonders:tycoon_chest"
+    },
+    "facing=east,sealed=true": {
+      "model": "trove_of_wonders:tycoon_chest"
+    }
+  }
+}

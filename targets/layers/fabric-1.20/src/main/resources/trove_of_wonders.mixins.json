@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "package": "com.pyding.trove.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [
+    "LootTableMixin",
+    "EntityDataMixin",
+    "BlockEntityDataMixin"
+  ],
+  "client": [
+    "GuiGraphicsMixin",
+    "ContainerScreenMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

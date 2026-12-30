@@ -1,0 +1,10 @@
+[ModRegistry.java]
+\n    private static final DeferredRegister<CreativeModeTab> TABS = .*; ==> 
+, LOOT, TABS\} ==> , LOOT}
+        TABS\.register\([\s\S]*?\}\)\.build\(\)\);\n ==> 
+public final class ModRegistry \{ ==> public final class ModRegistry {\n    public static final CreativeModeTab TAB = new CreativeModeTab("trove_of_wonders") {\n        @Override\n        public ItemStack makeIcon() {\n            return new ItemStack(ModRegistry.CHEST_ITEMS.get(ChestType.WATER).get());\n        }\n\n        @Override\n        public void fillItemList(net.minecraft.core.NonNullList<ItemStack> out) {\n            CHEST_ITEMS.values().forEach(item -> out.add(new ItemStack(item.get())));\n            KEYS.values().forEach(item -> out.add(new ItemStack(item.get())));\n            CHEST_ITEMS.values().forEach(item -> {\n                ItemStack stack = new ItemStack(item.get());\n                stack.getOrCreateTag().putBoolean("Sealed", true);\n                out.add(stack);\n            });\n        }\n    };\n
+import net\.minecraft\.network\.chat\.Component;\n ==> 
+[client/render/ClientSetup.java]
+    public static void register\(IEventBus bus\) \{ ==>     public static void register(IEventBus bus) {\n        bus.addListener((net.minecraftforge.client.event.TextureStitchEvent.Pre event) -> {\n            if (event.getAtlas().location().equals(net.minecraft.world.inventory.InventoryMenu.BLOCK_ATLAS)) com.pyding.trove.shim.Sprites.collect(event::addSprite);\n        });
+[Platform.java]
+ForgeEventFactory\.onFinalizeSpawn\(mob, level, level\.getCurrentDifficultyAt\((.*?)\), MobSpawnType\.TRIGGERED, null, null\); ==> if (!ForgeEventFactory.doSpecialSpawn(mob, level, (float) mob.getX(), (float) mob.getY(), (float) mob.getZ(), null, MobSpawnType.TRIGGERED)) {\n            mob.finalizeSpawn(level, level.getCurrentDifficultyAt($1), MobSpawnType.TRIGGERED, null, null);\n        }

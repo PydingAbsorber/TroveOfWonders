@@ -4,6 +4,7 @@ import com.mojang.blaze3d.platform.Window;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.pyding.trove.ChestType;
 import com.pyding.trove.ModRegistry;
+import com.pyding.trove.Platform;
 import com.pyding.trove.client.Draw;
 import com.pyding.trove.loot.Reward;
 import com.pyding.trove.network.GameFinishedPayload;
@@ -17,7 +18,6 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
-import net.neoforged.neoforge.network.PacketDistributor;
 import org.lwjgl.glfw.GLFW;
 
 public abstract class MinigameScreen extends Screen {
@@ -100,7 +100,7 @@ public abstract class MinigameScreen extends Screen {
     private void finish(boolean again) {
         if (finished) return;
         finished = true;
-        if (minecraft.getConnection() != null) PacketDistributor.sendToServer(new GameFinishedPayload(game.pos(), again));
+        if (minecraft.getConnection() != null) Platform.sendToServer(new GameFinishedPayload(game.pos(), again));
     }
 
     protected abstract float duration();

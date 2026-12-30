@@ -2,7 +2,7 @@ package com.pyding.trove.game;
 
 import com.mojang.serialization.Codec;
 import com.pyding.trove.ChestType;
-import com.pyding.trove.ModRegistry;
+import com.pyding.trove.Platform;
 import com.pyding.trove.TroveConfig;
 import net.minecraft.server.level.ServerPlayer;
 
@@ -15,13 +15,13 @@ public record Pity(Map<ChestType, Integer> misses) {
 
     static boolean isDue(ServerPlayer player, ChestType type) {
         int limit = TroveConfig.PITY_OPENINGS.get();
-        return limit > 0 && player.getData(ModRegistry.PITY).misses.getOrDefault(type, 0) + 1 >= limit;
+        return limit > 0 && Platform.pity(player).misses.getOrDefault(type, 0) + 1 >= limit;
     }
 
     static void record(ServerPlayer player, ChestType type, boolean legendary) {
-        Map<ChestType, Integer> updated = new HashMap<>(player.getData(ModRegistry.PITY).misses);
+        Map<ChestType, Integer> updated = new HashMap<>(Platform.pity(player).misses);
         if (legendary) updated.remove(type);
         else updated.merge(type, 1, Integer::sum);
-        player.setData(ModRegistry.PITY, new Pity(updated));
+        Platform.setPity(player, new Pity(updated));
     }
 }

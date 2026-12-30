@@ -1,0 +1,308 @@
+{
+"c:dusts/coal": [],
+"c:dusts/glowstone": [
+"minecraft:glowstone_dust"
+],
+"c:dusts/gold": [],
+"c:dusts/redstone": [
+"minecraft:redstone"
+],
+"c:ender_pearls": [
+"minecraft:ender_pearl"
+],
+"c:feathers": [
+"minecraft:feather"
+],
+"c:foods/cooked_fish": [
+"minecraft:cooked_cod",
+"minecraft:cooked_salmon"
+],
+"c:foods/raw_fish": [
+"minecraft:cod",
+"minecraft:salmon",
+"minecraft:tropical_fish",
+"minecraft:pufferfish"
+],
+"c:gears": [],
+"c:gems": [
+"minecraft:amethyst_shard",
+"minecraft:diamond",
+"minecraft:emerald",
+"minecraft:lapis_lazuli",
+"minecraft:prismarine_crystals",
+"minecraft:quartz"
+],
+"c:gems/amethyst": [
+"minecraft:amethyst_shard"
+],
+"c:gems/coal_coke": [],
+"c:gems/diamond": [
+"minecraft:diamond"
+],
+"c:gems/emerald": [
+"minecraft:emerald"
+],
+"c:gems/lapis": [
+"minecraft:lapis_lazuli"
+],
+"c:gems/prismarine": [
+"minecraft:prismarine_crystals"
+],
+"c:gems/quartz": [
+"minecraft:quartz"
+],
+"c:gunpowders": [
+"minecraft:gunpowder"
+],
+"c:ingots": [
+"minecraft:copper_ingot",
+"minecraft:gold_ingot",
+"minecraft:iron_ingot",
+"minecraft:netherite_ingot"
+],
+"c:ingots/aluminum": [],
+"c:ingots/bronze": [],
+"c:ingots/gold": [
+"minecraft:gold_ingot"
+],
+"c:ingots/lead": [],
+"c:ingots/netherite": [
+"minecraft:netherite_ingot"
+],
+"c:ingots/steel": [],
+"c:ingots/tin": [],
+"c:is_desert": [],
+"c:is_magical": [],
+"c:is_ocean": [],
+"c:is_plains": [],
+"c:is_savanna": [],
+"c:leathers": [
+"minecraft:leather"
+],
+"c:nuggets": [
+"minecraft:gold_nugget",
+"minecraft:iron_nugget"
+],
+"c:nuggets/gold": [
+"minecraft:gold_nugget"
+],
+"c:ores": [
+"minecraft:coal_ore",
+"minecraft:deepslate_coal_ore",
+"minecraft:copper_ore",
+"minecraft:deepslate_copper_ore",
+"minecraft:diamond_ore",
+"minecraft:deepslate_diamond_ore",
+"minecraft:emerald_ore",
+"minecraft:deepslate_emerald_ore",
+"minecraft:gold_ore",
+"minecraft:nether_gold_ore",
+"minecraft:deepslate_gold_ore",
+"minecraft:iron_ore",
+"minecraft:deepslate_iron_ore",
+"minecraft:lapis_ore",
+"minecraft:deepslate_lapis_ore",
+"minecraft:ancient_debris",
+"minecraft:redstone_ore",
+"minecraft:deepslate_redstone_ore",
+"minecraft:nether_quartz_ore"
+],
+"c:ores/gold": [
+"minecraft:gold_ore",
+"minecraft:nether_gold_ore",
+"minecraft:deepslate_gold_ore"
+],
+"c:plates": [],
+"c:plates/gold": [],
+"c:raw_materials": [
+"minecraft:raw_copper",
+"minecraft:raw_gold",
+"minecraft:raw_iron"
+],
+"c:raw_materials/gold": [
+"minecraft:raw_gold"
+],
+"c:rods/blaze": [
+"minecraft:blaze_rod"
+],
+"c:rods/breeze": [
+"minecraft:breeze_rod"
+],
+"c:rods/iron": [],
+"c:rods/wooden": [
+"minecraft:stick"
+],
+"c:sands": [
+"minecraft:sand",
+"minecraft:red_sand"
+],
+"c:sandstone/blocks": [
+"minecraft:red_sandstone",
+"minecraft:cut_red_sandstone",
+"minecraft:chiseled_red_sandstone",
+"minecraft:smooth_red_sandstone",
+"minecraft:sandstone",
+"minecraft:cut_sandstone",
+"minecraft:chiseled_sandstone",
+"minecraft:smooth_sandstone"
+],
+"c:storage_blocks/aluminum": [],
+"c:storage_blocks/brass": [],
+"c:storage_blocks/bronze": [],
+"c:storage_blocks/coal": [
+"minecraft:coal_block"
+],
+"c:storage_blocks/copper": [
+"minecraft:copper_block"
+],
+"c:storage_blocks/diamond": [
+"minecraft:diamond_block"
+],
+"c:storage_blocks/emerald": [
+"minecraft:emerald_block"
+],
+"c:storage_blocks/gold": [
+"minecraft:gold_block"
+],
+"c:storage_blocks/iron": [
+"minecraft:iron_block"
+],
+"c:storage_blocks/lead": [],
+"c:storage_blocks/netherite": [
+"minecraft:netherite_block"
+],
+"c:storage_blocks/raw_copper": [
+"minecraft:raw_copper_block"
+],
+"c:storage_blocks/raw_gold": [
+"minecraft:raw_gold_block"
+],
+"c:storage_blocks/raw_iron": [
+"minecraft:raw_iron_block"
+],
+"c:storage_blocks/steel": [],
+"c:storage_blocks/tin": [],
+"c:storage_blocks/zinc": [],
+"c:strings": [
+"minecraft:string"
+],
+"c:wires": [],
+"minecraft:arrows": [
+"minecraft:arrow",
+"minecraft:tipped_arrow",
+"minecraft:spectral_arrow"
+],
+"minecraft:coals": [
+"minecraft:coal",
+"minecraft:charcoal"
+],
+"minecraft:coral_blocks": [],
+"minecraft:corals": [],
+"minecraft:decorated_pot_sherds": [
+"minecraft:angler_pottery_sherd",
+"minecraft:archer_pottery_sherd",
+"minecraft:arms_up_pottery_sherd",
+"minecraft:blade_pottery_sherd",
+"minecraft:brewer_pottery_sherd",
+"minecraft:burn_pottery_sherd",
+"minecraft:danger_pottery_sherd",
+"minecraft:explorer_pottery_sherd",
+"minecraft:friend_pottery_sherd",
+"minecraft:heart_pottery_sherd",
+"minecraft:heartbreak_pottery_sherd",
+"minecraft:howl_pottery_sherd",
+"minecraft:miner_pottery_sherd",
+"minecraft:mourner_pottery_sherd",
+"minecraft:plenty_pottery_sherd",
+"minecraft:prize_pottery_sherd",
+"minecraft:sheaf_pottery_sherd",
+"minecraft:shelter_pottery_sherd",
+"minecraft:skull_pottery_sherd",
+"minecraft:snort_pottery_sherd",
+"minecraft:flow_pottery_sherd",
+"minecraft:guster_pottery_sherd",
+"minecraft:scrape_pottery_sherd"
+],
+"minecraft:fishes": [
+"minecraft:cod",
+"minecraft:cooked_cod",
+"minecraft:salmon",
+"minecraft:cooked_salmon",
+"minecraft:pufferfish",
+"minecraft:tropical_fish"
+],
+"minecraft:has_structure/desert_pyramid": [],
+"minecraft:in_enchanting_table": [],
+"minecraft:is_badlands": [],
+"minecraft:is_nether": [],
+"minecraft:is_ocean": [],
+"minecraft:is_overworld": [],
+"minecraft:is_savanna": [],
+"minecraft:piglin_loved": [
+"minecraft:gold_ore",
+"minecraft:nether_gold_ore",
+"minecraft:deepslate_gold_ore",
+"minecraft:gold_block",
+"minecraft:gilded_blackstone",
+"minecraft:light_weighted_pressure_plate",
+"minecraft:gold_ingot",
+"minecraft:bell",
+"minecraft:clock",
+"minecraft:golden_carrot",
+"minecraft:glistering_melon_slice",
+"minecraft:golden_apple",
+"minecraft:enchanted_golden_apple",
+"minecraft:golden_helmet",
+"minecraft:golden_chestplate",
+"minecraft:golden_leggings",
+"minecraft:golden_boots",
+"minecraft:golden_horse_armor",
+"minecraft:golden_sword",
+"minecraft:golden_pickaxe",
+"minecraft:golden_shovel",
+"minecraft:golden_axe",
+"minecraft:golden_hoe",
+"minecraft:raw_gold",
+"minecraft:raw_gold_block"
+],
+"minecraft:terracotta": [
+"minecraft:terracotta",
+"minecraft:white_terracotta",
+"minecraft:orange_terracotta",
+"minecraft:magenta_terracotta",
+"minecraft:light_blue_terracotta",
+"minecraft:yellow_terracotta",
+"minecraft:lime_terracotta",
+"minecraft:pink_terracotta",
+"minecraft:gray_terracotta",
+"minecraft:light_gray_terracotta",
+"minecraft:cyan_terracotta",
+"minecraft:purple_terracotta",
+"minecraft:blue_terracotta",
+"minecraft:brown_terracotta",
+"minecraft:green_terracotta",
+"minecraft:red_terracotta",
+"minecraft:black_terracotta"
+],
+"minecraft:trim_templates": [
+"minecraft:ward_armor_trim_smithing_template",
+"minecraft:spire_armor_trim_smithing_template",
+"minecraft:coast_armor_trim_smithing_template",
+"minecraft:eye_armor_trim_smithing_template",
+"minecraft:dune_armor_trim_smithing_template",
+"minecraft:wild_armor_trim_smithing_template",
+"minecraft:rib_armor_trim_smithing_template",
+"minecraft:tide_armor_trim_smithing_template",
+"minecraft:sentry_armor_trim_smithing_template",
+"minecraft:vex_armor_trim_smithing_template",
+"minecraft:snout_armor_trim_smithing_template",
+"minecraft:wayfinder_armor_trim_smithing_template",
+"minecraft:shaper_armor_trim_smithing_template",
+"minecraft:silence_armor_trim_smithing_template",
+"minecraft:raiser_armor_trim_smithing_template",
+"minecraft:host_armor_trim_smithing_template",
+"minecraft:flow_armor_trim_smithing_template",
+"minecraft:bolt_armor_trim_smithing_template"
+],
+"minecraft:wall_corals": []
+}

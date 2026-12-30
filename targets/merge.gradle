@@ -1,0 +1,190 @@
+import java.nio.file.FileSystems
+
+def base = file('../..')
+def props = new Properties()
+new File(base, 'gradle.properties').withInputStream { props.load(it) }
+version = props.mod_version
+group = props.mod_group_id
+ext.modProps = props
+
+def smoke = project.hasProperty('smoke')
+if (smoke) buildDir = 'build-smoke'
+def layerDirs = []
+(project.findProperty('layers') ?: []).eachWithIndex { name, i ->
+    layerDirs << file("../layers/$name")
+    if (smoke && i == (project.layers[0] == 'shim' ? 1 : 0)) layerDirs << file('../layers/smoke')
+    if (smoke && file("../layers/$name-smoke").exists()) layerDirs << file("../layers/$name-smoke")
+}
+layerDirs << projectDir
+def mergedJava = new File(buildDir, 'merged/java')
+def mergedResources = new File(buildDir, 'merged/resources')
+
+def readRules = { File file ->
+    def rules = [], skips = [], scope = '**'
+    if (file.exists()) file.getText('UTF-8').readLines().each { line ->
+        if (line.trim().isEmpty()) return
+        if (line.startsWith('[') && line.endsWith(']') && !line.contains('==>')) scope = line[1..-2]
+        else if (line.startsWith('- ')) skips << line.substring(2).trim()
+        else {
+            int at = line.indexOf('==>')
+            if (at < 0) throw new GradleException("Bad rule in $file: $line")
+            def to = line.substring(at + 3)
+            rules << [scope, ~('(?m)' + line.substring(0, at).replaceAll(' $', '')), (to.startsWith(' ') ? to.substring(1) : to).replace('\\n', '\n')]
+        }
+    }
+    [rules: rules, skips: skips]
+}
+def matcher = { String glob -> FileSystems.default.getPathMatcher("glob:$glob") }
+def matches = { String glob, String path -> matcher(glob).matches(new File(path).toPath()) }
+def listFiles = { File dir ->
+    def found = [:]
+    if (dir.exists()) dir.eachFileRecurse(groovy.io.FileType.FILES) { found[dir.toPath().relativize(it.toPath()).toString().replace('\\', '/')] = it }
+    found
+}
+def writeChanged = { Map<String, byte[]> files, File target ->
+    listFiles(target).each { path, file -> if (!files.containsKey(path)) file.delete() }
+    files.each { path, bytes ->
+        def out = new File(target, path)
+        if (out.exists() && Arrays.equals(out.bytes, bytes)) return
+        out.parentFile.mkdirs()
+        out.bytes = bytes
+    }
+}
+
+def oldData = { Map<String, byte[]> resources, int minor ->
+    def known = new groovy.json.JsonSlurper().parse(file('../tags.json'), 'UTF-8')
+    def renamedTags = [sands: 'sand', 'sandstone/blocks': 'sandstone', strings: 'string', feathers: 'feathers', gunpowders: 'gunpowder', leathers: 'leather', dusts: 'dusts']
+    def biomes = [is_desert: ['desert'], is_plains: ['plains', 'sunflower_plains'], is_savanna: ['savanna', 'savanna_plateau', 'windswept_savanna'],
+                  is_ocean: ['ocean', 'deep_ocean', 'cold_ocean', 'deep_cold_ocean', 'frozen_ocean', 'deep_frozen_ocean', 'lukewarm_ocean', 'deep_lukewarm_ocean', 'warm_ocean'], is_magical: []]
+    def result = [:]
+    resources.each { path, bytes ->
+        def tag = path =~ '^data/(\\w+)/tags/(.*)$'
+        if (tag.matches() && path.endsWith('.json')) {
+            def json = new groovy.json.JsonSlurper().parseText(new String(bytes, 'UTF-8'))
+            boolean biome = tag.group(2).startsWith('worldgen')
+            def values = new LinkedHashSet()
+            json.values.each { value ->
+                String id = value instanceof String ? value : value.id
+                if (id.startsWith('#c:')) {
+                    String name = id.substring(3)
+                    values << '#forge:' + renamedTags.getOrDefault(name, name)
+                    if (biome) values.addAll((biomes[name] ?: []).collect { 'minecraft:' + it })
+                } else values << id
+                if (id.startsWith('#') && known[id.substring(1)] != null) values.addAll(known[id.substring(1)])
+            }
+            json.values = values.collect { it.startsWith('trove_of_wonders:') || it.startsWith('#trove_of_wonders:') ? it : [id: it, required: false] }
+            result["data/${tag.group(1)}/tags/${tag.group(2).replaceFirst('^item/', 'items/').replaceFirst('^block/', 'blocks/')}".toString()] = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(json)).getBytes('UTF-8')
+        } else result[path.replaceFirst('^(data/\\w+)/loot_table/', '$1/loot_tables/')] = bytes
+    }
+    result
+}
+
+def plainLang = { Map<String, byte[]> resources ->
+    def result = [:], folder = 'assets/trove_of_wonders/lang/'
+    def read = { byte[] bytes -> new groovy.json.JsonSlurper().parseText(new String(bytes, 'UTF-8')) }
+    resources.each { path, bytes ->
+        if (path.startsWith('lang_old/')) return
+        if (!path.startsWith(folder)) {
+            result[path] = bytes
+            return
+        }
+        String name = path.substring(folder.length()).replace('.json', '')
+        def texts = read(bytes)
+        resources.findAll { it.key ==~ "lang_old/[^/]+/${name}\\.json" }.each { texts.putAll(read(it.value)) }
+        def lines = new TreeMap()
+        texts.each { key, text ->
+            if (!key.endsWith('_key')) lines[key] = text
+            if (key.startsWith('block.')) lines[key.replaceFirst('^block', 'tile') + '.name'] = text
+            if (key.startsWith('item.')) lines[key + '.name'] = text
+        }
+        if (project.oldLang == 'upper') name = name.substring(0, 3) + name.substring(3).toUpperCase()
+        result[folder + name + '.lang'] = lines.collect { key, text -> "$key=$text" }.join('\n').getBytes('UTF-8')
+    }
+    result
+}
+
+def merge = tasks.register('mergeSources') {
+    inputs.files(fileTree(new File(base, 'src/main')))
+    inputs.files(layerDirs.collect { fileTree(new File(it, 'src/main')) })
+    inputs.files(layerDirs.collect { new File(it, 'rules.txt') }.findAll { it.exists() })
+    inputs.file(file('../merge.gradle'))
+    outputs.dir(new File(buildDir, 'merged'))
+    doLast {
+        Map<String, String> java = [:]
+        Map<String, byte[]> resources = [:]
+        listFiles(new File(base, 'src/main/java')).each { path, file -> java[path] = file.getText('UTF-8').replace('\r\n', '\n') }
+        listFiles(new File(base, 'src/main/resources')).each { path, file -> resources[path] = file.bytes }
+        layerDirs.each { layer ->
+            def rules = readRules(new File(layer, 'rules.txt'))
+            def pkg = 'com/pyding/trove/'
+            rules.skips.each { glob ->
+                java.keySet().removeAll { matches(pkg + glob, it) }
+                resources.keySet().removeAll { matches(glob, it) }
+            }
+            def own = listFiles(new File(layer, 'src/main/java'))
+            java.keySet().removeAll(own.keySet())
+            rules.rules.each { rule ->
+                java.keySet().toList().each { path ->
+                    if (rule[0] == '**' || matches(pkg + rule[0], path)) java[path] = rule[1].matcher(java[path]).replaceAll(rule[2])
+                }
+            }
+            rules.rules.findAll { it[0].startsWith('/') }.each { rule ->
+                resources.keySet().toList().each { path ->
+                    if (matches(rule[0].substring(1), path)) resources[path] = rule[1].matcher(new String(resources[path], 'UTF-8')).replaceAll(rule[2]).getBytes('UTF-8')
+                }
+            }
+            own.each { path, file -> java[path] = file.getText('UTF-8').replace('\r\n', '\n') }
+            listFiles(new File(layer, 'src/main/resources')).each { path, file -> resources[path] = file.bytes }
+        }
+        if (project.hasProperty('dataFormat')) resources = oldData(resources, project.dataFormat as int)
+        if (project.hasProperty('modelLoader')) resources.each { path, bytes ->
+            if (path.startsWith('assets/trove_of_wonders/models/item/')) resources[path] = new String(bytes, 'UTF-8').replace('neoforge:separate_transforms', project.modelLoader).getBytes('UTF-8')
+        }
+        if (project.hasProperty('oldLang')) resources = plainLang(resources)
+        writeChanged(java.collectEntries { path, text -> [(path): text.getBytes('UTF-8')] }, mergedJava)
+        writeChanged(resources, mergedResources)
+    }
+}
+sourceSets.main.java.srcDirs = [mergedJava]
+sourceSets.main.resources.srcDirs = [mergedResources]
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.compilerArgs.addAll(['-Xmaxerrs', '2000'])
+    dependsOn merge
+}
+tasks.matching { it.name == 'sourcesJar' }.configureEach { dependsOn merge }
+processResources {
+    dependsOn merge
+    def values = props.collectEntries { k, v -> [(k.toString()): v.toString()] } + (project.findProperty('placeholders') ?: [:])
+    inputs.properties values
+    filesMatching(['fabric.mod.json', 'META-INF/*mods.toml', 'mcmod.info']) { expand values }
+}
+if (smoke) tasks.matching { it.name == 'runClient' }.configureEach {
+    systemProperty 'trove.smoke', project.property('smoke')
+}
+tasks.register('writeLaunch') {
+    dependsOn 'classes'
+    doLast {
+        def run = tasks.getByName('runClient')
+        def jvm = run.allJvmArgs.containsAll(run.jvmArgs) ? run.allJvmArgs : run.allJvmArgs + run.jvmArgs
+        def extra = jvm.findAll { it.toString().startsWith('@') }.collect { new File(it.toString().substring(1)).getText('UTF-8') }
+        def lines = jvm.findAll { !it.toString().startsWith('-Dtrove.smoke') && !it.toString().startsWith('@') } + (extra && extra.join('').contains('-classpath') || extra && extra.join('').contains('-cp') ? [] : ['-cp', (run.classpath.files ?: run.classpathProvider.files).join(File.pathSeparator)]) + [run.mainClass.getOrElse('')] + run.args
+        def env = run.environment.findAll { k, v -> System.getenv(k.toString()) != v.toString() }
+        new File(buildDir, 'launch.args').setText(lines.collect { '"' + it.toString().replaceAll('^"(.*)"$', '$1').replace('\\', '\\\\').replace('"', '\\"') + '"' }.with { extra ? extra + it : it }.join('\n'), 'UTF-8')
+        def java8 = project.hasProperty('oldJava')
+        if (run.hasProperty('internalEnvironmentVars')) env = env + run.internalEnvironmentVars.get()
+        if (java8) {
+            def shared = extra.join('\n').readLines()
+            def flag = shared.findIndexOf { it == '-classpath' || it == '-cp' }
+            def path = flag < 0 ? lines[lines.indexOf('-cp') + 1] : shared[flag + 1]
+            if (flag < 0) lines = lines.take(lines.indexOf('-cp')) + lines.drop(lines.indexOf('-cp') + 2)
+            env = env + [CLASSPATH: path]
+            new File(buildDir, 'launch.list').setText(lines.join('\n') + '\n', 'UTF-8')
+        }
+        new File(buildDir, 'launch.env').setText(env.collect { k, v -> "export $k='$v'" }.join('\n') + '\n', 'UTF-8')
+        new File(buildDir, 'launch.java').setText((run.javaLauncher.present ? run.javaLauncher.get().executablePath.asFile.path : run.executable).with { java8 ? oldJava : it }.replace('\\', '/'), 'UTF-8')
+    }
+}
+if (smoke) afterEvaluate {
+    tasks.named('writeLaunch') { dependsOn { def run = tasks.getByName('runClient'); run.taskDependencies.getDependencies(run) } }
+}

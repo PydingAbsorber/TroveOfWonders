@@ -1,0 +1,21 @@
+plugins { id 'fabric-loom' version '1.10.5' }
+
+repositories { mavenCentral() }
+dependencies {
+    minecraft 'com.mojang:minecraft:1.16.5'
+    mappings loom.officialMojangMappings()
+    modImplementation 'net.fabricmc:fabric-loader:0.16.10'
+    modImplementation 'net.fabricmc.fabric-api:fabric-api:0.42.0+1.16'
+}
+loom.accessWidenerPath = file('../layers/mc-1.16.5/src/main/resources/trove_of_wonders.accesswidener')
+loom.mixin.defaultRefmapName = 'trove_of_wonders.refmap.json'
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+base.archivesName = 'TroveOfWonders-fabric-1.16.5'
+
+ext.oldJava = System.getenv('JAVA8_HOME') ? System.getenv('JAVA8_HOME') + '/bin/java' : 'C:/Program Files/Java/jdk1.8.0_231/bin/java.exe'
+ext.layers = ['shim', 'fabric', 'mc-1.20.1', 'fabric-1.20', 'mc-1.19.2', 'fabric-1.19', 'mc-1.16.5', 'fabric-1.16']
+ext.dataFormat = 20
+ext.placeholders = [minecraft: '1.16.5']
+apply from: '../merge.gradle'
+loom.runs.client { programArgs '--width', '1280', '--height', '720' }
+apply from: '../java8.gradle'

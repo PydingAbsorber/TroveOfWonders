@@ -1,0 +1,50 @@
+repositories { mavenCentral() }
+configurations {
+    downgrader { transitive = false }
+    downgradedApi { transitive = false }
+}
+dependencies {
+    downgrader 'xyz.wagyourtail.jvmdowngrader:jvmdowngrader:1.3.6:all'
+    downgradedApi 'xyz.wagyourtail.jvmdowngrader:jvmdowngrader-java-api:1.3.6:downgraded-8'
+}
+def modern = ["${System.getProperty('user.home')}/.jdks/temurin-21.0.13", System.getenv('JAVA21_HOME')].findAll { it }.collect { new File(it) }.find { new File(it, 'bin').exists() }
+if (modern == null) throw new GradleException('A JDK 21 is needed: set JAVA21_HOME')
+def exe = System.getProperty('os.name').startsWith('Windows') ? '.exe' : ''
+tasks.named('compileJava') { task ->
+    task.options.fork = true
+    task.options.forkOptions.executable = new File(modern, "bin/javac$exe").path
+    task.sourceCompatibility = '21'
+    task.targetCompatibility = '21'
+    task.options.incremental = false
+    task.doLast {
+        def out = task.destinationDir
+        def raw = new File(task.temporaryDir, 'modern'), lower = new File(task.temporaryDir, 'lower')
+        [raw, lower].each { it.deleteDir() }
+        if (!out.renameTo(raw)) throw new GradleException("Cannot move $out")
+        def classpath = task.classpath.files.findAll { it.exists() }.join(File.pathSeparator)
+        def java = new File(modern, "bin/java$exe").path
+        def cli = [java, '-jar', configurations.downgrader.singleFile.path, '-c', '52']
+        def list = new File(task.temporaryDir, 'classpath.txt')
+        def call = { List args ->
+            def process = new ProcessBuilder((cli + args)*.toString()).redirectErrorStream(true).start()
+            def text = process.inputStream.text
+            new File(task.temporaryDir, 'downgrade.log') << text
+            if (process.waitFor() != 0) throw new GradleException('JvmDowngrader failed:\n' + text)
+        }
+        new File(task.temporaryDir, 'downgrade.log').text = ''
+        call(['downgrade', '-t', raw.path, lower.path, '-cp', classpath])
+        def packed = new File(task.temporaryDir, 'lower.jar'), shaded = new File(task.temporaryDir, 'shaded.jar')
+        [packed, shaded].each { it.delete() }
+        ant.zip(destfile: packed, basedir: lower)
+        call(['shade', '-p', 'com/pyding/trove/java', '-d', configurations.downgradedApi.singleFile.path, '-t', packed.path, shaded.path])
+        ant.unzip(src: shaded, dest: out)
+        raw.deleteDir()
+        lower.deleteDir()
+    }
+}
+
+if (!project.hasProperty('smoke')) afterEvaluate {
+    tasks.withType(JavaExec).matching { it.name in ['runClient', 'runServer'] }.configureEach {
+        javaLauncher.set(javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(8) })
+    }
+}

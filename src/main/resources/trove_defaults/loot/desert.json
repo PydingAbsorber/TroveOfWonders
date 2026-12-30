@@ -1,5 +1,5 @@
 {
-  "_comment": "A prize is chosen in two steps: first the category, then an item inside it. rarity_chances are percents of the rare, epic and legendary categories, common takes everything that is left. Entry: item id (components allowed) or #tag (first item of it), min/max count, weight among the items of the same category. Entries of missing mods are skipped. Apply with /trove reload.",
+  "_comment": "A prize is chosen in two steps: first the category, then an item inside it. rarity_chances are percents of the rare, epic and legendary categories, common takes everything that is left. Entry: item id (components allowed) or #tag (first item of it), min/max count, weight among the items of the same category. The list is the same for every version of the game: items that do not exist in this version or belong to missing mods are skipped. Old versions take id:metadata. Apply with /trove reload.",
   "rarity_chances": {
     "rare": 38,
     "epic": 14,
@@ -103,6 +103,42 @@
       "min": 3,
       "max": 5,
       "weight": 4
+    },
+    {
+      "item": "thermalfoundation:material:162",
+      "min": 12,
+      "max": 24,
+      "weight": 4
+    },
+    {
+      "item": "tconstruct:cobalt_ingot",
+      "min": 6,
+      "max": 12,
+      "weight": 4
+    },
+    {
+      "item": "tconstruct:ingots:0",
+      "min": 6,
+      "max": 12,
+      "weight": 4
+    },
+    {
+      "item": "mythicmetals:adamantite_ingot",
+      "min": 4,
+      "max": 8,
+      "weight": 4
+    },
+    {
+      "item": "Thaumcraft:ItemResource:2",
+      "min": 8,
+      "max": 16,
+      "weight": 4
+    },
+    {
+      "item": "thaumcraft:ingot:0",
+      "min": 8,
+      "max": 16,
+      "weight": 4
     }
   ],
   "rare": [
@@ -181,6 +217,42 @@
       "min": 4,
       "max": 6,
       "weight": 4
+    },
+    {
+      "item": "thermalfoundation:material:135",
+      "min": 3,
+      "max": 6,
+      "weight": 4
+    },
+    {
+      "item": "tconstruct:ingots:2",
+      "min": 4,
+      "max": 8,
+      "weight": 4
+    },
+    {
+      "item": "tconstruct:manyullyn_ingot",
+      "min": 4,
+      "max": 8,
+      "weight": 4
+    },
+    {
+      "item": "betterend:aeternium_ingot",
+      "min": 2,
+      "max": 4,
+      "weight": 4
+    },
+    {
+      "item": "astralsorcery:itemcraftingcomponent:4",
+      "min": 2,
+      "max": 4,
+      "weight": 4
+    },
+    {
+      "item": "techreborn:iridium_ingot",
+      "min": 2,
+      "max": 4,
+      "weight": 4
     }
   ],
   "epic": [
@@ -251,6 +323,36 @@
       "min": 4,
       "max": 6,
       "weight": 4
+    },
+    {
+      "item": "astralsorcery:itemcelestialcrystal",
+      "min": 1,
+      "max": 2,
+      "weight": 4
+    },
+    {
+      "item": "thermalfoundation:material:167",
+      "min": 4,
+      "max": 8,
+      "weight": 5
+    },
+    {
+      "item": "ThermalFoundation:material:76",
+      "min": 4,
+      "max": 8,
+      "weight": 5
+    },
+    {
+      "item": "thermal:enderium_ingot",
+      "min": 4,
+      "max": 8,
+      "weight": 5
+    },
+    {
+      "item": "tconstruct:hepatizon_ingot",
+      "min": 4,
+      "max": 8,
+      "weight": 4
     }
   ],
   "legendary": [
@@ -315,6 +417,24 @@
     {
       "item": "magicdelirium:belt[container=[{slot:0,item:{id:\"magicdelirium:brew_fuse\",count:4,components:{\"magicdelirium:stats\":{power:60,radius:15,duration:50}}}},{slot:1,item:{id:\"magicdelirium:brew_wick\",count:4,components:{\"magicdelirium:stats\":{power:60,radius:15,duration:50}}}},{slot:2,item:{id:\"magicdelirium:brew_hiccup\",count:4,components:{\"magicdelirium:stats\":{power:60,radius:15,duration:50}}}},{slot:3,item:{id:\"magicdelirium:brew_zombium\",count:4,components:{\"magicdelirium:stats\":{power:60,radius:15,duration:50}}}},{slot:4,item:{id:\"magicdelirium:brew_prickle\",count:4,components:{\"magicdelirium:stats\":{power:60,radius:15,duration:50}}}},{slot:5,item:{id:\"magicdelirium:brew_doze\",count:4,components:{\"magicdelirium:stats\":{power:60,radius:15,duration:50}}}},{slot:6,item:{id:\"magicdelirium:brew_puff\",count:4,components:{\"magicdelirium:stats\":{power:60,radius:15,duration:50}}}},{slot:7,item:{id:\"magicdelirium:brew_chill\",count:4,components:{\"magicdelirium:stats\":{power:60,radius:15,duration:50}}}}]]",
       "weight": 4
+    },
+    {
+      "item": "draconicevolution:draconic_ingot",
+      "min": 2,
+      "max": 4,
+      "weight": 4
+    },
+    {
+      "item": "avaritia:resource:1",
+      "min": 1,
+      "max": 2,
+      "weight": 3
+    },
+    {
+      "item": "Avaritia:Resource:1",
+      "min": 1,
+      "max": 2,
+      "weight": 3
     }
   ]
 }

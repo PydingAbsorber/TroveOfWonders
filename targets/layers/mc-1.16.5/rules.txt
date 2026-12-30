@@ -1,0 +1,185 @@
+- shim/Equipable.java
+import net\.minecraft\.util\.RandomSource; ==> import java.util.Random;
+\bRandomSource\.create\( ==> new Random(
+\bRandomSource\b ==> Random
+import net\.minecraft\.client\.model\.geom\.(?:builders\.)?(LayerDefinition|PartPose|CubeDeformation|CubeListBuilder|MeshDefinition|PartDefinition); ==> import com.pyding.trove.shim.model.$1;
+import net\.minecraft\.world\.inventory\.tooltip\.TooltipComponent; ==> import com.pyding.trove.shim.TooltipComponent;
+import net\.minecraft\.client\.gui\.screens\.inventory\.tooltip\.ClientTooltipComponent; ==> import com.pyding.trove.shim.ClientTooltipComponent;
+import net\.minecraft\.tags\.TagKey; ==> import com.pyding.trove.shim.TagKey;
+import com\.mojang\.blaze3d\.systems\.RenderSystem; ==> import com.pyding.trove.shim.RenderSystem;
+import com\.mojang\.blaze3d\.vertex\.VertexBuffer; ==> import com.pyding.trove.shim.VertexBuffer;
+import com\.mojang\.blaze3d\.vertex\.BufferUploader;\n ==> 
+import net\.minecraft\.client\.renderer\.GameRenderer;\n ==> 
+import net\.minecraft\.client\.renderer\.LightTexture;\n ==> 
+        RenderSystem\.setShader\(GameRenderer::\w+\);\n ==> 
+    RenderSystem\.setShader\(GameRenderer::\w+\);\n ==> 
+, GameRenderer\.getPositionTexColorShader\(\)\); ==> );
+com\.mojang\.blaze3d\.vertex\.BufferBuilder\.RenderedBuffer ==> BufferBuilder
+buffer\.endOrDiscardIfEmpty\(\) ==> com.pyding.trove.shim.Buffers.end(buffer)
+BufferUploader\.drawWithShader\(buffer\.end\(\)\); ==> com.pyding.trove.shim.Buffers.draw(com.pyding.trove.shim.Buffers.end(buffer));
+BufferUploader\.drawWithShader\( ==> com.pyding.trove.shim.Buffers.draw(
+Buffers\.begin\(VertexFormat\.Mode\.QUADS, ==> Buffers.begin(
+\.color\((\w+)\)\.endVertex\(\) ==> .color($1 >> 16 & 255, $1 >> 8 & 255, $1 & 255, $1 >>> 24).endVertex()
+\.color\(0xFF000000 \| r << 16 \| g << 8 \| b\) ==> .color(r, g, b, 255)
+LightTexture\.FULL_BRIGHT ==> com.pyding.trove.shim.GuiGraphics.FULL_BRIGHT
+\bMth\.(PI|TWO_PI|HALF_PI|DEG_TO_RAD|RAD_TO_DEG|catmullrom|positiveCeilDiv)\b ==> com.pyding.trove.shim.Maths.$1
+Component\.translatable\( ==> new net.minecraft.network.chat.TranslatableComponent(
+Component\.literal\( ==> new net.minecraft.network.chat.TextComponent(
+Component\.empty\(\) ==> new net.minecraft.network.chat.TextComponent("")
+StringRepresentable\.fromEnum\( ==> com.pyding.trove.shim.Maths.codec(
+\bTag\.TAG_COMPOUND\b ==> 10
+\bTag\.TAG_INT_ARRAY\b ==> 11
+\b(\w+)\.getInventory\(\) ==> $1.inventory
+\.getAbilities\(\) ==> .abilities
+\.setXRot\((.*)\);$ ==> .xRot = $1;
+\.getXRot\(\) ==> .xRot
+\.hasLineOfSight\( ==> .canSee(
+\.setGlowingTag\( ==> .setGlowing(
+\.hasGlowingTag\(\) ==> .isGlowing()
+\.resetFallDistance\(\) ==> .fallDistance = 0
+(\w+)\.horizontalDistanceSqr\(\) ==> com.pyding.trove.shim.Maths.horizontal($1)
+(\w+)\.setUnlimitedLifetime\(\) ==> com.pyding.trove.shim.Maths.unlimited($1)
+(\w+)\.getEyePosition\(\) ==> $1.getEyePosition(1)
+\.setProgress\( ==> .setPercent(
+ItemStack\.isSameItemSameTags\( ==> com.pyding.trove.shim.Tagged.same(
+\b(\w+)\.deepCopy\(\) ==> com.pyding.trove.shim.Maths.copy($1)
+Block\.UPDATE_CLIENTS ==> 2
+\bstack\.is\( ==> com.pyding.trove.shim.Tagged.is(stack, 
+SoundEvents\.AMETHYST_BLOCK_CHIME ==> SoundEvents.NOTE_BLOCK_CHIME
+SoundEvents\.AMETHYST_CLUSTER_BREAK ==> SoundEvents.GLASS_BREAK
+SoundEvents\.WARDEN_HEARTBEAT ==> SoundEvents.NOTE_BLOCK_BASEDRUM
+ParticleTypes\.WAX_ON ==> ParticleTypes.CRIT
+ParticleTypes\.SMALL_FLAME ==> ParticleTypes.FLAME
+import net\.minecraft\.world\.level\.block\.CandleBlock;\n ==> 
+net\.minecraft\.world\.level\.block\.LanternBlock\b ==> net.minecraft.world.level.block.Lantern
+\.setValue\(CandleBlock\.CANDLES, [^)]*\)\)\.setValue\(CandleBlock\.LIT, true\) ==> 
+\.setValue\(BlockStateProperties\.BERRIES, random\.nextInt\(3\) > 0\) ==> 
+(?<!\.)\bLanternBlock\.HANGING ==> Lantern.HANGING
+Blocks\.\w*CANDLE ==> Blocks.LANTERN
+Blocks\.FLOWERING_AZALEA_LEAVES, Blocks\.FLOWERING_AZALEA_LEAVES, Blocks\.FLOWERING_AZALEA_LEAVES ==> Blocks.PINK_WOOL, Blocks.PINK_WOOL, Blocks.PINK_WOOL
+Blocks\.FLOWERING_AZALEA_LEAVES ==> Blocks.BIRCH_LEAVES
+Blocks\.AZALEA_LEAVES ==> Blocks.OAK_LEAVES
+Blocks\.AZALEA\b ==> Blocks.LILY_OF_THE_VALLEY
+Blocks\.FLOWERING_AZALEA\b ==> Blocks.ORANGE_TULIP
+Blocks\.AMETHYST_BLOCK ==> Blocks.PURPLE_CONCRETE
+Blocks\.AMETHYST_CLUSTER ==> Blocks.PURPLE_STAINED_GLASS_PANE
+Blocks\.CAVE_VINES_PLANT ==> Blocks.WEEPING_VINES_PLANT
+Blocks\.CAVE_VINES\b ==> Blocks.WEEPING_VINES
+Blocks\.MOSS_BLOCK ==> Blocks.GRASS_BLOCK
+Blocks\.LIGHTNING_ROD ==> Blocks.CHAIN
+Blocks\.DEEPSLATE_TILES ==> Blocks.POLISHED_BLACKSTONE_BRICKS
+Blocks\.POLISHED_DEEPSLATE ==> Blocks.POLISHED_BLACKSTONE
+Blocks\.TUFF\b ==> Blocks.ANDESITE
+Blocks\.CALCITE ==> Blocks.SMOOTH_QUARTZ
+Blocks\.OCHRE_FROGLIGHT ==> Blocks.SHROOMLIGHT
+Blocks\.MUD_BRICKS ==> Blocks.POLISHED_GRANITE
+Blocks\.PACKED_MUD ==> Blocks.GRANITE
+\bUtil\.shuffle\( ==> com.pyding.trove.shim.Maths.shuffle(
+style\.withColor\((color|reward\.rarity\(\)\.color)\) ==> style.withColor(net.minecraft.network.chat.TextColor.fromRgb($1))
+BufferBuilder data = mesh\.build\(\); ==> com.mojang.blaze3d.vertex.BufferBuilder data = mesh.build();
+\.setYRot\((.*)\);$ ==> .yRot = $1;
+font\.drawInBatch8xOutline\( ==> com.pyding.trove.shim.GuiGraphics.outlined(font, 
+[client/screen/TycoonScreen.java]
+(renderStatic\(reward\.stack\(\), [\s\S]*?), 0\); ==> $1);
+[TroveOfWonders.java]
+import com\.mojang\.logging\.LogUtils; ==> import org.apache.logging.log4j.LogManager;
+import org\.slf4j\.Logger; ==> import org.apache.logging.log4j.Logger;
+LogUtils\.getLogger\(\) ==> LogManager.getLogger("Trove of Wonders")
+[shim/LayerSink.java]
+import net\.minecraft\.client\.model\.geom\.ModelLayerLocation; ==> import com.pyding.trove.ChestType;
+ModelLayerLocation layer ==> ChestType layer
+[shim/Tags.java]
+"glass_blocks" ==> "glass"
+new ResourceLocation\("c", "glass"\) ==> new ResourceLocation("minecraft", "impermeable")
+[block/TroveChestBlock.java]
+import net\.minecraft\.world\.level\.block\.entity\.BlockEntityTicker;\n ==> 
+\.is\(Fluids\.WATER\)\) ==> .getType() == Fluids.WATER)
+level\.scheduleTick\(pos, Fluids\.WATER, Fluids\.WATER\.getTickDelay\(level\)\) ==> level.getLiquidTicks().scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level))
+newBlockEntity\(BlockPos pos, BlockState state\) \{\n        return new TroveChestBlockEntity\(pos, state\); ==> newBlockEntity(BlockGetter level) {\n        return new TroveChestBlockEntity(type);
+    @Nullable\n    @Override\n    public <T extends BlockEntity> [\s\S]*?\n    \}\n\n ==> 
+[block/TroveChestBlockEntity.java]
+extends BlockEntity \{ ==> extends BlockEntity implements net.minecraft.world.level.block.entity.TickableBlockEntity {
+private final BulkItemHandler inventory; ==> private ChestType type;\n    private BulkItemHandler inventory;
+    public TroveChestBlockEntity\(BlockPos pos, BlockState state\) \{\n        super\(ModRegistry\.CHEST_BE\.get\(\), pos, state\);\n        this\.inventory = new BulkItemHandler\(chestType\(\), false\) \{([\s\S]*?)\n        \};\n    \} ==>     public TroveChestBlockEntity() {\n        super(ModRegistry.CHEST_BE.get());\n    }\n\n    public TroveChestBlockEntity(ChestType type) {\n        this();\n        this.type = type;\n    }\n\n    @Override\n    public void tick() {\n        if (!level.isClientSide) serverTick();\n    }
+return \(\(TroveChestBlock\) getBlockState\(\)\.getBlock\(\)\)\.type; ==> if (type == null) type = ((TroveChestBlock) getBlockState().getBlock()).type;\n        return type;
+    public BulkItemHandler inventory\(\) \{ ==>     public BulkItemHandler inventory() {\n        if (inventory == null) inventory = new BulkItemHandler(chestType(), false) {\n            @Override\n            protected void onContentsChanged(int slot) {\n                setChanged();\n            }\n        };
+(?<![.\w])inventory\.(getSlots|getStackInSlot|setStackInSlot|serializeNBT|deserializeNBT)\( ==> inventory().$1(
+protected void saveAdditional\(CompoundTag tag\) \{\n        super\.saveAdditional\(tag\); ==> public CompoundTag save(CompoundTag tag) {\n        super.save(tag);
+            tag\.put\("Pending", list\);\n        \} ==>             tag.put("Pending", list);\n        }\n        return tag;
+public void load\(CompoundTag tag\) \{\n        super\.load\(tag\); ==> public void load(BlockState state, CompoundTag tag) {\n        super.load(state, tag);\n        if (state.getBlock() instanceof TroveChestBlock block) type = block.type;
+public Packet<ClientGamePacketListener> getUpdatePacket ==> public ClientboundBlockEntityDataPacket getUpdatePacket
+ClientboundBlockEntityDataPacket\.create\(this\) ==> new ClientboundBlockEntityDataPacket(worldPosition, 0, getUpdateTag())
+[menu/TroveChestMenu.java]
+import net\.minecraft\.world\.inventory\.ClickType; ==> import net.minecraft.world.inventory.ClickType;\nimport net.minecraft.world.inventory.ContainerListener;
+    @Override\n    public void setSynchronizer\([\s\S]*?\n    \} ==>     @Override\n    public void addSlotListener(ContainerListener listener) {\n        super.addSlotListener(listener == owner ? new com.pyding.trove.shim.BigStackSync(listener, owner) : listener);\n    }\n\n    @Override\n    public void broadcastChanges() {\n        super.broadcastChanges();\n        if (owner != null && clicked && player(owner)) com.pyding.trove.shim.BigStackSync.sendAll(owner, this);\n        clicked = false;\n    }\n\n    private boolean player(net.minecraft.server.level.ServerPlayer player) {\n        return player.containerMenu == this;\n    }\n\n    private void resend() {\n        if (owner != null && owner.getServer() != null) owner.getServer().tell(new net.minecraft.server.TickTask(owner.getServer().getTickCount(), () -> clicked = true));\n    }\n\n    @Override\n    public boolean canDragTo(Slot slot) {\n        return slot.index >= BulkItemHandler.SIZE || slot.getItem().getCount() < slot.getItem().getMaxStackSize();\n    }\n\n    private ItemStack pickup(int slot, int button, net.minecraft.world.entity.player.Inventory inventory) {\n        ItemStack stack = handler.getStackInSlot(slot), carried = inventory.getCarried(), before = stack.copy();\n        int max = stack.getMaxStackSize();\n        if (carried.isEmpty()) {\n            inventory.setCarried(handler.extractItem(slot, Math.min(max, button == 0 ? stack.getCount() : (stack.getCount() + 1) / 2), false));\n        } else if (stack.isEmpty() || com.pyding.trove.shim.Tagged.same(stack, carried)) {\n            int offered = button == 0 ? carried.getCount() : 1;\n            ItemStack rest = handler.insertItem(slot, com.pyding.trove.shim.Lists.copy(carried, offered), false);\n            carried.shrink(offered - rest.getCount());\n        } else if (stack.getCount() <= max && carried.getCount() <= handler.stackLimit(carried)) {\n            handler.setStackInSlot(slot, carried);\n            inventory.setCarried(before.copy());\n        }\n        return before;\n    }
+    @Nullable\n    private final TroveChestBlockEntity chest; ==>     private boolean clicked;\n    @Nullable\n    private final TroveChestBlockEntity chest;
+public void clicked\( ==> public ItemStack clicked(
+if \(click == ClickType\.SWAP\) return; ==> if (click == ClickType.SWAP) return ItemStack.EMPTY;
+                if \(click == ClickType\.PICKUP && .*\n ==> 
+        super\.clicked\(slotId, button, click, player\); ==>         resend();\n        if (click == ClickType.PICKUP && slotId >= 0 && slotId < BulkItemHandler.SIZE && button < 2) return pickup(slotId, button, player.inventory);\n        return super.clicked(slotId, button, click, player);
+[shim/SlotItemHandler.java]
+    @Override\n    public void initialize\(ItemStack stack\) \{\n        set\(stack\);\n    \}\n\n ==> 
+[client/render/ChestAnimations.java]
+import net\.minecraft\.client\.model\.geom\.ModelPart; ==> import com.pyding.trove.shim.model.ModelPart;
+keys\.isEmpty\(\) ==> keys.size() == 0
+[client/render/ChestModels.java]
+import net\.minecraft\.client\.model\.geom\.ModelPart; ==> import com.pyding.trove.shim.model.ModelPart;
+import net\.minecraft\.client\.model\.geom\.(EntityModelSet|ModelLayerLocation);\n ==> 
+    private static ModelLayerLocation layer\([\s\S]*?\n    \} ==>     private static final Map<ChestType, java.util.function.Supplier<com.pyding.trove.shim.model.LayerDefinition>> LAYERS = new EnumMap<>(ChestType.class);\n\n    private static ChestType layer(ChestType type) {\n        return type;\n    }
+    static void registerLayers\(LayerSink event\) \{ ==>     static {\n        registerLayers(LAYERS::put);\n    }\n\n    private static void registerLayers(LayerSink event) {
+        EntityModelSet models = .*\n ==> 
+models\.bakeLayer\(layer\(type\)\) ==> LAYERS.get(type).get().bakeRoot()
+[client/render/TroveChestRenderer.java]
+import net\.minecraft\.client\.renderer\.blockentity\.BlockEntityRendererProvider; ==> import net.minecraft.client.renderer.blockentity.BlockEntityRenderDispatcher;
+implements BlockEntityRenderer ==> extends BlockEntityRenderer
+TroveChestRenderer\(BlockEntityRendererProvider\.Context context\) \{\} ==> TroveChestRenderer(BlockEntityRenderDispatcher dispatcher) {\n        super(dispatcher);\n    }
+[client/tooltip/TooltipEvents.java]
+import net\.minecraft\.core\.HolderSet;\n ==> 
+HolderSet<Item> items = .*; ==> List<Item> items = com.pyding.trove.shim.Tagged.items(type.bulkTag);
+if \(items == null \|\| items\.size\(\) == 0\) return; ==> if (items.isEmpty()) return;
+[loot/LootManager.java]
+BuiltInRegistries\.ITEM\.getTag\(tag\)\.stream\(\)[\s\S]*?h\.value\(\)\); ==> com.pyding.trove.shim.Tagged.first(tag);
+[loot/GearKind.java]
+import com\.pyding\.trove\.shim\.Equipable;\n ==> 
+Equipable equipable = Equipable\.get\(stack\); ==> net.minecraft.world.entity.EquipmentSlot equipable = net.minecraft.world.entity.Mob.getEquipmentSlotForItem(stack);
+return equipable != null && .*; ==> return equipable.getType() == EquipmentSlot.Type.ARMOR ? equipable : null;
+Equipable\.get\(stack\) != null ==> net.minecraft.world.entity.Mob.getEquipmentSlotForItem(stack).getType() == net.minecraft.world.entity.EquipmentSlot.Type.ARMOR
+stack\.getTags\(\)\.map\(tag -> tag\.location\(\)\) ==> com.pyding.trove.shim.Tagged.tags(stack)
+[worldgen/Canvas.java]
+near\.is\((com\.pyding\.trove\.shim\.Tags\.Blocks\.GLASS_BLOCKS)\) ==> near.getBlock() instanceof net.minecraft.world.level.block.AbstractGlassBlock
+[worldgen/TrovePiece.java]
+import net\.minecraft\.world\.level\.StructureManager; ==> import net.minecraft.world.level.StructureFeatureManager;
+super\(ModRegistry\.PIECE\.get\(\), 0, (new BoundingBox\([\s\S]*?halfSize\))\); ==> super(ModRegistry.PIECE.get(), 0);\n        boundingBox = $1;
+net\.minecraft\.world\.level\.levelgen\.structure\.pieces\.StructurePieceSerializationContext context, ==> 
+public void postProcess\(WorldGenLevel level, StructureManager structures, ==> public boolean postProcess(WorldGenLevel level, StructureFeatureManager structures,
+\.min([XZ])\(\) ==> .$10
+\.max([XZ])\(\) ==> .$11
+\.X0\b ==> .x0
+\.X1\b ==> .x1
+\.Z0\b ==> .z0
+\.Z1\b ==> .z1
+(foundation\(level, pos, state\);\n                \}\n            \}\n        \}) ==> $1\n        return true;
+level\.scheduleTick\(pos\.immutable\(\), ==> level.getLiquidTicks().scheduleTick(pos.immutable(),
+level\.isOutsideBuildHeight\(pos\) ==> pos.getY() < 0
+[guard/GuardianEncounter.java]
+level\.getMinBuildHeight\(\) ==> 0
+[client/screen/ArenaCrowd.java]
+import net\.minecraft\.world\.entity\.Marker;\n ==> 
+new Marker\(EntityType\.MARKER, level\) ==> new net.minecraft.world.entity.AreaEffectCloud(EntityType.AREA_EFFECT_CLOUD, level)
+[client/screen/TroveChestScreen.java]
+playerInventoryTitle ==> inventory.getDisplayName()
+[client/screen/Gladiator.java]
+import net\.minecraft\.client\.model\.geom\.ModelLayers;\n ==> 
+import net\.minecraft\.client\.renderer\.entity\.EntityRendererProvider; ==> import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
+"Gladiator"\), null\); ==> "Gladiator"));
+(?<![.\w])getInventory\(\) ==> inventory
+private Renderer\(EntityRendererProvider\.Context context\) ==> private Renderer(EntityRenderDispatcher context)
+new Body\(context\.bakeLayer\(ModelLayers\.PLAYER\)\) ==> new Body()
+new Renderer\(new EntityRendererProvider\.Context\([\s\S]*?mc\.font\)\); ==> new Renderer(mc.getEntityRenderDispatcher());
+Body\(ModelPart root\) \{\n            super\(root, false\); ==> Body() {\n            super(0, false);
+part\.setRotation\(xRot, yRot, zRot\); ==> part.xRot = xRot;\n            part.yRot = yRot;\n            part.zRot = zRot;
+OverlayTexture\.NO_OVERLAY, pose, buffers, 0\); ==> OverlayTexture.NO_OVERLAY, pose, buffers);
+[/data/trove_of_wonders/loot_table*/**]
+,\s*\{\s*"type": "minecraft:item",\s*"name": "minecraft:(candle|amethyst_shard)",[\s\S]*?\n        \} ==> 
+[block/TroveChestBlockEntity.java]
+    public CompoundTag getUpdateTag\(\) \{\n        CompoundTag tag = new CompoundTag\(\); ==>     public CompoundTag getUpdateTag() {\n        return clientData(super.getUpdateTag());\n    }\n\n    private CompoundTag clientData(CompoundTag tag) {

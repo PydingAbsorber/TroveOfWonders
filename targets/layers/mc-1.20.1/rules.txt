@@ -1,0 +1,117 @@
+ResourceLocation\.(?:fromNamespaceAndPath|withDefaultNamespace|parse)\( ==> new ResourceLocation(
+import net\.minecraft\.network\.codec\.(\w+); ==> import com.pyding.trove.shim.$1;
+import net\.minecraft\.network\.RegistryFriendlyByteBuf; ==> import net.minecraft.network.FriendlyByteBuf;
+import io\.netty\.buffer\.ByteBuf; ==> import net.minecraft.network.FriendlyByteBuf;
+\bRegistryFriendlyByteBuf\b|\bByteBuf\b ==> FriendlyByteBuf
+import net\.minecraft\.network\.protocol\.common\.custom\.CustomPacketPayload; ==> import com.pyding.trove.shim.CustomPacketPayload;
+BlockPos\.STREAM_CODEC ==> StreamCodec.POS
+ItemStack\.STREAM_CODEC ==> StreamCodec.ITEM
+import net\.minecraft\.commands\.arguments\.item\.ItemParser; ==> import com.pyding.trove.shim.ItemParser;
+new ItemStack\(result\.item\(\), 1, result\.components\(\)\) ==> result.stack()
+import net\.minecraft\.world\.ItemInteractionResult; ==> import com.pyding.trove.shim.ItemInteractionResult;
+([\w.]+(?:\(\))?(?:\.\w+)*)\.getFirst\(\) ==> $1.get(0)
+([\w.]+(?:\(\))?(?:\.\w+)*)\.getLast\(\) ==> com.pyding.trove.shim.Lists.last($1)
+SoundEvents\.VAULT_OPEN_SHUTTER ==> SoundEvents.IRON_TRAPDOOR_OPEN
+SoundEvents\.VAULT_INSERT_ITEM ==> SoundEvents.ITEM_FRAME_ADD_ITEM
+SoundEvents\.TRIAL_SPAWNER_OMINOUS_ACTIVATE ==> SoundEvents.ELDER_GUARDIAN_CURSE
+\.save\((?:registries|provider)\) ==> .save(new CompoundTag())
+ItemStack\.parse\((?:registries|provider), (\w+)\) ==> java.util.Optional.of(ItemStack.of((CompoundTag) $1))
+ItemStack\.parse\((?:registries|provider), (tag\.getCompound\("\w+"\))\) ==> java.util.Optional.of(ItemStack.of($1))
+stack\.consume\(1, player\); ==> if (!player.getAbilities().instabuild) stack.shrink(1);
+isSameItemSameComponents ==> isSameItemSameTags
+minecraft\.getTimer\(\)\.getGameTimeDeltaPartialTick\(false\) ==> minecraft.getFrameTime()
+\.withColor\((color|reward\.rarity\(\)\.color)\) ==> .withStyle(style -> style.withColor($1))
+stack\.set\(ModRegistry\.SEALED\.get\(\), true\) ==> stack.getOrCreateTag().putBoolean("Sealed", true)
+Boolean\.TRUE\.equals\(stack\.get\(ModRegistry\.SEALED\.get\(\)\)\) ==> stack.hasTag() && stack.getTag().getBoolean("Sealed")
+import com\.mojang\.blaze3d\.vertex\.MeshData;\n ==> 
+\bMeshData\b ==> com.mojang.blaze3d.vertex.BufferBuilder.RenderedBuffer
+Tesselator\.getInstance\(\)\.begin\( ==> com.pyding.trove.shim.Buffers.begin(
+buffer\.buildOrThrow\(\) ==> buffer.end()
+buffer\.build\(\) ==> buffer.endOrDiscardIfEmpty()
+buffer\.addVertex\(([^;]*)\)\.setUv\((\w+), (\w+)\)\.setColor\(([^;]*)\); ==> buffer.vertex($1).uv($2, $3).color($4).endVertex();
+buffer\.addVertex\(([^;]*)\)\.setColor\(([^;]*)\); ==> buffer.vertex($1).color($2).endVertex();
+SoundEvents\.MACE_SMASH_GROUND ==> SoundEvents.ANVIL_LAND
+SoundEvents\.(TRIDENT_RIPTIDE_2|GENERIC_EXPLODE)\.value\(\) ==> SoundEvents.$1
+Blocks\.TUFF_BRICKS ==> Blocks.TUFF
+Blocks\.CHISELED_TUFF_BRICKS ==> Blocks.CHISELED_STONE_BRICKS
+\.mulPose\(view\) ==> .mulPose_(view)
+(\w+)\.mulPose_\(view\)|(spare)\.mulPose\((pose\.last\(\)\.pose\(\))\) ==> com.pyding.trove.shim.Poses.mul($1$2, VIEW$3)
+VIEW(?=\)) ==> view
+VIEW(?=pose) ==> 
+import org\.joml\.Matrix4fStack;\n ==> 
+\bMatrix4fStack\b ==> PoseStack
+stack\.pushMatrix\(\); ==> stack.pushPose();
+stack\.popMatrix\(\); ==> stack.popPose();
+        stack\.set\(matrix\);\n        RenderSystem\.applyModelViewMatrix\(\); ==>         com.pyding.trove.shim.Poses.setModelView(stack, matrix);
+BuiltInLootTables\.PIGLIN_BARTERING\.location\(\) ==> BuiltInLootTables.PIGLIN_BARTERING
+Item\.ABSOLUTE_MAX_STACK_SIZE ==> 64
+[guard/GuardianEncounter.java]
+ClipContext\.Fluid\.NONE, CollisionContext\.empty\(\) ==> ClipContext.Fluid.NONE, mob
+[game/BoardData.java]
+new ArrayList<>\(List\.of\(LootRarity\.LEGENDARY ==> new it.unimi.dsi.fastutil.objects.ObjectArrayList<>(List.of(LootRarity.LEGENDARY
+List<LootRarity> pattern ==> it.unimi.dsi.fastutil.objects.ObjectArrayList<LootRarity> pattern
+ItemStack\.parse\(provider, (c\.getCompound\("Item"\))\) ==> java.util.Optional.of(ItemStack.of($1))
+[ModRegistry.java]
+stack\.set\(SEALED\.get\(\), true\) ==> stack.getOrCreateTag().putBoolean("Sealed", true)
+[block/TroveChestBlock.java]
+    public static final MapCodec<TroveChestBlock> CODEC[\s\S]*?;\n ==> 
+    @Override\n    protected MapCodec[\s\S]*?\n    \}\n\n ==> 
+@Override\n    protected (?!void createBlockState|ItemInteractionResult|InteractionResult) ==> @Override\n    public 
+@Override\n    protected (InteractionResult useWithoutItem) ==> private $1
+@Override\n    protected (ItemInteractionResult useItemOn) ==> @Override\n    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {\n        ItemInteractionResult result = useItemOn(player.getItemInHand(hand), state, level, pos, player, hand, hit);\n        if (result == ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION) return hand == InteractionHand.MAIN_HAND ? useWithoutItem(state, level, pos, player, hit) : InteractionResult.PASS;\n        return result == ItemInteractionResult.SUCCESS ? InteractionResult.SUCCESS : InteractionResult.CONSUME;\n    }\n\n    private $1
+import com\.mojang\.serialization\.(MapCodec|codecs\.RecordCodecBuilder);\n ==> 
+[block/TroveChestBlockEntity.java]
+CompoundTag tag, HolderLookup\.Provider registries ==> CompoundTag tag
+getUpdateTag\(HolderLookup\.Provider registries\) ==> getUpdateTag()
+super\.saveAdditional\(tag, registries\) ==> super.saveAdditional(tag)
+protected void loadAdditional\( ==> public void load(
+super\.loadAdditional\(tag, registries\) ==> super.load(tag)
+serializeNBT\(registries\) ==> serializeNBT(null)
+serializeNBT\(registries, ==> serializeNBT(null,
+import net\.minecraft\.core\.HolderLookup;\n ==> 
+[menu/TroveChestMenu.java]
+    @Override\n    public boolean stillValid ==>     @Override\n    public void setSynchronizer(net.minecraft.world.inventory.ContainerSynchronizer vanilla) {\n        super.setSynchronizer(owner == null ? vanilla : new com.pyding.trove.shim.BigStackSync(vanilla, owner));\n    }\n\n    @Override\n    public boolean stillValid
+        this\.chest = chest; ==>         this.chest = chest;\n        this.owner = inventory.player instanceof net.minecraft.server.level.ServerPlayer player ? player : null;
+    private final TroveChestBlockEntity chest; ==>     private final TroveChestBlockEntity chest;\n    @Nullable\n    private final net.minecraft.server.level.ServerPlayer owner;
+[worldgen/TroveStructure.java]
+MapCodec ==> Codec
+RecordCodecBuilder\.mapCodec\( ==> RecordCodecBuilder.create(
+[worldgen/TrovePiece.java]
+RandomizableContainer\.setBlockEntityLootTable\((.*), ResourceKey\.create\(Registries\.LOOT_TABLE, barrel\.table\(\)\)\) ==> RandomizableContainerBlockEntity.setLootTable($1, barrel.table())
+import net\.minecraft\.world\.RandomizableContainer; ==> import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
+[guard/GuardianEncounter.java]
+mob\.getType\(\)\.getDimensions\(\)\.makeBoundingBox\(spot\) ==> mob.getDimensions(mob.getPose()).makeBoundingBox(spot)
+[client/screen/TroveChestScreen.java]
+    @Override\n    protected void renderSlot\([\s\S]*?\n    \}\n ==>     public static void bigCount(GuiGraphics g, net.minecraft.client.gui.Font font, ItemStack stack, int x, int y) {\n        String text = String.valueOf(stack.getCount());\n        g.pose().pushPose();\n        g.pose().translate(x + 17 - font.width(text) * 0.75F, y + 11, 200);\n        g.pose().scale(0.75F, 0.75F, 1);\n        g.drawString(font, text, 0, 0, 0xFFFFFF, true);\n        g.pose().popPose();\n    }\n
+        super\.render\(g, ==>         renderBackground(g);\n        super.render(g,
+[client/Draw.java]
+        ItemEnchantments stored[\s\S]*?\n        \}\n ==>         if (stack.getItem() instanceof net.minecraft.world.item.EnchantedBookItem) {\n            for (var entry : net.minecraft.world.item.enchantment.EnchantmentHelper.getEnchantments(stack).entrySet()) return entry.getKey().getFullname(entry.getValue()).getString();\n        }\n
+import net\.minecraft\.(core\.component\.DataComponents|world\.item\.enchantment\.\w+);\n ==> 
+[loot/GearLoot.java]
+AttributeModifier\.Operation\.ADD_VALUE ==> AttributeModifier.Operation.ADDITION
+boolean isDamage\(Holder<Attribute> attribute\) ==> boolean isDamage(com.pyding.trove.shim.Stacks.Holder attribute)
+return attribute\.unwrapKey\(\).*isPresent\(\); ==> return attribute.path().endsWith("attack_damage") || attribute.path().endsWith("magic_damage");
+Holder<Attribute> ==> Attribute
+import net\.minecraft\.core\.Holder;\n ==> 
+[loot/GearKind.java]
+EquipmentSlot\.Type\.HUMANOID_ARMOR ==> EquipmentSlot.Type.ARMOR
+ \|\| item instanceof MaceItem ==> 
+import net\.minecraft\.world\.item\.MaceItem;\n ==> 
+[client/screen/ArenaCrowd.java]
+Raid\.getLeaderBannerInstance\(.*\); ==> Raid.getLeaderBannerInstance();
+import net\.minecraft\.core\.registries\.Registries;\n ==> 
+[client/screen/Gladiator.java]
+using\.getUseDuration\(this\) ==> using.getUseDuration()
+overlay, -1\) ==> overlay, 1, 1, 1, 1)
+float yaw, float partialTick, float scale\) ==> float yaw, float partialTick)
+int light, float partialTick\) \{\} ==> int light) {}
+import net\.minecraft\.(client\.resources\.PlayerSkin|core\.component\.DataComponents|world\.item\.component\.ChargedProjectiles);\n ==> 
+    private final PlayerSkin playerSkin;\n|        playerSkin = new PlayerSkin.*\n ==> 
+    public PlayerSkin getSkin\(\) \{\n        return playerSkin; ==>     public ResourceLocation getSkinTextureLocation() {\n        return skin;
+gear\.set\(DataComponents\.CHARGED_PROJECTILES, .*\); ==> CrossbowItem.setCharged(gear, true);
+[client/screen/SceneMesh.java]
+import net\.minecraft\.client\.renderer\.texture\.TextureAtlasSprite; ==> import com.pyding.trove.shim.UnitSprite;\nimport net.minecraft.client.renderer.texture.TextureAtlasSprite;
+Map<String, TextureAtlasSprite> ==> Map<String, UnitSprite>
+private TextureAtlasSprite sprite\( ==> private UnitSprite sprite(
+TextureAtlasSprite (sprite|s|wall|face) = ==> UnitSprite $1 =
+n -> atlas\.apply\((.*)\)\);$ ==> n -> UnitSprite.of(atlas, $1));

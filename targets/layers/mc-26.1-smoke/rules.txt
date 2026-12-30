@@ -1,0 +1,17 @@
+[dev/*]
+ResourceLocation ==> Identifier
+gamerule doDaylightCycle ==> gamerule advance_time
+gamerule doMobSpawning ==> gamerule spawn_mobs
+registryOrThrow\((Registries\.\w+)\)\.getHolderOrThrow ==> lookupOrThrow($1).getOrThrow
+player\.serverLevel\(\) ==> player.level()
+new ChunkPos\(at\) ==> ChunkPos.containing(at)
+level\.random\b ==> level.getRandom()
+Screenshot\.grab\(MC\.gameDirectory, name \+ "\.png", MC\.getMainRenderTarget\(\), ==> Screenshot.grab(MC.gameDirectory, name + ".png", MC.getMainRenderTarget(), 1,
+entity\.hurt\(entity\.damageSources\(\)\.genericKill\(\), Float\.MAX_VALUE\) ==> entity.kill((ServerLevel) entity.level())
+new LevelSettings\(.*\n ==> new LevelSettings("smoke", GameType.CREATIVE, new LevelSettings.DifficultySettings(Difficulty.NORMAL, false, false), true, WorldDataConfiguration.DEFAULT),\n
+import net\.minecraft\.world\.level\.GameRules;\n ==> 
+MC\.screen\.mouseClicked\((.*), 0\); ==> MC.screen.mouseClicked(new net.minecraft.client.input.MouseButtonEvent($1, new net.minecraft.client.input.MouseButtonInfo(0, 0)), false);
+MC\.player\.getInventory\(\)\.selected = 0 ==> MC.player.getInventory().setSelectedSlot(0)
+import net\.minecraft\.world\.level\.storage\.loot\.parameters\.LootContextParamSet; ==> import net.minecraft.util.context.ContextKeySet;
+LootContextParamSet\.Builder ==> ContextKeySet.Builder
+teleportTo\(world\(\), (.*), ([^,\n]+, [^,\n]+)\);$ ==> teleportTo(world(), $1, java.util.Set.of(), $2, false);

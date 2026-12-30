@@ -1,0 +1,27 @@
+plugins { id 'dev.architectury.loom' version '1.10.455' }
+
+repositories { mavenCentral() }
+dependencies {
+    minecraft 'com.mojang:minecraft:1.16.5'
+    mappings loom.officialMojangMappings()
+    forge 'net.minecraftforge:forge:1.16.5-36.2.39'
+}
+loom {
+    accessWidenerPath = file('../layers/forge-1.16/src/main/resources/trove_of_wonders.accesswidener')
+    mixin.defaultRefmapName = 'trove_of_wonders.refmap.json'
+    forge {
+        convertAccessWideners = true
+        mixinConfig 'trove_of_wonders.mixins.json'
+    }
+}
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+base.archivesName = 'TroveOfWonders-forge-1.16.5'
+
+ext.oldJava = System.getenv('JAVA8_HOME') ? System.getenv('JAVA8_HOME') + '/bin/java' : 'C:/Program Files/Java/jdk1.8.0_231/bin/java.exe'
+ext.layers = ['shim', 'forge', 'mc-1.20.1', 'mc-1.19.2', 'forge-1.19', 'mc-1.16.5', 'forge-1.16']
+ext.dataFormat = 20
+ext.placeholders = [minecraft: '1.16.5']
+ext.modelLoader = 'forge:separate-perspective'
+apply from: '../merge.gradle'
+loom.runs.client { programArgs '--width', '1280', '--height', '720' }
+apply from: '../java8.gradle'

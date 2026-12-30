@@ -1,6 +1,7 @@
 package com.pyding.trove.guard;
 
 import com.pyding.trove.ModRegistry;
+import com.pyding.trove.Platform;
 import com.pyding.trove.TroveConfig;
 import com.pyding.trove.TroveOfWonders;
 import com.pyding.trove.ChestType;
@@ -31,7 +32,6 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.AbstractSkeleton;
 import net.minecraft.world.entity.monster.Zombie;
@@ -44,7 +44,6 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
-import net.neoforged.neoforge.event.EventHooks;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.HashMap;
@@ -178,9 +177,9 @@ public class GuardianEncounter {
             if (!(type.create(level) instanceof Mob mob)) return;
             Vec3 pos = findSpot(level, mob, random);
             mob.moveTo(pos.x, pos.y, pos.z, random.nextFloat() * 360, 0);
-            EventHooks.finalizeMobSpawn(mob, level, level.getCurrentDifficultyAt(mob.blockPosition()), MobSpawnType.TRIGGERED, null);
+            Platform.finalizeSpawn(level, mob);
             mob.setPersistenceRequired();
-            mob.getPersistentData().put(GUARD_TAG, NbtUtils.writeBlockPos(chest.getBlockPos()));
+            Platform.data(mob).put(GUARD_TAG, NbtUtils.writeBlockPos(chest.getBlockPos()));
             mob.setTarget(target);
             mob.setGlowingTag(true);
             if (chest.chestType() == ChestType.CASINO) mob.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, MobEffectInstance.INFINITE_DURATION, 0, false, false));
@@ -234,7 +233,7 @@ public class GuardianEncounter {
     public void onGuardianConverted(LivingEntity from, LivingEntity to) {
         if (alive.remove(from.getUUID()) == null) return;
         alive.put(to.getUUID(), 0);
-        to.getPersistentData().put(GUARD_TAG, NbtUtils.writeBlockPos(chest.getBlockPos()));
+        Platform.data(to).put(GUARD_TAG, NbtUtils.writeBlockPos(chest.getBlockPos()));
         chest.setChanged();
     }
 

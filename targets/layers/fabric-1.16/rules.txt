@@ -1,0 +1,25 @@
+[ModRegistry.java]
+import net\.minecraft\.world\.level\.levelgen\.structure\.StructureType;\n ==> 
+import net\.minecraft\.world\.level\.levelgen\.structure\.pieces\.StructurePieceType; ==> import net.minecraft.world.level.levelgen.feature.StructurePieceType;
+import net\.fabricmc\.fabric\.api\.screenhandler\.v1\.ExtendedScreenHandlerType; ==> import net.fabricmc.fabric.api.screenhandler.v1.ScreenHandlerRegistry;
+public static final Supplier<MenuType<TroveChestMenu>> CHEST_MENU = [\s\S]*?;\n ==> private static final MenuType<TroveChestMenu> MENU = ScreenHandlerRegistry.registerExtended(TroveOfWonders.id("trove_chest"),\n            (id, inventory, buf) -> new TroveChestMenu(id, inventory, ChestType.STREAM_CODEC.decode(buf)));\n    public static final Supplier<MenuType<TroveChestMenu>> CHEST_MENU = () -> MENU;\n
+\(StructurePieceType\.ContextlessType\) TrovePiece::new\) ==> (structures, tag) -> new TrovePiece(tag))
+public static final Supplier<StructureType<TroveStructure>> STRUCTURE = .*;\n ==> public static final Map<com.pyding.trove.worldgen.DungeonKind, TroveStructure> STRUCTURES = new EnumMap<>(com.pyding.trove.worldgen.DungeonKind.class);\n
+    static void register\(\) \{ ==>     private static void structures() {\n        for (com.pyding.trove.worldgen.DungeonKind kind : com.pyding.trove.worldgen.DungeonKind.values()) {\n            TroveStructure structure = new TroveStructure(kind);\n            STRUCTURES.put(kind, structure);\n            net.minecraft.resources.ResourceLocation id = TroveOfWonders.id(kind.getSerializedName());\n            net.fabricmc.fabric.api.structure.v1.FabricStructureBuilder<?, ?> builder = net.fabricmc.fabric.api.structure.v1.FabricStructureBuilder.create(id, structure).step(structure.step()).defaultConfig(structure.placement());\n            if (structure.adjustsSurface()) builder.adjustsSurface();\n            builder.register();\n            Registry.register(net.minecraft.data.BuiltinRegistries.CONFIGURED_STRUCTURE_FEATURE, id, structure.configured(net.minecraft.world.level.levelgen.feature.configurations.FeatureConfiguration.NONE));\n            net.fabricmc.fabric.api.biome.v1.BiomeModifications.addStructure(context -> structure.fits(context.getBiomeKey().location(), context.getBiome().getBiomeCategory()),\n                    net.minecraft.resources.ResourceKey.create(Registry.CONFIGURED_STRUCTURE_FEATURE_REGISTRY, id));\n        }\n    }\n\n    static void register() {\n        structures();
+[CommonEvents.java]
+import net\.fabricmc\.fabric\.api\.command\.v2\. ==> import net.fabricmc.fabric.api.command.v1.
+import net\.fabricmc\.fabric\.api\.entity\.event\.v1\.ServerLivingEntityEvents;\n ==> 
+\(dispatcher, access, environment\) ==> (dispatcher, dedicated)
+ServerLifecycleEvents\.SYNC_DATA_PACK_CONTENTS\.register\(\(player, joined\) -> \{\n\s*if \(joined\) Platform\.send\(player, syncPayload\(\)\);\n\s*\}\); ==> net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> Platform.send(handler.player, syncPayload()));
+        ServerLivingEntityEvents\.AFTER_DEATH\.register\([\s\S]*?\n        \}\);\n ==> 
+public static void onConversion ==> public static void onDeath(LivingEntity entity) {\n        GuardianEncounter encounter = encounterOf(entity);\n        if (encounter != null) encounter.onGuardianDeath(entity);\n    }\n\n    public static void onConversion
+[client/render/ClientSetup.java]
+import net\.fabricmc\.fabric\.api\.client\.rendering\.v1\.(EntityModelLayerRegistry|TooltipComponentCallback);\n ==> 
+import net\.minecraft\.client\.renderer\.blockentity\.BlockEntityRenderers;\n ==> 
+        ChestModels\.registerLayers\(.*\n ==> 
+        TooltipComponentCallback\.EVENT.*\n ==> 
+BlockEntityRenderers\.register\( ==> net.fabricmc.fabric.api.client.rendereregistry.v1.BlockEntityRendererRegistry.INSTANCE.register(
+MenuScreens\.register\( ==> net.fabricmc.fabric.api.client.screenhandler.v1.ScreenRegistry.register(
+[block/TroveChestBlockEntity.java]
+TickableBlockEntity \{ ==> TickableBlockEntity, net.fabricmc.fabric.api.block.entity.BlockEntityClientSerializable {
+    @Nullable\n    @Override\n    public ClientboundBlockEntityDataPacket getUpdatePacket\(\) \{\n.*\n    \} ==>     @Override\n    public void fromClientTag(CompoundTag tag) {\n        net.minecraft.core.BlockPos own = worldPosition;\n        load(getBlockState(), tag);\n        worldPosition = own;\n    }\n\n    @Override\n    public CompoundTag toClientTag(CompoundTag tag) {\n        return clientData(tag);\n    }

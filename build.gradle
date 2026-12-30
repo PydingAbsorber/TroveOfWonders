@@ -127,3 +127,5 @@ idea {
         downloadJavadoc = true
     }
 }
+
+apply from: 'targets/targets.gradle'

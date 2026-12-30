@@ -1,0 +1,2 @@
+[client/render/ClientSetup.java]
+    static void context\((.*)\) \{ ==>     static void context($1) {\n        if (com.pyding.trove.client.screen.Gladiator.context == null) com.pyding.trove.dev.Smoke.start();

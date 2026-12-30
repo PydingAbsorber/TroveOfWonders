@@ -1,0 +1,2 @@
+[client/render/ClientSetup.java]
+public static void register\(IEventBus bus\) \{ ==> public static void register(IEventBus bus) {\n        com.pyding.trove.dev.Smoke.start();

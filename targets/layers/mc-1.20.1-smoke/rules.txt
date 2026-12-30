@@ -1,0 +1,5 @@
+[dev/*.java]
+WorldPresets::createNormalWorldDimensions, new TitleScreen\(\)\) ==> WorldPresets::createNormalWorldDimensions)
+saveWithFullMetadata\(be\.getLevel\(\)\.registryAccess\(\)\) ==> saveWithFullMetadata()
+be\.getBlockState\(\), tag, be\.getLevel\(\)\.registryAccess\(\)\) ==> be.getBlockState(), tag)
+level\.getServer\(\)\.reloadableRegistries\(\)\.getLootTable\(ResourceKey\.create\(Registries\.LOOT_TABLE, (new ResourceLocation\(table\))\)\) ==> level.getServer().getLootData().getLootTable($1)

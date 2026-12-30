@@ -1,0 +1,1 @@
+nether_bridge=diamond 5 1 3,iron_ingot 5 1 5,gold_ingot 15 1 3,golden_sword 5 1 1,golden_chestplate 5 1 1,flint_and_steel 5 1 1,nether_wart 5 3 7,saddle 10 1 1,golden_horse_armor 8 1 1,iron_horse_armor 5 1 1,diamond_horse_armor 3 1 1,obsidian 2 2 4

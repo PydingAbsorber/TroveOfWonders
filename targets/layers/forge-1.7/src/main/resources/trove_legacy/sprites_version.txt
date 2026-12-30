@@ -1,0 +1,13 @@
+{color}_concrete=wool_colored_{color}
+polished_andesite=stone_slab_top
+andesite=stone
+polished_granite=hardened_clay_stained_orange
+polished_diorite=quartz_block_top
+red_nether_bricks=nether_brick
+dark_prismarine=hardened_clay_stained_cyan
+prismarine_bricks=stonebrick
+purpur_block=hardened_clay_stained_purple
+purpur_pillar=hardened_clay_stained_purple
+spruce_door_top=trapdoor
+spruce_door_bottom=trapdoor
+bone_block_side=quartz_block_lines

@@ -1,0 +1,112 @@
+- mixin/**
+- shim/BigStackSync.java
+- shim/SlotItemHandler.java
+- shim/Sprites.java
+- shim/IItemHandler.java
+- shim/ItemInteractionResult.java
+- loot/AddKeyLoot.java
+- loot/AddKeyModifier.java
+- worldgen/TrovePiece.java
+- worldgen/TroveStructure.java
+- ModRegistry.java
+- block/TroveChestBlock.java
+- item/**
+- menu/TroveChestMenu.java
+- client/screen/TroveChestScreen.java
+- client/render/ClientSetup.java
+- client/render/TroveItemRenderer.java
+- client/render/TroveChestRenderer.java
+- trove_of_wonders.*
+- META-INF/**
+- pack.mcmeta
+- assets/trove_of_wonders/models/**
+- assets/trove_of_wonders/blockstates/**
+- data/trove_of_wonders/worldgen/**
+- data/trove_of_wonders/loot_modifiers/**
+- data/trove_of_wonders/loot_table*/**
+com\.mojang\.math\.Matrix4f ==> com.pyding.trove.shim.math.Matrix4f
+import com\.mojang\.serialization\.Codec;\n ==> 
+import net\.minecraft\.core\.Registry;\n ==> 
+import org\.jetbrains\.annotations\.Nullable;\n ==> 
+^ *@Nullable\n ==> 
+@Nullable  ==> 
+import net\.minecraft\.resources\.ResourceLocation; ==> import net.minecraft.util.ResourceLocation;
+import net\.minecraft\.world\.item\.Item; ==> import net.minecraft.item.Item;
+import net\.minecraft\.server\.level\.ServerPlayer; ==> import net.minecraft.entity.player.EntityPlayerMP;
+\bServerPlayer\b ==> EntityPlayerMP
+\b(?:net\.minecraft|com\.mojang)(?!\.(?:item|util\.ResourceLocation|entity\.player))\.[a-z_0-9.]*(?:ItemTransforms\.)?([A-Z]\w*) ==> com.pyding.trove.mc.$1
+    public static final Codec<\w+> CODEC = .*\n ==> 
+[ChestType.java]
+Registry\.ITEM_REGISTRY ==> null
+[shim/Tags.java]
+- shim/Tags.java
+[game/GameSession.java]
+player\.getRandom\(\) ==> player.getRNG()
+[game/BoardData.java]
+it\.unimi\.dsi\.fastutil\.objects\.ObjectArrayList ==> java.util.ArrayList
+[worldgen/Canvas.java]
+import it\.unimi\.dsi\.fastutil\.longs\.Long2ObjectOpenHashMap; ==> import java.util.HashMap;
+new Long2ObjectOpenHashMap<> ==> new HashMap<>
+Long2ObjectOpenHashMap<BlockState> ==> HashMap<Long, BlockState>
+[guard/GuardianList.java]
+EntityType<\?> ==> EntityType
+if \(Platform\.isModLoaded\(id\.getNamespace\(\)\)\) ==> if (!id.getNamespace().equals("minecraft") && Platform.isModLoaded(id.getNamespace()))
+[loot/GearLoot.java]
+import com\.pyding\.trove\.shim\.Tags;\n ==> 
+import com\.pyding\.trove\.mc\.TieredItem;\n ==> 
+: BuiltInRegistries\.ITEM\) ==> : BuiltInRegistries.ITEM.all())
+ \|\| com\.pyding\.trove\.shim\.Tagged\.is\(stack, Tags\.Items\.HIDDEN_FROM_RECIPE_VIEWERS\) ==> 
+        if \(stack\.getItem\(\) instanceof TieredItem tiered\) \{\n            float tier = .*\n ==>         float tier = com.pyding.trove.old.V.tierDamage(stack);\n        if (tier >= 0) {\n
+[loot/LootManager.java]
+Registry\.ITEM_REGISTRY ==> null
+Optional<Item> first ==> Optional<ItemStack> first
+stack = new ItemStack\(first\.get\(\)\) ==> stack = first.get().copy()
+ResourceLocation item = ResourceLocation\.tryParse\((.*)\);\n.*\n ==> return !com.pyding.trove.old.Flat.stack($1).isEmpty();\n
+new String\(in\.readAllBytes\(\), StandardCharsets\.UTF_8\) ==> new InputStreamReader(in, StandardCharsets.UTF_8)
+import java\.io\.InputStream; ==> import java.io.InputStream;\nimport java.io.InputStreamReader;
+[worldgen/BarrelLoot.java]
+    void hideKeys\([\s\S]*\n    \}\n ==>     List<ItemStack> keyStacks() {\n        return keys.stream().map(ModRegistry::key).toList();\n    }\n
+[worldgen/DungeonBlueprint.java]
+import com\.pyding\.trove\.ModRegistry;\n ==> 
+import com\.pyding\.trove\.block\.TroveChestBlock;\n ==> 
+            return ModRegistry\.CHESTS[\s\S]*?; ==>             return AIR;
+[client/Draw.java]
+        if \(stack\.getItem\(\) instanceof [\s\S]*?\n        \}\n ==>         String book = com.pyding.trove.old.V.bookName(stack);\n        if (book != null) return book;\n
+[client/render/ChestAnimations.java]
+ChestAnimations extends SimpleJsonResourceReloadListener ==> ChestAnimations
+import com\.pyding\.trove\.mc\.(ResourceManager|SimpleJsonResourceReloadListener|ProfilerFiller);\n ==> 
+    public ChestAnimations\(\) \{[\s\S]*?\n    \}\n ==>     public static void load() {\n        Map<ResourceLocation, JsonElement> files = new HashMap<>();\n        for (ChestType type : ChestType.values()) {\n            String name = type.getSerializedName();\n            try (java.io.InputStream in = ChestAnimations.class.getResourceAsStream("/assets/trove_of_wonders/chest_animations/" + name + ".json")) {\n                files.put(TroveOfWonders.id(name), new Gson().fromJson(new java.io.InputStreamReader(in, java.nio.charset.StandardCharsets.UTF_8), JsonElement.class));\n            } catch (java.io.IOException e) {\n                throw new IllegalStateException(e);\n            }\n        }\n        apply(files);\n    }\n
+    @Override\n    protected void apply\(.*\{ ==>     private static void apply(Map<ResourceLocation, JsonElement> files) {
+[client/tooltip/TooltipEvents.java]
+List<Item> items ==> List<ItemStack> items
+\.map\(ItemStack::new\) ==> 
+[client/tooltip/*.java]
+com\.pyding\.trove\.mc\.ItemRenderer ==> com.pyding.trove.mc.Minecraft.ItemRenderer
+[shim/ClientTooltipComponent.java]
+import com\.pyding\.trove\.mc\.ItemRenderer ==> import com.pyding.trove.mc.Minecraft.ItemRenderer
+[client/screen/*.java]
+import org\.lwjgl\.glfw\.GLFW; ==> import org.lwjgl.input.Keyboard;
+GLFW\.GLFW_KEY_ESCAPE ==> Keyboard.KEY_ESCAPE
+[client/screen/MinigameScreen.java]
+minecraft == null \|\| minecraft\.player == null \? 0 : minecraft\.player\.inventory\.countItem\((.*)\);$ ==> com.pyding.trove.old.VC.countItem($1);
+minecraft\.getConnection\(\) != null ==> com.pyding.trove.old.VC.connected()
+[client/screen/MinigameScreens.java]
+Minecraft\.getInstance\(\)\.screen ==> com.pyding.trove.old.VC.mc().currentScreen
+[client/screen/ArenaScreen.java]
+Gladiator\.team\(Minecraft\.getInstance\(\)\.level,  ==> Gladiator.team(
+new ArenaCrowd\(Minecraft\.getInstance\(\)\.level\) ==> new ArenaCrowd()
+[shim/model/ModelPart.java]
+    public void render\(PoseStack pose, VertexConsumer out ==>     public void translateAndRotate(PoseStack pose) {\n        PartVertices.transform(pose, this);\n    }\n\n    public void render(PoseStack pose, VertexConsumer out
+[shim/ItemStackHandler.java]
+implements IItemHandler,  ==> implements 
+^    @Override\n ==> 
+[worldgen/BarrelLoot.java]
+import com\.pyding\.trove\.mc\.BlockEntity;\n ==> 
+[client/screen/ArenaScreen.java]
+^ *gladiator\.yRot = .*\n ==> 
+^ *gladiator\.yBodyRot = .*\n ==> 
+- shim/UnitSprite.java
+[client/screen/SceneMesh.java]
+import com\.pyding\.trove\.shim\.UnitSprite;\n ==> 
+UnitSprite\.of\(atlas, (.*)\)\);$ ==> atlas.apply($1));
+UnitSprite ==> TextureAtlasSprite

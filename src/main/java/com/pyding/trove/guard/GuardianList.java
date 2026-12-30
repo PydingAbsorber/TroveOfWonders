@@ -4,6 +4,7 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.pyding.trove.ChestType;
+import com.pyding.trove.Platform;
 import com.pyding.trove.TroveOfWonders;
 import com.pyding.trove.loot.LootManager;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -11,7 +12,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.EntityType;
-import net.neoforged.fml.ModList;
 
 import java.util.ArrayList;
 import java.util.EnumMap;
@@ -35,7 +35,7 @@ public final class GuardianList {
                     JsonObject o = element.getAsJsonObject();
                     ResourceLocation id = ResourceLocation.parse(GsonHelper.getAsString(o, "entity"));
                     if (!BuiltInRegistries.ENTITY_TYPE.containsKey(id)) {
-                        if (ModList.get().isLoaded(id.getNamespace())) TroveOfWonders.LOGGER.warn("Unknown guardian {}", id);
+                        if (Platform.isModLoaded(id.getNamespace())) TroveOfWonders.LOGGER.warn("Unknown guardian {}", id);
                         continue;
                     }
                     int weight = GsonHelper.getAsInt(o, "weight", 10);

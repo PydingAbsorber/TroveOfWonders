@@ -1,0 +1,26 @@
+[ModRegistry.java]
+BlockBehaviour\.Properties\.of\(\) ==> BlockBehaviour.Properties.of().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK, TroveOfWonders.id(name + "_chest")))
+new Item\.Properties\(\)\.rarity ==> new Item.Properties().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ITEM, TroveOfWonders.id(name + "_chest"))).useBlockDescriptionPrefix().rarity
+new Item\.Properties\(\)\.stacksTo ==> new Item.Properties().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ITEM, TroveOfWonders.id(name + "_key"))).stacksTo
+BlockEntityType\.Builder\.of\(TroveChestBlockEntity::new, (.*)\)\.build\(null\) ==> net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder.create(TroveChestBlockEntity::new, $1).build()
+net\.fabricmc\.fabric\.api\.screenhandler\.v1\.ExtendedScreenHandlerType ==> net.fabricmc.fabric.api.menu.v1.ExtendedMenuType
+ExtendedScreenHandlerType ==> ExtendedMenuType
+net\.fabricmc\.fabric\.api\.itemgroup\.v1\.FabricItemGroup ==> net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab
+FabricItemGroup ==> FabricCreativeModeTab
+        Platform\.init\(\); ==>         Platform.init();\n        Registry.register(BuiltInRegistries.LOOT_CONDITION_TYPE, TroveOfWonders.id("trades_enabled"), com.pyding.trove.shim.StackData.TradesEnabled.CODEC);
+[Platform.java]
+net\.fabricmc\.fabric\.api\.screenhandler\.v1\.ExtendedScreenHandlerFactory ==> net.fabricmc.fabric.api.menu.v1.ExtendedMenuProvider
+ExtendedScreenHandlerFactory ==> ExtendedMenuProvider
+[network/ModNetwork.java]
+playS2C ==> clientboundPlay
+playC2S ==> serverboundPlay
+[CommonEvents.java]
+import .*(TradeOfferHelper|VillagerProfession|VillagerTrades|ItemCost|MerchantOffer|world\.item\.Items);\n ==> 
+        TradeOfferHelper.*\n ==> 
+(?s)    private static void sell.*?(?=    private CommonEvents) ==> 
+s\.hasPermission\(2\) ==> Commands.LEVEL_GAMEMASTERS.check(s.permissions())
+    static void register\(\) \{ ==>     static void register() {\n        net.fabricmc.fabric.api.loot.v3.LootTableEvents.MODIFY_DROPS.register((table, context, drops) -> table.unwrapKey().ifPresent(key -> {\n            java.util.List<net.minecraft.world.item.ItemStack> loot = com.pyding.trove.loot.AddKeyModifier.INSTANCE.apply(key.identifier(), new it.unimi.dsi.fastutil.objects.ObjectArrayList<>(drops), context);\n            drops.clear();\n            drops.addAll(loot);\n        }));
+[loot/AddKeyModifier.java]
+getParamOrNull ==> getOptionalParameter
+[client/render/TroveChestRenderer.java]
+(?s)    public AABB getRenderBoundingBox\(.*?\n    \}\n ==> 

@@ -1,5 +1,5 @@
 {
-  "_comment": "A prize is chosen in two steps: first the category, then an item inside it. rarity_chances are percents of the rare, epic and legendary categories, common takes everything that is left. Entry: item id (components allowed) or #tag (first item of it), min/max count, weight among the items of the same category. Entries of missing mods are skipped. Apply with /trove reload.",
+  "_comment": "A prize is chosen in two steps: first the category, then an item inside it. rarity_chances are percents of the rare, epic and legendary categories, common takes everything that is left. Entry: item id (components allowed) or #tag (first item of it), min/max count, weight among the items of the same category. The list is the same for every version of the game: items that do not exist in this version or belong to missing mods are skipped. Old versions take id:metadata. Apply with /trove reload.",
   "rarity_chances": {
     "rare": 38,
     "epic": 14,
@@ -157,6 +157,84 @@
       "min": 8,
       "max": 16,
       "weight": 3
+    },
+    {
+      "item": "thaumcraft:ingot:0",
+      "min": 8,
+      "max": 16,
+      "weight": 7
+    },
+    {
+      "item": "Thaumcraft:ItemResource:2",
+      "min": 8,
+      "max": 16,
+      "weight": 7
+    },
+    {
+      "item": "thaumcraft:amber",
+      "min": 8,
+      "max": 16,
+      "weight": 4
+    },
+    {
+      "item": "thaumcraft:quicksilver",
+      "min": 8,
+      "max": 16,
+      "weight": 4
+    },
+    {
+      "item": "thaumcraft:salis_mundus",
+      "min": 4,
+      "max": 8,
+      "weight": 5
+    },
+    {
+      "item": "botania:manaresource:0",
+      "min": 12,
+      "max": 24,
+      "weight": 7
+    },
+    {
+      "item": "Botania:manaResource:0",
+      "min": 12,
+      "max": 24,
+      "weight": 7
+    },
+    {
+      "item": "botania:manaresource:1",
+      "min": 4,
+      "max": 8,
+      "weight": 6
+    },
+    {
+      "item": "Botania:manaResource:1",
+      "min": 4,
+      "max": 8,
+      "weight": 6
+    },
+    {
+      "item": "astralsorcery:itemcraftingcomponent:1",
+      "min": 4,
+      "max": 8,
+      "weight": 8
+    },
+    {
+      "item": "bloodmagic:slate:1",
+      "min": 4,
+      "max": 8,
+      "weight": 5
+    },
+    {
+      "item": "bloodmagic:reinforcedslate",
+      "min": 4,
+      "max": 8,
+      "weight": 5
+    },
+    {
+      "item": "AWWayofTime:reinforcedSlate",
+      "min": 4,
+      "max": 8,
+      "weight": 5
     }
   ],
   "rare": [
@@ -301,6 +379,66 @@
     {
       "item": "magicdelirium:belt",
       "weight": 5
+    },
+    {
+      "item": "thaumcraft:ingot:1",
+      "min": 4,
+      "max": 8,
+      "weight": 7
+    },
+    {
+      "item": "Thaumcraft:ItemResource:16",
+      "min": 4,
+      "max": 8,
+      "weight": 7
+    },
+    {
+      "item": "botania:manaresource:2",
+      "min": 4,
+      "max": 8,
+      "weight": 6
+    },
+    {
+      "item": "Botania:manaResource:2",
+      "min": 4,
+      "max": 8,
+      "weight": 6
+    },
+    {
+      "item": "botania:manaresource:9",
+      "min": 2,
+      "max": 4,
+      "weight": 5
+    },
+    {
+      "item": "Botania:manaResource:9",
+      "min": 2,
+      "max": 4,
+      "weight": 5
+    },
+    {
+      "item": "astralsorcery:itemcraftingcomponent:4",
+      "min": 2,
+      "max": 4,
+      "weight": 7
+    },
+    {
+      "item": "bloodmagic:slate:2",
+      "min": 3,
+      "max": 6,
+      "weight": 5
+    },
+    {
+      "item": "bloodmagic:infusedslate",
+      "min": 3,
+      "max": 6,
+      "weight": 5
+    },
+    {
+      "item": "AWWayofTime:imbuedSlate",
+      "min": 3,
+      "max": 6,
+      "weight": 5
     }
   ],
   "epic": [
@@ -435,6 +573,54 @@
       "min": 4,
       "max": 6,
       "weight": 4
+    },
+    {
+      "item": "botania:manaresource:4",
+      "min": 2,
+      "max": 4,
+      "weight": 7
+    },
+    {
+      "item": "Botania:manaResource:4",
+      "min": 2,
+      "max": 4,
+      "weight": 7
+    },
+    {
+      "item": "botania:manaresource:5",
+      "min": 4,
+      "max": 8,
+      "weight": 5
+    },
+    {
+      "item": "Botania:manaResource:5",
+      "min": 4,
+      "max": 8,
+      "weight": 5
+    },
+    {
+      "item": "astralsorcery:itemcelestialcrystal",
+      "min": 1,
+      "max": 2,
+      "weight": 5
+    },
+    {
+      "item": "bloodmagic:slate:3",
+      "min": 2,
+      "max": 4,
+      "weight": 5
+    },
+    {
+      "item": "bloodmagic:demonslate",
+      "min": 2,
+      "max": 4,
+      "weight": 5
+    },
+    {
+      "item": "AWWayofTime:demonicSlate",
+      "min": 2,
+      "max": 4,
+      "weight": 5
     }
   ],
   "legendary": [
@@ -541,6 +727,38 @@
       "min": 4,
       "max": 6,
       "weight": 2
+    },
+    {
+      "item": "thaumcraft:primordial_pearl",
+      "weight": 6
+    },
+    {
+      "item": "Thaumcraft:ItemEldritchObject:3",
+      "weight": 6
+    },
+    {
+      "item": "botania:manaresource:14",
+      "min": 2,
+      "max": 4,
+      "weight": 6
+    },
+    {
+      "item": "Botania:manaResource:14",
+      "min": 2,
+      "max": 4,
+      "weight": 6
+    },
+    {
+      "item": "bloodmagic:slate:4",
+      "min": 2,
+      "max": 3,
+      "weight": 5
+    },
+    {
+      "item": "bloodmagic:etherealslate",
+      "min": 2,
+      "max": 3,
+      "weight": 5
     }
   ]
 }

@@ -1,0 +1,28 @@
+- data/neoforge/loot_modifiers/global_loot_modifiers.json
+@EventBusSubscriber\(modid = TroveOfWonders\.MODID, bus = EventBusSubscriber\.Bus\.MOD ==> @EventBusSubscriber(modid = TroveOfWonders.MODID
+[CommonEvents.java]
+import .*(VillagerTradesEvent|WandererTradesEvent|VillagerProfession|VillagerTrades|BasicItemListing|world\.item\.Items);\n ==> 
+(?s)    @SubscribeEvent\n    static void onVillagerTrades.*?(?=    private CommonEvents) ==> 
+s\.hasPermission\(2\) ==> Commands.LEVEL_GAMEMASTERS.check(s.permissions())
+[Platform.java]
+PacketDistributor\.sendToServer\( ==> net.neoforged.neoforge.client.network.ClientPacketDistributor.sendToServer(
+[block/BulkItemHandler.java]
+    public int multiplier\(\) ==>     public final com.pyding.trove.shim.ChestResources resources = new com.pyding.trove.shim.ChestResources(this);\n\n    public int multiplier()
+[loot/AddKeyModifier.java]
+AddKeyModifier\(LootItemCondition\[\] conditions\) ==> AddKeyModifier(LootItemCondition[] conditions, int priority)
+super\(conditions\) ==> super(conditions, priority)
+getParamOrNull ==> getOptionalParameter
+[ModRegistry.java]
+register\(name \+ "_(chest|key)", \(\) -> ==> register(name + "_$1", id ->
+BlockBehaviour\.Properties\.of\(\) ==> BlockBehaviour.Properties.of().setId(net.minecraft.resources.ResourceKey.create(Registries.BLOCK, id))
+new Item\.Properties\(\)\.rarity ==> new Item.Properties().setId(net.minecraft.resources.ResourceKey.create(Registries.ITEM, id)).useBlockDescriptionPrefix().rarity
+new Item\.Properties\(\)\.stacksTo ==> new Item.Properties().setId(net.minecraft.resources.ResourceKey.create(Registries.ITEM, id)).stacksTo
+BlockEntityType\.Builder\.of\(TroveChestBlockEntity::new, (.*)\)\.build\(null\) ==> new BlockEntityType<>(TroveChestBlockEntity::new, $1)
+AttachmentType\.serializable\(BoardData::new\) ==> AttachmentType.builder(() -> new BoardData()).serialize(BoardData.CODEC.fieldOf("board"))
+serialize\(Pity\.CODEC\) ==> serialize(Pity.CODEC.fieldOf("pity"))
+Capabilities\.ItemHandler\.BLOCK ==> Capabilities.Item.BLOCK
+be\.inventory\(\)\)\); ==> be.inventory().resources));
+        LOOT_MODIFIERS\.register\(bus\); ==>         LOOT_MODIFIERS.register(bus);\n        CONDITIONS.register(bus);
+    static void register\(IEventBus bus\) ==>     private static final DeferredRegister<MapCodec<? extends net.minecraft.world.level.storage.loot.predicates.LootItemCondition>> CONDITIONS = DeferredRegister.create(Registries.LOOT_CONDITION_TYPE, ID);\n\n    static {\n        CONDITIONS.register("trades_enabled", () -> com.pyding.trove.shim.StackData.TradesEnabled.CODEC);\n    }\n\n    static void register(IEventBus bus)
+[client/render/TroveChestRenderer.java]
+    public AABB getRenderBoundingBox ==>     @Override\n    public AABB getRenderBoundingBox

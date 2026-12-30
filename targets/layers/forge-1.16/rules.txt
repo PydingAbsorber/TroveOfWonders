@@ -1,0 +1,14 @@
+import net\.minecraftforge\.network\. ==> import net.minecraftforge.fml.network.
+[item/TroveChestItem.java]
+    @Override\n    public void initializeClient\([\s\S]*?\n    \}\n\n ==> 
+[block/TroveChestBlockEntity.java]
+net\.minecraftforge\.common\.capabilities\.ForgeCapabilities\.ITEM_HANDLER ==> net.minecraftforge.items.CapabilityItemHandler.ITEM_HANDLER_CAPABILITY
+    public CompoundTag getUpdateTag\(\) \{ ==>     public void onDataPacket(net.minecraft.network.Connection connection, ClientboundBlockEntityDataPacket packet) {\n        load(getBlockState(), packet.getTag());\n    }\n\n    @Override\n    public CompoundTag getUpdateTag() {
+[Platform.java]
+(data\(BlockEntity entity\) \{\n        return entity\.)getPersistentData ==> $1getTileData
+NetworkHooks\.openScreen ==> NetworkHooks.openGui
+[CommonEvents.java]
+import net\.minecraftforge\.event\.server\.ServerStartedEvent; ==> import net.minecraftforge.fml.event.server.FMLServerStartedEvent;
+\(ServerStartedEvent event\) ==> (FMLServerStartedEvent event)
+(onClone[\s\S]*?)event\.getEntity\(\) ==> $1event.getPlayer()
+event\.getEntity\(\) ==> event.getEntityLiving()

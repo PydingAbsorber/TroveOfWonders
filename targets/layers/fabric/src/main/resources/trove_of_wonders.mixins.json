@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "package": "com.pyding.trove.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "LootTableMixin"
+  ],
+  "client": [
+    "GuiGraphicsMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

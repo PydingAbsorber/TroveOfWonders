@@ -1,0 +1,15 @@
+{
+  "gives": {
+    "id": "trove_of_wonders:water_key"
+  },
+  "max_uses": 1,
+  "merchant_predicate": {
+    "condition": "trove_of_wonders:trades_enabled"
+  },
+  "reputation_discount": 0.05,
+  "wants": {
+    "id": "minecraft:emerald",
+    "count": 48
+  },
+  "xp": 30
+}

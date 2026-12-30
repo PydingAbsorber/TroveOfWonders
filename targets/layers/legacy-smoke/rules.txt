@@ -1,0 +1,3 @@
+- dev/**
+[client/render/ClientProxy.java]
+    @Override\n    public void receive ==>     @Override\n    public void init() {\n        super.init();\n        com.pyding.trove.dev.Smoke.start();\n    }\n\n    @Override\n    public void receive

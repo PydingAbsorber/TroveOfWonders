@@ -1,0 +1,2 @@
+[client/render/ClientSetup.java]
+public void onInitializeClient\(\) \{ ==> public void onInitializeClient() {\n        com.pyding.trove.dev.Smoke.start();
